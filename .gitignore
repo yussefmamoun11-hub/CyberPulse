@@ -34,3 +34,12 @@ env/
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+.venv-nlp/
+.pytest_cache/
+.ruff_cache/
+
+# CyberPulse dataset release gate
+**/datasets/raw/
+**/datasets/processed/*.csv
+**/*.joblib
+**/*.pkl

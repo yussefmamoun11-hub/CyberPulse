@@ -2,7 +2,6 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: cyberpulse_db
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-cyberpulse}
@@ -21,10 +20,9 @@ services:
   api:
     build:
       context: ./backend
-    container_name: cyberpulse_api
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-cyberpulse}:${POSTGRES_PASSWORD:-cyberpulse_password}@db:5432/${POSTGRES_DB:-cyberpulse_db}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cyberpulse}:${POSTGRES_PASSWORD:-cyberpulse_password}@db:5432/${POSTGRES_DB:-cyberpulse_db}
     ports:
       - "8000:8000"
     depends_on:

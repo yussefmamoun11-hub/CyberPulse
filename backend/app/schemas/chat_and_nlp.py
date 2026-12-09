@@ -43,6 +43,7 @@ class ExtractedRelation(BaseModel):
     relation: str
     tail: str
     confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    evidence: Optional[str] = None
 
 
 class NLPInferenceRequest(BaseModel):

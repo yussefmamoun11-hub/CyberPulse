@@ -1,6 +1,6 @@
 from datetime import datetime
-from typing import Any, Optional
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Any, Literal, Optional
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class VulnerabilityCreate(BaseModel):
@@ -68,9 +68,36 @@ class MatchedVulnerabilityItem(BaseModel):
     title: str
     severity: str
     cvss_score: Optional[float] = None
-    is_applicable: bool
+    applicability_status: Literal["affected", "not_affected", "unknown"] = "unknown"
+    # Backward-compatible field: None is required for unknown applicability.
+    is_applicable: Optional[bool] = None
     confidence_score: float = Field(ge=0.0, le=1.0)
     reason: str
+
+    @model_validator(mode="before")
+    @classmethod
+    def infer_status_for_legacy_payloads(cls, value):
+        if isinstance(value, dict) and "applicability_status" not in value:
+            legacy = value.get("is_applicable")
+            value = dict(value)
+            value["applicability_status"] = (
+                "affected" if legacy is True else
+                "not_affected" if legacy is False else "unknown"
+            )
+        return value
+
+    @model_validator(mode="after")
+    def validate_legacy_flag(self):
+        expected = {
+            "affected": True,
+            "not_affected": False,
+            "unknown": None,
+        }[self.applicability_status]
+        if self.is_applicable is not None and self.is_applicable is not expected:
+            raise ValueError("is_applicable conflicts with applicability_status")
+        if self.is_applicable is None and self.applicability_status != "unknown":
+            self.is_applicable = expected
+        return self
 
 
 class VulnerabilityMatchOutput(BaseModel):

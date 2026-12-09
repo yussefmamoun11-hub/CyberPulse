@@ -1,3 +1,4 @@
+
 services:
   db:
     image: postgres:16-alpine
@@ -16,6 +17,19 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+  api:
+    build:
+      context: ./backend
+    container_name: cyberpulse_api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-cyberpulse}:${POSTGRES_PASSWORD:-cyberpulse_password}@db:5432/${POSTGRES_DB:-cyberpulse_db}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   postgres_data:

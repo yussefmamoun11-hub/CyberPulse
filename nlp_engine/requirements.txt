@@ -1,0 +1,12 @@
+# Core NLP engineering dependencies
+numpy
+pandas
+scikit-learn
+pydantic
+pyyaml
+joblib
+
+# Testing and code quality
+pytest
+pytest-cov
+ruff

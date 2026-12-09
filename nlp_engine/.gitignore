@@ -1,0 +1,22 @@
+# Downloaded third-party datasets: keep local until licensing is verified
+datasets/raw/*
+!datasets/raw/.gitkeep
+
+# Processed copies of third-party datasets
+datasets/processed/*.csv
+
+# Generated model binaries
+models/*.joblib
+models/*.pkl
+models/*.pt
+models/*.bin
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Generated NER split datasets
+datasets/processed/splits/
+datasets/processed/*.csv

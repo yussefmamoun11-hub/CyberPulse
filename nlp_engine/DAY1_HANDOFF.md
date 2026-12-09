@@ -51,8 +51,8 @@ These results are not production-quality claims.
 - Relation reference validation.
 
 ### Tests
-The Day 1 test suite currently contains 30 tests.
-The latest observed run passed all 30 tests.
+The Day 1 test suite currently contains 37 tests.
+The latest verified run passed all 37 tests.
 
 ## Integration Guidance
 

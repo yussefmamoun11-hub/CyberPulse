@@ -116,3 +116,7 @@ Important limitations:
 - CyberNER redistribution remains blocked pending verification of all
   upstream source licenses.
 - This pipeline does not establish semantic annotation correctness.
+
+## Backend integration
+
+See [INTEGRATION_CONTRACT.md](INTEGRATION_CONTRACT.md) for the field-level contract differences and Day 2 acceptance checks. API integration is not delivered in Day 1.

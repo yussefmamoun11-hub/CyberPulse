@@ -34,3 +34,12 @@ env/
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+.venv-nlp/
+.ruff_cache/
+.pytest_cache/
+
+# CyberPulse dataset release gate: keep corpora and trained artifacts local
+nlp_engine/datasets/raw/
+nlp_engine/datasets/processed/*.csv
+nlp_engine/models/*.joblib
+nlp_engine/models/*.pkl

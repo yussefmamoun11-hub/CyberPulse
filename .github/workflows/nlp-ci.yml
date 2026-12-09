@@ -1,0 +1,48 @@
+name: NLP CI
+
+on:
+  push:
+    branches:
+      - yussef/nlp-engineering
+    paths:
+      - "nlp_engine/**"
+      - "docs/**"
+      - ".github/workflows/nlp-ci.yml"
+  pull_request:
+    branches:
+      - yussef/nlp-engineering
+    paths:
+      - "nlp_engine/**"
+      - "docs/**"
+      - ".github/workflows/nlp-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nlp-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: NLP tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: nlp_engine/requirements.txt
+      - name: Install NLP dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r nlp_engine/requirements.txt
+      - name: Compile NLP package
+        run: python -m compileall -q nlp_engine
+      - name: Ruff
+        run: ruff check nlp_engine
+      - name: Run NLP test suite
+        run: python -m pytest -q nlp_engine/tests

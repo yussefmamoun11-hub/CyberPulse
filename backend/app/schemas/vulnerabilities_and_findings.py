@@ -1,0 +1,80 @@
+from datetime import datetime
+from typing import Any, Optional
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class VulnerabilityCreate(BaseModel):
+    cve_id: str = Field(..., min_length=3, max_length=50)
+    title: str = Field(..., min_length=1, max_length=500)
+    description: str = Field(..., min_length=1)
+    severity: str = Field(..., min_length=1, max_length=50)
+    cvss_score: Optional[float] = Field(default=None, ge=0.0, le=10.0)
+    cvss_vector: Optional[str] = Field(default=None, max_length=255)
+    affected_cpes: Optional[list[str]] = None
+    references: Optional[list[str]] = None
+    source_id: Optional[int] = None
+    published_at: Optional[datetime] = None
+
+
+class VulnerabilityRead(VulnerabilityCreate):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    created_at: datetime
+
+
+class EvidenceCreate(BaseModel):
+    finding_id: int
+    evidence_type: str = Field(..., min_length=1, max_length=100)
+    source_tool: Optional[str] = Field(default=None, max_length=100)
+    raw_data: str = Field(..., min_length=1)
+    structured_data: Optional[dict[str, Any]] = None
+
+
+class EvidenceRead(EvidenceCreate):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    collected_at: datetime
+
+
+class FindingCreate(BaseModel):
+    asset_id: int
+    vulnerability_id: int
+    software_version_id: Optional[int] = None
+    status: str = Field(default="open", max_length=50)
+    confidence_score: float = Field(default=0.0, ge=0.0, le=1.0)
+    applicability_reason: Optional[str] = None
+
+
+class FindingRead(FindingCreate):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    detected_at: datetime
+    updated_at: datetime
+
+
+class VulnerabilityMatchInput(BaseModel):
+    asset_id: Optional[int] = None
+    technology_name: str = Field(..., min_length=1)
+    version: Optional[str] = None
+    cpe: Optional[str] = None
+    cve_ids: list[str] = Field(default_factory=list)
+
+
+class MatchedVulnerabilityItem(BaseModel):
+    cve_id: str
+    title: str
+    severity: str
+    cvss_score: Optional[float] = None
+    is_applicable: bool
+    confidence_score: float = Field(ge=0.0, le=1.0)
+    reason: str
+
+
+class VulnerabilityMatchOutput(BaseModel):
+    asset_id: Optional[int] = None
+    technology_name: str
+    version: Optional[str] = None
+    matches: list[MatchedVulnerabilityItem] = Field(default_factory=list)

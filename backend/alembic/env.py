@@ -12,6 +12,8 @@ if str(BASE_DIR) not in sys.path:
 from app.core.config import settings  # noqa: E402
 from app.database.session import Base  # noqa: E402
 
+import app.models  # noqa: E402, F401
+
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
 

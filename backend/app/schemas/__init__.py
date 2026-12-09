@@ -1,0 +1,53 @@
+from app.schemas.assets_and_software import (
+    AssetCreate,
+    AssetRead,
+    SoftwareVersionCreate,
+    SoftwareVersionRead,
+    TechnologyCreate,
+    TechnologyRead,
+)
+from app.schemas.chat_and_nlp import (
+    ChatMessageCreate,
+    ChatMessageRead,
+    ConversationContext,
+    ExtractedEntity,
+    ExtractedRelation,
+    NLPInferenceRequest,
+    NLPInferenceResponse,
+)
+from app.schemas.vulnerabilities_and_findings import (
+    EvidenceCreate,
+    EvidenceRead,
+    FindingCreate,
+    FindingRead,
+    MatchedVulnerabilityItem,
+    VulnerabilityCreate,
+    VulnerabilityMatchInput,
+    VulnerabilityMatchOutput,
+    VulnerabilityRead,
+)
+
+__all__ = [
+    "AssetCreate",
+    "AssetRead",
+    "TechnologyCreate",
+    "TechnologyRead",
+    "SoftwareVersionCreate",
+    "SoftwareVersionRead",
+    "VulnerabilityCreate",
+    "VulnerabilityRead",
+    "EvidenceCreate",
+    "EvidenceRead",
+    "FindingCreate",
+    "FindingRead",
+    "VulnerabilityMatchInput",
+    "MatchedVulnerabilityItem",
+    "VulnerabilityMatchOutput",
+    "ConversationContext",
+    "ChatMessageCreate",
+    "ChatMessageRead",
+    "ExtractedEntity",
+    "ExtractedRelation",
+    "NLPInferenceRequest",
+    "NLPInferenceResponse",
+]

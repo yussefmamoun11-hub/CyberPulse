@@ -1,6 +1,12 @@
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any, Literal, Optional
+
 from pydantic import BaseModel, ConfigDict, Field
+
+
+class ConversationMessage(BaseModel):
+    role: Literal["user", "assistant", "system"]
+    content: str = Field(..., min_length=1)
 
 
 class ConversationContext(BaseModel):
@@ -8,6 +14,11 @@ class ConversationContext(BaseModel):
     active_cve_id: Optional[str] = None
     active_finding_id: Optional[int] = None
     last_intent: Optional[str] = None
+
+    # Opaque NLP-side ID. Never coerce the persisted integer DB conversation ID.
+    nlp_conversation_id: Optional[str] = None
+    messages: list[ConversationMessage] = Field(default_factory=list)
+    active_entities: list[str] = Field(default_factory=list)
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -31,6 +42,8 @@ class ChatMessageRead(BaseModel):
 
 
 class ExtractedEntity(BaseModel):
+    # Stable NLP mention identity, preserved for downstream relation resolution.
+    entity_id: Optional[str] = None
     label: str
     value: str
     start: Optional[int] = None
@@ -39,15 +52,20 @@ class ExtractedEntity(BaseModel):
 
 
 class ExtractedRelation(BaseModel):
+    # head/tail remain surface text for backward-compatible display.
     head: str
     relation: str
     tail: str
+    relation_id: Optional[str] = None
+    head_entity_id: Optional[str] = None
+    tail_entity_id: Optional[str] = None
     confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     evidence: Optional[str] = None
 
 
 class NLPInferenceRequest(BaseModel):
     text: str = Field(..., min_length=1)
+    # Persisted Backend conversations use an integer DB primary key.
     conversation_id: Optional[int] = None
     context: Optional[ConversationContext] = None
 

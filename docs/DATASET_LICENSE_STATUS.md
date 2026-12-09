@@ -1,13 +1,9 @@
-# Dataset License Status / Release Gate
+# Dataset License Status
 
-The redistribution license for each upstream dataset must be verified from its
-original authoritative source and recorded with source URL, license name,
-version/date, attribution requirements, and redistribution conditions.
+**Status:** NOT CLEARED FOR REDISTRIBUTION (reviewed 2026-12-09).
 
-Datasets requiring verification in this project include CyberNER, CyNER, DNRTI,
-APTNER, and Attacker/AttackER (confirm exact source identity in DATASET_DECISIONS.md).
-Until verified, do not commit or redistribute their raw or derived contents
-unless the applicable license explicitly permits it. Keep only code, schemas,
-and synthetic/test fixtures that do not reproduce restricted dataset content.
+The CyberNER combined corpus and its source datasets must not be redistributed from this project until the dataset-specific rights are established for every included source. The CyNER repository exposes a repository-level MIT license, but this alone is not accepted as clearance for the combined CyberNER corpus or the other upstream source data.
 
-Status: NOT VERIFIED. This is a release blocker for any dataset redistribution.
+See [DATASET_LICENSE_REVIEW.md](DATASET_LICENSE_REVIEW.md) for the source-by-source evidence, the exact inspected upstream locations, and the release controls.
+
+Keep raw datasets, processed copies, derived corpora, and trained artifacts outside Git while this gate is closed. Do not infer permission from public availability, an academic citation, or the license of code in a repository.

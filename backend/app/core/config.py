@@ -5,6 +5,8 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     APP_HOST: str = "0.0.0.0"
     APP_PORT: int = 8000
+    SECRET_KEY: str
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
     POSTGRES_USER: str = "cyberpulse"
     POSTGRES_PASSWORD: str = "cyberpulse_password"

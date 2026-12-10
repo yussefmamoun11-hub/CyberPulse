@@ -1,3 +1,4 @@
+
 name: Backend CI
 
 on:
@@ -43,31 +44,39 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
+
     env:
       DATABASE_URL: postgresql+psycopg://cyberpulse:cyberpulse_password@localhost:5432/cyberpulse_db
+      SECRET_KEY: ci-only-test-secret-key-not-for-production
       POSTGRES_USER: cyberpulse
       POSTGRES_PASSWORD: cyberpulse_password
       POSTGRES_DB: cyberpulse_db
       POSTGRES_HOST: localhost
       POSTGRES_PORT: "5432"
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: backend/requirements.txt
+
       - name: Install Backend dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r backend/requirements.txt
+
       - name: Apply database migrations
         working-directory: backend
         run: alembic upgrade head
+
       - name: Run Backend test suite
         working-directory: backend
         run: python -m pytest -q
+
       - name: Validate Docker Compose
         run: docker compose config -q

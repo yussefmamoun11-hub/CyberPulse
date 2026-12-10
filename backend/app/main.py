@@ -2,8 +2,9 @@ from fastapi import Depends, FastAPI, HTTPException, status
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.database.session import get_db
 from app.api.auth import router as auth_router
+from app.api.routes.assets import router as assets_router
+from app.database.session import get_db
 
 app = FastAPI(
     title="CyberPulse API",
@@ -12,6 +13,7 @@ app = FastAPI(
 )
 
 app.include_router(auth_router)
+app.include_router(assets_router)
 
 
 @app.get("/")

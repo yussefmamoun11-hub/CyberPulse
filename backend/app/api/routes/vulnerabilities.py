@@ -1,4 +1,3 @@
-
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
@@ -6,11 +5,14 @@ from app.api.auth import get_current_user
 from app.database.session import get_db
 from app.models.identity_and_assets import Asset, SoftwareVersion, User
 from app.models.vulnerabilities_and_findings import (
+    Evidence,
     Finding,
     ThreatIntelligenceSource,
     Vulnerability,
 )
 from app.schemas.vulnerabilities_and_findings import (
+    EvidenceCreate,
+    EvidenceRead,
     FindingCreate,
     FindingRead,
     VulnerabilityCreate,
@@ -23,6 +25,7 @@ router = APIRouter(
 )
 
 VALID_SEVERITIES = {"low", "medium", "high", "critical"}
+
 VALID_FINDING_STATUSES = {
     "open",
     "confirmed",
@@ -418,3 +421,107 @@ def delete_finding(
 
     db.delete(finding)
     db.commit()
+
+
+# ==================== EVIDENCE ====================
+
+def get_owned_finding(finding_id, db, current_user):
+    finding = (
+        db.query(Finding)
+        .join(Asset)
+        .filter(
+            Finding.id == finding_id,
+            Asset.owner_id == current_user.id,
+        )
+        .first()
+    )
+
+    if finding is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Finding not found",
+        )
+
+    return finding
+
+
+@router.post(
+    "/findings/{finding_id}/evidence",
+    response_model=EvidenceRead,
+    status_code=status.HTTP_201_CREATED,
+)
+def create_evidence(
+    finding_id: int,
+    evidence_data: EvidenceCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    if evidence_data.finding_id != finding_id:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Evidence finding_id does not match the URL",
+        )
+
+    get_owned_finding(finding_id, db, current_user)
+
+    evidence = Evidence(
+        finding_id=finding_id,
+        evidence_type=evidence_data.evidence_type,
+        source_tool=evidence_data.source_tool,
+        raw_data=evidence_data.raw_data,
+        structured_data=evidence_data.structured_data,
+    )
+
+    db.add(evidence)
+    db.commit()
+    db.refresh(evidence)
+
+    return evidence
+
+
+@router.get(
+    "/findings/{finding_id}/evidence",
+    response_model=list[EvidenceRead],
+)
+def get_finding_evidence(
+    finding_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    get_owned_finding(finding_id, db, current_user)
+
+    return (
+        db.query(Evidence)
+        .filter(Evidence.finding_id == finding_id)
+        .order_by(Evidence.id.desc())
+        .all()
+    )
+
+
+@router.get(
+    "/evidence/{evidence_id}",
+    response_model=EvidenceRead,
+)
+def get_evidence(
+    evidence_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    evidence = (
+        db.query(Evidence)
+        .join(Finding)
+        .join(Asset)
+        .filter(
+            Evidence.id == evidence_id,
+            Asset.owner_id == current_user.id,
+        )
+        .first()
+    )
+
+    if evidence is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Evidence not found",
+        )
+
+    return evidence

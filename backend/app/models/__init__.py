@@ -1,6 +1,6 @@
-
 from app.models.identity_and_assets import Asset, SoftwareVersion, Technology, User
 from app.models.vulnerabilities_and_findings import (
+    BackgroundJob,
     Evidence,
     Finding,
     ProviderAdvisory,
@@ -25,6 +25,7 @@ __all__ = [
     "ProviderAdvisory",
     "Finding",
     "Evidence",
+    "BackgroundJob",
     "Conversation",
     "Message",
     "Alert",

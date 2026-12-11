@@ -1,9 +1,13 @@
 
 from datetime import datetime, timezone
 
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import DBAPIError, OperationalError
 
-from app.models import ProviderAdvisory, ThreatIntelligenceSource, Vulnerability
+from app.models import (
+    ProviderAdvisory,
+    ThreatIntelligenceSource,
+    Vulnerability,
+)
 
 
 PROVIDER_INFO = {
@@ -116,7 +120,10 @@ def _upsert_unified_vulnerability(db, source, advisory):
     ):
         vulnerability.severity = advisory["severity"]
 
-    if vulnerability.cvss_score is None and advisory.get("cvss_score") is not None:
+    if (
+        vulnerability.cvss_score is None
+        and advisory.get("cvss_score") is not None
+    ):
         vulnerability.cvss_score = advisory["cvss_score"]
 
     if not vulnerability.cvss_vector and advisory.get("cvss_vector"):
@@ -140,67 +147,91 @@ def _upsert_unified_vulnerability(db, source, advisory):
 def persist_advisories(db, source_name, advisories):
     inserted = 0
     updated = 0
+    failed = 0
 
     try:
         source = get_or_create_source(db, source_name)
 
         for advisory in advisories:
-            native_id = advisory.get("native_id")
+            try:
+                with db.begin_nested():
+                    native_id = advisory.get("native_id")
 
-            if not native_id:
-                continue
+                    if not native_id:
+                        raise ValueError(
+                            "Advisory is missing native_id."
+                        )
 
-            vulnerability = _upsert_unified_vulnerability(
-                db,
-                source,
-                advisory,
-            )
+                    vulnerability = _upsert_unified_vulnerability(
+                        db,
+                        source,
+                        advisory,
+                    )
 
-            record = (
-                db.query(ProviderAdvisory)
-                .filter(
-                    ProviderAdvisory.source_id == source.id,
-                    ProviderAdvisory.native_id == str(native_id),
-                )
-                .first()
-            )
+                    record = (
+                        db.query(ProviderAdvisory)
+                        .filter(
+                            ProviderAdvisory.source_id == source.id,
+                            ProviderAdvisory.native_id == str(native_id),
+                        )
+                        .first()
+                    )
 
-            values = {
-                "cve_id": advisory.get("cve_id"),
-                "vulnerability_id": vulnerability.id if vulnerability else None,
-                "title": advisory.get("title"),
-                "summary": advisory.get("summary"),
-                "severity": advisory.get("severity"),
-                "cvss_score": advisory.get("cvss_score"),
-                "cvss_vector": advisory.get("cvss_vector"),
-                "package_ecosystem": advisory.get("package_ecosystem"),
-                "package_name": advisory.get("package_name"),
-                "affected_ranges": advisory.get("affected_ranges") or [],
-                "aliases": advisory.get("aliases") or [],
-                "references": advisory.get("references") or [],
-                "provider_data": advisory.get("provider_data"),
-                "known_exploited": advisory.get("known_exploited"),
-                "date_added": advisory.get("date_added"),
-                "due_date": advisory.get("due_date"),
-                "published_at": advisory.get("published_at"),
-                "modified_at": advisory.get("modified_at"),
-                "retrieved_at": utcnow(),
-            }
+                    values = {
+                        "cve_id": advisory.get("cve_id"),
+                        "vulnerability_id": (
+                            vulnerability.id if vulnerability else None
+                        ),
+                        "title": advisory.get("title"),
+                        "summary": advisory.get("summary"),
+                        "severity": advisory.get("severity"),
+                        "cvss_score": advisory.get("cvss_score"),
+                        "cvss_vector": advisory.get("cvss_vector"),
+                        "package_ecosystem": advisory.get(
+                            "package_ecosystem"
+                        ),
+                        "package_name": advisory.get("package_name"),
+                        "affected_ranges": (
+                            advisory.get("affected_ranges") or []
+                        ),
+                        "aliases": advisory.get("aliases") or [],
+                        "references": advisory.get("references") or [],
+                        "provider_data": advisory.get("provider_data"),
+                        "known_exploited": advisory.get("known_exploited"),
+                        "date_added": advisory.get("date_added"),
+                        "due_date": advisory.get("due_date"),
+                        "published_at": advisory.get("published_at"),
+                        "modified_at": advisory.get("modified_at"),
+                        "retrieved_at": utcnow(),
+                    }
 
-            if record is None:
-                record = ProviderAdvisory(
-                    source_id=source.id,
-                    native_id=str(native_id),
-                    **values,
-                )
-                db.add(record)
-                inserted += 1
-            else:
-                for field, value in values.items():
-                    if value is not None:
-                        setattr(record, field, value)
+                    if record is None:
+                        record = ProviderAdvisory(
+                            source_id=source.id,
+                            native_id=str(native_id),
+                            **values,
+                        )
+                        db.add(record)
+                        db.flush()
+                        inserted += 1
+                    else:
+                        for field, value in values.items():
+                            if value is not None:
+                                setattr(record, field, value)
 
-                updated += 1
+                        db.flush()
+                        updated += 1
+
+            except OperationalError:
+                raise
+
+            except DBAPIError as exc:
+                if exc.connection_invalidated:
+                    raise
+                failed += 1
+
+            except Exception:
+                failed += 1
 
         source.last_synced_at = utcnow()
         db.commit()
@@ -209,6 +240,7 @@ def persist_advisories(db, source_name, advisories):
             "source": source_name,
             "inserted": inserted,
             "updated": updated,
+            "failed": failed,
             "total": inserted + updated,
         }
 

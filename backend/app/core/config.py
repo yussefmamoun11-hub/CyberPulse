@@ -23,6 +23,14 @@ class Settings(BaseSettings):
     GITHUB_TOKEN: str | None = None
     THREAT_INTEL_TIMEOUT_SECONDS: float = 20.0
 
+    CELERY_BROKER_URL: str = "redis://localhost:6379/0"
+    CELERY_RESULT_BACKEND: str = "redis://localhost:6379/1"
+
+    CELERY_TASK_MAX_RETRIES: int = 3
+    CELERY_TASK_SOFT_TIME_LIMIT_SECONDS: int = 240
+    CELERY_TASK_TIME_LIMIT_SECONDS: int = 300
+    CELERY_TASK_RETRY_BACKOFF_MAX_SECONDS: int = 300
+
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),
         extra="ignore",

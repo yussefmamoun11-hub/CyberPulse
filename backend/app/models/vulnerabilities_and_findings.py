@@ -203,3 +203,29 @@ class Evidence(Base):
     collected_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
 
     finding = relationship("Finding", back_populates="evidence_items")
+
+class BackgroundJob(Base):
+    __tablename__ = "background_jobs"
+
+    id = Column(String(36), primary_key=True)
+    provider = Column(String(100), nullable=False, index=True)
+    status = Column(String(30), nullable=False, default="queued", index=True)
+
+    start_time = Column(DateTime(timezone=True), nullable=True)
+    end_time = Column(DateTime(timezone=True), nullable=True)
+
+    processed_records = Column(Integer, nullable=False, default=0)
+    failed_records = Column(Integer, nullable=False, default=0)
+    error_summary = Column(Text, nullable=True)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=utcnow,
+        nullable=False,
+    )
+    updated_at = Column(
+        DateTime(timezone=True),
+        default=utcnow,
+        onupdate=utcnow,
+        nullable=False,
+    )

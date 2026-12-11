@@ -62,6 +62,12 @@ class RemediationRecord(Base):
     id = Column(Integer, primary_key=True, index=True)
     finding_id = Column(Integer, ForeignKey("findings.id", ondelete="CASCADE"), nullable=False)
     action_type = Column(String(100), nullable=False)  # patch, config_change, firewall_rule, upgrade
+    action_source = Column(
+        String(50),
+        default="recommended",
+        server_default="recommended",
+        nullable=False,
+    )
     summary = Column(String(500), nullable=False)
     steps_taken = Column(Text, nullable=True)
     status = Column(String(50), default="planned", nullable=False)  # planned, in_progress, completed, failed

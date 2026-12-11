@@ -1,7 +1,9 @@
+
 from app.models.identity_and_assets import Asset, SoftwareVersion, Technology, User
 from app.models.vulnerabilities_and_findings import (
     Evidence,
     Finding,
+    ProviderAdvisory,
     ThreatIntelligenceSource,
     Vulnerability,
 )
@@ -20,6 +22,7 @@ __all__ = [
     "SoftwareVersion",
     "ThreatIntelligenceSource",
     "Vulnerability",
+    "ProviderAdvisory",
     "Finding",
     "Evidence",
     "Conversation",

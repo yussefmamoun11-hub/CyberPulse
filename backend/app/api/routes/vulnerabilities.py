@@ -1,0 +1,420 @@
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy.orm import Session
+
+from app.api.auth import get_current_user
+from app.database.session import get_db
+from app.models.identity_and_assets import Asset, SoftwareVersion, User
+from app.models.vulnerabilities_and_findings import (
+    Finding,
+    ThreatIntelligenceSource,
+    Vulnerability,
+)
+from app.schemas.vulnerabilities_and_findings import (
+    FindingCreate,
+    FindingRead,
+    VulnerabilityCreate,
+    VulnerabilityRead,
+)
+
+router = APIRouter(
+    prefix="/api/v1",
+    tags=["Vulnerabilities and Findings"],
+)
+
+VALID_SEVERITIES = {"low", "medium", "high", "critical"}
+VALID_FINDING_STATUSES = {
+    "open",
+    "confirmed",
+    "mitigated",
+    "false_positive",
+}
+
+
+def validate_vulnerability_data(data, db):
+    severity = data.severity.lower()
+
+    if severity not in VALID_SEVERITIES:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Invalid severity",
+        )
+
+    if data.source_id is not None:
+        source = db.query(ThreatIntelligenceSource).filter(
+            ThreatIntelligenceSource.id == data.source_id
+        ).first()
+
+        if source is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Threat intelligence source not found",
+            )
+
+
+def validate_finding_data(data, db, current_user):
+    if data.status not in VALID_FINDING_STATUSES:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Invalid finding status",
+        )
+
+    asset = db.query(Asset).filter(
+        Asset.id == data.asset_id,
+        Asset.owner_id == current_user.id,
+    ).first()
+
+    if asset is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Asset not found",
+        )
+
+    vulnerability = db.query(Vulnerability).filter(
+        Vulnerability.id == data.vulnerability_id
+    ).first()
+
+    if vulnerability is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Vulnerability not found",
+        )
+
+    if data.software_version_id is not None:
+        software_version = db.query(SoftwareVersion).filter(
+            SoftwareVersion.id == data.software_version_id,
+            SoftwareVersion.asset_id == data.asset_id,
+        ).first()
+
+        if software_version is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Software version not found for this asset",
+            )
+
+
+# ==================== VULNERABILITIES ====================
+
+@router.post(
+    "/vulnerabilities",
+    response_model=VulnerabilityRead,
+    status_code=status.HTTP_201_CREATED,
+)
+def create_vulnerability(
+    vulnerability_data: VulnerabilityCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    validate_vulnerability_data(vulnerability_data, db)
+
+    existing = db.query(Vulnerability).filter(
+        Vulnerability.cve_id == vulnerability_data.cve_id
+    ).first()
+
+    if existing:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Vulnerability already exists",
+        )
+
+    payload = vulnerability_data.model_dump()
+    payload["severity"] = payload["severity"].lower()
+
+    vulnerability = Vulnerability(**payload)
+
+    db.add(vulnerability)
+    db.commit()
+    db.refresh(vulnerability)
+
+    return vulnerability
+
+
+@router.get(
+    "/vulnerabilities",
+    response_model=list[VulnerabilityRead],
+)
+def get_vulnerabilities(
+    cve_id: str | None = Query(default=None),
+    severity: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    query = db.query(Vulnerability)
+
+    if cve_id:
+        query = query.filter(
+            Vulnerability.cve_id.ilike(f"%{cve_id}%")
+        )
+
+    if severity:
+        normalized_severity = severity.lower()
+
+        if normalized_severity not in VALID_SEVERITIES:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Invalid severity filter",
+            )
+
+        query = query.filter(
+            Vulnerability.severity == normalized_severity
+        )
+
+    return query.order_by(Vulnerability.id.desc()).all()
+
+
+@router.get(
+    "/vulnerabilities/{vulnerability_id}",
+    response_model=VulnerabilityRead,
+)
+def get_vulnerability(
+    vulnerability_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    vulnerability = db.query(Vulnerability).filter(
+        Vulnerability.id == vulnerability_id
+    ).first()
+
+    if vulnerability is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Vulnerability not found",
+        )
+
+    return vulnerability
+
+
+@router.put(
+    "/vulnerabilities/{vulnerability_id}",
+    response_model=VulnerabilityRead,
+)
+def update_vulnerability(
+    vulnerability_id: int,
+    vulnerability_data: VulnerabilityCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    vulnerability = db.query(Vulnerability).filter(
+        Vulnerability.id == vulnerability_id
+    ).first()
+
+    if vulnerability is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Vulnerability not found",
+        )
+
+    validate_vulnerability_data(vulnerability_data, db)
+
+    duplicate = db.query(Vulnerability).filter(
+        Vulnerability.cve_id == vulnerability_data.cve_id,
+        Vulnerability.id != vulnerability_id,
+    ).first()
+
+    if duplicate:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="CVE ID already exists",
+        )
+
+    payload = vulnerability_data.model_dump()
+    payload["severity"] = payload["severity"].lower()
+
+    for field, value in payload.items():
+        setattr(vulnerability, field, value)
+
+    db.commit()
+    db.refresh(vulnerability)
+
+    return vulnerability
+
+
+@router.delete(
+    "/vulnerabilities/{vulnerability_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def delete_vulnerability(
+    vulnerability_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    vulnerability = db.query(Vulnerability).filter(
+        Vulnerability.id == vulnerability_id
+    ).first()
+
+    if vulnerability is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Vulnerability not found",
+        )
+
+    if vulnerability.findings:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Cannot delete vulnerability while findings reference it",
+        )
+
+    db.delete(vulnerability)
+    db.commit()
+
+
+# ==================== FINDINGS ====================
+
+@router.post(
+    "/findings",
+    response_model=FindingRead,
+    status_code=status.HTTP_201_CREATED,
+)
+def create_finding(
+    finding_data: FindingCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    validate_finding_data(finding_data, db, current_user)
+
+    finding = Finding(**finding_data.model_dump())
+
+    db.add(finding)
+    db.commit()
+    db.refresh(finding)
+
+    return finding
+
+
+@router.get(
+    "/findings",
+    response_model=list[FindingRead],
+)
+def get_findings(
+    asset_id: int | None = Query(default=None),
+    finding_status: str | None = Query(default=None, alias="status"),
+    severity: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    query = (
+        db.query(Finding)
+        .join(Asset)
+        .filter(Asset.owner_id == current_user.id)
+    )
+
+    if asset_id is not None:
+        query = query.filter(Finding.asset_id == asset_id)
+
+    if finding_status:
+        if finding_status not in VALID_FINDING_STATUSES:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Invalid finding status filter",
+            )
+
+        query = query.filter(Finding.status == finding_status)
+
+    if severity:
+        normalized_severity = severity.lower()
+
+        if normalized_severity not in VALID_SEVERITIES:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Invalid severity filter",
+            )
+
+        query = query.join(Vulnerability).filter(
+            Vulnerability.severity == normalized_severity
+        )
+
+    return query.order_by(Finding.id.desc()).all()
+
+
+@router.get(
+    "/findings/{finding_id}",
+    response_model=FindingRead,
+)
+def get_finding(
+    finding_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    finding = (
+        db.query(Finding)
+        .join(Asset)
+        .filter(
+            Finding.id == finding_id,
+            Asset.owner_id == current_user.id,
+        )
+        .first()
+    )
+
+    if finding is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Finding not found",
+        )
+
+    return finding
+
+
+@router.put(
+    "/findings/{finding_id}",
+    response_model=FindingRead,
+)
+def update_finding(
+    finding_id: int,
+    finding_data: FindingCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    finding = (
+        db.query(Finding)
+        .join(Asset)
+        .filter(
+            Finding.id == finding_id,
+            Asset.owner_id == current_user.id,
+        )
+        .first()
+    )
+
+    if finding is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Finding not found",
+        )
+
+    validate_finding_data(finding_data, db, current_user)
+
+    for field, value in finding_data.model_dump().items():
+        setattr(finding, field, value)
+
+    db.commit()
+    db.refresh(finding)
+
+    return finding
+
+
+@router.delete(
+    "/findings/{finding_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def delete_finding(
+    finding_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    finding = (
+        db.query(Finding)
+        .join(Asset)
+        .filter(
+            Finding.id == finding_id,
+            Asset.owner_id == current_user.id,
+        )
+        .first()
+    )
+
+    if finding is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Finding not found",
+        )
+
+    db.delete(finding)
+    db.commit()

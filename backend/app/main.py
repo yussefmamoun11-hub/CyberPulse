@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.api.auth import router as auth_router
 from app.api.routes.assets import router as assets_router
 from app.api.routes.technologies import router as technologies_router
+from app.api.routes.vulnerabilities import router as vulnerabilities_router
 from app.database.session import get_db
 
 app = FastAPI(
@@ -16,6 +17,7 @@ app = FastAPI(
 app.include_router(auth_router)
 app.include_router(assets_router)
 app.include_router(technologies_router)
+app.include_router(vulnerabilities_router)
 
 
 @app.get("/")

@@ -486,7 +486,8 @@ def test_provider_sync_updates_job_status(
             pass
 
     class FakeProvider:
-        def fetch(self):
+        def fetch(self, **kwargs):
+            assert kwargs == {"sort_by": "publishDate"}
             return [
                 {"native_id": "NVD-1"},
                 {"native_id": "NVD-2"},
@@ -553,7 +554,8 @@ def test_provider_sync_reports_partial_success(
             pass
 
     class FakeProvider:
-        def fetch(self):
+        def fetch(self, **kwargs):
+            assert kwargs == {"sort_by": "publishDate"}
             return [
                 {"native_id": "NVD-1"},
                 {"native_id": "NVD-2"},

@@ -21,6 +21,9 @@ class Settings(BaseSettings):
 
     NVD_API_KEY: str | None = None
     GITHUB_TOKEN: str | None = None
+    NLP_SERVICE_URL: str | None = None
+    NLP_SERVICE_TIMEOUT_SECONDS: float = 30.0
+    NLP_SERVICE_INFERENCE_PATH: str = "/api/v1/infer"
     THREAT_INTEL_TIMEOUT_SECONDS: float = 20.0
 
     CELERY_BROKER_URL: str = "redis://localhost:6379/0"

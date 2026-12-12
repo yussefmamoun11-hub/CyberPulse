@@ -147,6 +147,7 @@ class NVDProvider(BaseProvider):
         max_pages=None,
         page_delay_seconds=None,
         sleep=None,
+        sort_by=None,
     ):
         records = []
         current_index = start_index
@@ -157,6 +158,9 @@ class NVDProvider(BaseProvider):
                 "startIndex": current_index,
                 "resultsPerPage": results_per_page,
             }
+
+            if sort_by:
+                params["sortBy"] = sort_by
 
             if last_mod_start_date:
                 params["lastModStartDate"] = last_mod_start_date

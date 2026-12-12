@@ -90,6 +90,18 @@ class FindingCreate(BaseModel):
     applicability_reason: Optional[str] = None
 
 
+class FindingUpdate(BaseModel):
+    asset_id: Optional[int] = None
+    vulnerability_id: Optional[int] = None
+    software_version_id: Optional[int] = None
+    status: Optional[str] = Field(default=None, max_length=50)
+    applicability_status: Optional[
+        Literal["affected", "not_affected", "unknown", "needs_review"]
+    ] = None
+    confidence_score: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    applicability_reason: Optional[str] = None
+
+
 class FindingRead(FindingCreate):
     model_config = ConfigDict(from_attributes=True)
 

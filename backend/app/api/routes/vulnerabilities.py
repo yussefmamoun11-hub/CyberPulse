@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy.orm import Session
+from sqlalchemy import func, or_
+from sqlalchemy.orm import Session, joinedload
 
 from app.api.auth import get_current_user
 from app.database.session import get_db
@@ -7,6 +8,7 @@ from app.models.identity_and_assets import Asset, SoftwareVersion, User
 from app.models.vulnerabilities_and_findings import (
     Evidence,
     Finding,
+    ProviderAdvisory,
     ThreatIntelligenceSource,
     Vulnerability,
 )
@@ -16,6 +18,7 @@ from app.schemas.vulnerabilities_and_findings import (
     FindingCreate,
     FindingRead,
     VulnerabilityCreate,
+    VulnerabilityDetailRead,
     VulnerabilityRead,
 )
 
@@ -163,6 +166,49 @@ def get_vulnerabilities(
         )
 
     return query.order_by(Vulnerability.id.desc()).all()
+
+
+@router.get(
+    "/vulnerabilities/by-cve/{cve_id}",
+    response_model=VulnerabilityDetailRead,
+)
+def get_vulnerability_by_cve(
+    cve_id: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    normalized_cve_id = cve_id.strip().upper()
+    vulnerability = db.query(Vulnerability).filter(
+        func.upper(Vulnerability.cve_id) == normalized_cve_id
+    ).first()
+
+    if vulnerability is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Vulnerability not found",
+        )
+
+    advisories = (
+        db.query(ProviderAdvisory)
+        .options(joinedload(ProviderAdvisory.source))
+        .filter(
+            or_(
+                ProviderAdvisory.vulnerability_id == vulnerability.id,
+                func.upper(ProviderAdvisory.cve_id) == normalized_cve_id,
+            )
+        )
+        .order_by(ProviderAdvisory.source_id, ProviderAdvisory.native_id)
+        .all()
+    )
+
+    vulnerability_data = VulnerabilityRead.model_validate(
+        vulnerability
+    ).model_dump()
+
+    return VulnerabilityDetailRead(
+        **vulnerability_data,
+        advisories=advisories,
+    )
 
 
 @router.get(

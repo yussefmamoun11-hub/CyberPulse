@@ -253,6 +253,35 @@ def test_update_technology(authenticated_user, sample_technology):
     assert response.json()["vendor"] == "Updated Vendor"
 
 
+def test_patch_technology_updates_only_supplied_fields(
+    authenticated_user,
+    sample_technology,
+):
+    response = client.patch(
+        f"/api/v1/technologies/{sample_technology['id']}",
+        headers=authenticated_user["headers"],
+        json={"vendor": "Patched Vendor"},
+    )
+
+    assert response.status_code == 200, response.text
+    assert response.json()["vendor"] == "Patched Vendor"
+    assert response.json()["name"] == sample_technology["name"]
+    assert response.json()["category"] == sample_technology["category"]
+
+
+def test_patch_technology_rejects_empty_update(
+    authenticated_user,
+    sample_technology,
+):
+    response = client.patch(
+        f"/api/v1/technologies/{sample_technology['id']}",
+        headers=authenticated_user["headers"],
+        json={},
+    )
+
+    assert response.status_code == 422
+
+
 def test_delete_technology(authenticated_user, sample_technology):
     response = client.delete(
         f"/api/v1/technologies/{sample_technology['id']}",
@@ -556,6 +585,46 @@ def test_update_software_version(
 
     assert response.status_code == 200
     assert response.json()["version"] == "3.0.0"
+
+
+def test_patch_software_version_updates_only_supplied_fields(
+    authenticated_user,
+    sample_software_version,
+):
+    response = client.patch(
+        f"/api/v1/software-versions/{sample_software_version['id']}",
+        headers=authenticated_user["headers"],
+        json={"version": "2.4.99"},
+    )
+
+    assert response.status_code == 200, response.text
+    assert response.json()["version"] == "2.4.99"
+    assert response.json()["asset_id"] == sample_software_version["asset_id"]
+    assert response.json()["technology_id"] == sample_software_version["technology_id"]
+
+
+def test_patch_software_version_rejects_other_users_asset(
+    authenticated_user,
+    second_user,
+    sample_software_version,
+):
+    other_asset = client.post(
+        "/api/v1/assets",
+        headers=second_user["headers"],
+        json={
+            "name": "Patch Ownership Test Asset",
+            "asset_type": "server",
+        },
+    )
+    assert other_asset.status_code == 201
+
+    response = client.patch(
+        f"/api/v1/software-versions/{sample_software_version['id']}",
+        headers=authenticated_user["headers"],
+        json={"asset_id": other_asset.json()["id"]},
+    )
+
+    assert response.status_code == 404
 
 
 def test_delete_software_version(

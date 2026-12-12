@@ -414,6 +414,30 @@ def test_github_parse_and_normalize():
         provider.client.close()
 
 
+def test_github_parse_accepts_string_and_object_references():
+    provider = GitHubAdvisoriesProvider(
+        client=make_client(lambda request: httpx.Response(200, json=[])),
+    )
+
+    try:
+        item = github_item()
+        item["references"] = [
+            "https://example.com/string-reference",
+            {"url": "https://example.com/object-reference"},
+            "",
+            {"title": "Reference without URL"},
+        ]
+
+        record = provider.parse_advisory(item)
+
+        assert record["references"] == [
+            "https://example.com/string-reference",
+            "https://example.com/object-reference",
+        ]
+    finally:
+        provider.client.close()
+
+
 def test_github_fetch_pagination():
     requested_pages = []
 

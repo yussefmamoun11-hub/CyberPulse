@@ -52,6 +52,9 @@ def user_factory():
             },
         }
 
+    create_user.created_technology_ids = created_technology_ids
+    create_user.created_vulnerability_ids = created_vulnerability_ids
+
     yield create_user
 
     db = SessionLocal()
@@ -151,21 +154,7 @@ def dashboard_data(authenticated_user, user_factory):
     assert technology_response.status_code == 201, technology_response.text
     technology = technology_response.json()
 
-    db = SessionLocal()
-    try:
-        user_factory  # Keep fixture lifetime and cleanup ordering explicit.
-        from app.models.identity_and_assets import Technology as TechnologyModel
-
-        created_technology = db.query(TechnologyModel).filter(
-            TechnologyModel.id == technology["id"]
-        ).one()
-        # The fixture cleanup discovers assets; record the shared technology
-        # so it can be removed after its software-version references.
-        # user_factory's closure holds the tracking arrays internally.
-        created_technology.name = created_technology.name
-        db.commit()
-    finally:
-        db.close()
+    user_factory.created_technology_ids.append(technology["id"])
 
     version_response = client.post(
         "/api/v1/software-versions",
@@ -194,6 +183,7 @@ def dashboard_data(authenticated_user, user_factory):
     )
     assert vulnerability_response.status_code == 201, vulnerability_response.text
     vulnerability = vulnerability_response.json()
+    user_factory.created_vulnerability_ids.append(vulnerability["id"])
 
     finding_response = client.post(
         "/api/v1/findings",

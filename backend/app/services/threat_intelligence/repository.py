@@ -233,7 +233,12 @@ def persist_advisories(db, source_name, advisories):
             except Exception:
                 failed += 1
 
-        source.last_synced_at = utcnow()
+        # Advance the provider checkpoint only after every fetched record
+        # has been persisted. A partial run must be retried from the previous
+        # checkpoint so failed records are not silently skipped.
+        if failed == 0:
+            source.last_synced_at = utcnow()
+
         db.commit()
 
         return {

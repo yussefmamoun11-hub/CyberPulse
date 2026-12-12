@@ -39,6 +39,13 @@ class TechnologyCreate(BaseModel):
     cpe_prefix: Optional[str] = Field(default=None, max_length=255)
 
 
+class TechnologyUpdate(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=1, max_length=255)
+    vendor: Optional[str] = Field(default=None, max_length=255)
+    category: Optional[str] = Field(default=None, min_length=1, max_length=100)
+    cpe_prefix: Optional[str] = Field(default=None, max_length=255)
+
+
 class TechnologyRead(TechnologyCreate):
     model_config = ConfigDict(from_attributes=True)
 
@@ -50,6 +57,14 @@ class SoftwareVersionCreate(BaseModel):
     asset_id: int
     technology_id: int
     version: str = Field(..., min_length=1, max_length=100)
+    cpe: Optional[str] = Field(default=None, max_length=255)
+    install_path: Optional[str] = Field(default=None, max_length=500)
+
+
+class SoftwareVersionUpdate(BaseModel):
+    asset_id: Optional[int] = None
+    technology_id: Optional[int] = None
+    version: Optional[str] = Field(default=None, min_length=1, max_length=100)
     cpe: Optional[str] = Field(default=None, max_length=255)
     install_path: Optional[str] = Field(default=None, max_length=500)
 

@@ -648,6 +648,35 @@ def test_filter_findings_by_severity(
     )
 
 
+def test_get_findings_for_asset_route(
+    authenticated_user,
+    sample_asset,
+    sample_finding,
+):
+    response = client.get(
+        f"/api/v1/assets/{sample_asset['id']}/findings",
+        headers=authenticated_user["headers"],
+    )
+
+    assert response.status_code == 200
+    assert any(
+        item["id"] == sample_finding["id"]
+        for item in response.json()
+    )
+
+
+def test_user_cannot_list_another_users_asset_findings(
+    second_user,
+    sample_asset,
+):
+    response = client.get(
+        f"/api/v1/assets/{sample_asset['id']}/findings",
+        headers=second_user["headers"],
+    )
+
+    assert response.status_code == 404
+
+
 def test_get_finding_by_id(
     authenticated_user,
     sample_finding,
@@ -694,6 +723,53 @@ def test_update_finding(
     assert response.status_code == 200
     assert response.json()["status"] == "confirmed"
     assert response.json()["confidence_score"] == 0.99
+
+
+def test_patch_finding_updates_only_supplied_fields(
+    authenticated_user,
+    sample_finding,
+):
+    response = client.patch(
+        f"/api/v1/findings/{sample_finding['id']}",
+        headers=authenticated_user["headers"],
+        json={
+            "applicability_status": "needs_review",
+            "confidence_score": 0.65,
+        },
+    )
+
+    assert response.status_code == 200, response.text
+    payload = response.json()
+    assert payload["applicability_status"] == "needs_review"
+    assert payload["confidence_score"] == 0.65
+    assert payload["status"] == "open"
+    assert payload["asset_id"] == sample_finding["asset_id"]
+
+
+def test_patch_finding_rejects_invalid_workflow_status(
+    authenticated_user,
+    sample_finding,
+):
+    response = client.patch(
+        f"/api/v1/findings/{sample_finding['id']}",
+        headers=authenticated_user["headers"],
+        json={"status": "unknown"},
+    )
+
+    assert response.status_code == 422
+
+
+def test_user_cannot_patch_another_users_finding(
+    second_user,
+    sample_finding,
+):
+    response = client.patch(
+        f"/api/v1/findings/{sample_finding['id']}",
+        headers=second_user["headers"],
+        json={"status": "confirmed"},
+    )
+
+    assert response.status_code == 404
 
 
 def test_delete_finding(

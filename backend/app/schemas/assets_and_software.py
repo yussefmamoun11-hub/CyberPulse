@@ -14,6 +14,16 @@ class AssetCreate(BaseModel):
     owner_id: Optional[int] = None
 
 
+class AssetUpdate(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=1, max_length=255)
+    asset_type: Optional[str] = Field(default=None, min_length=1, max_length=100)
+    ip_address: Optional[str] = Field(default=None, max_length=45)
+    hostname: Optional[str] = Field(default=None, max_length=255)
+    environment: Optional[str] = Field(default=None, max_length=50)
+    criticality: Optional[str] = Field(default=None, max_length=50)
+    description: Optional[str] = None
+
+
 class AssetRead(AssetCreate):
     model_config = ConfigDict(from_attributes=True)
 

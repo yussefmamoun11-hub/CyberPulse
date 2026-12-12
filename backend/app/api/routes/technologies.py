@@ -10,6 +10,8 @@ from app.schemas.assets_and_software import (
     SoftwareVersionRead,
     TechnologyCreate,
     TechnologyRead,
+    TechnologyUpdate,
+    SoftwareVersionUpdate,
 )
 
 router = APIRouter(
@@ -91,6 +93,49 @@ def update_technology(
         raise HTTPException(status_code=409, detail="Technology name already exists")
 
     for field, value in technology_data.model_dump().items():
+        setattr(technology, field, value)
+    db.commit()
+    db.refresh(technology)
+    return technology
+
+
+@router.patch("/technologies/{technology_id}", response_model=TechnologyRead)
+def patch_technology(
+    technology_id: int,
+    technology_data: TechnologyUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    technology = db.query(Technology).filter(
+        Technology.id == technology_id
+    ).first()
+    if technology is None:
+        raise HTTPException(status_code=404, detail="Technology not found")
+
+    updates = technology_data.model_dump(exclude_unset=True)
+    if not updates:
+        raise HTTPException(
+            status_code=422,
+            detail="At least one technology field must be provided",
+        )
+
+    merged = {
+        "name": technology.name,
+        "vendor": technology.vendor,
+        "category": technology.category,
+        "cpe_prefix": technology.cpe_prefix,
+    }
+    merged.update(updates)
+    validated = TechnologyCreate.model_validate(merged)
+
+    duplicate = db.query(Technology).filter(
+        Technology.name == validated.name,
+        Technology.id != technology_id,
+    ).first()
+    if duplicate:
+        raise HTTPException(status_code=409, detail="Technology name already exists")
+
+    for field, value in updates.items():
         setattr(technology, field, value)
     db.commit()
     db.refresh(technology)
@@ -285,6 +330,56 @@ def update_software_version(
         raise HTTPException(status_code=404, detail="Technology not found")
 
     for field, value in version_data.model_dump().items():
+        setattr(version, field, value)
+    db.commit()
+    db.refresh(version)
+    return version
+
+
+@router.patch("/software-versions/{version_id}", response_model=SoftwareVersionRead)
+def patch_software_version(
+    version_id: int,
+    version_data: SoftwareVersionUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    version = (
+        db.query(SoftwareVersion)
+        .join(Asset)
+        .filter(
+            SoftwareVersion.id == version_id,
+            Asset.owner_id == current_user.id,
+        )
+        .first()
+    )
+    if version is None:
+        raise HTTPException(status_code=404, detail="Software version not found")
+
+    updates = version_data.model_dump(exclude_unset=True)
+    if not updates:
+        raise HTTPException(
+            status_code=422,
+            detail="At least one software version field must be provided",
+        )
+
+    merged = {
+        "asset_id": version.asset_id,
+        "technology_id": version.technology_id,
+        "version": version.version,
+        "cpe": version.cpe,
+        "install_path": version.install_path,
+    }
+    merged.update(updates)
+    validated = SoftwareVersionCreate.model_validate(merged)
+
+    get_owned_asset(validated.asset_id, db, current_user)
+    technology = db.query(Technology).filter(
+        Technology.id == validated.technology_id
+    ).first()
+    if technology is None:
+        raise HTTPException(status_code=404, detail="Technology not found")
+
+    for field, value in updates.items():
         setattr(version, field, value)
     db.commit()
     db.refresh(version)

@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -21,6 +21,46 @@ class VulnerabilityRead(VulnerabilityCreate):
 
     id: int
     created_at: datetime
+
+
+class ThreatIntelligenceSourceSummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    source_type: str
+    base_url: Optional[str] = None
+    last_synced_at: Optional[datetime] = None
+
+
+class ProviderAdvisoryRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    source_id: int
+    native_id: str
+    cve_id: Optional[str] = None
+    title: Optional[str] = None
+    summary: Optional[str] = None
+    severity: Optional[str] = None
+    cvss_score: Optional[float] = None
+    cvss_vector: Optional[str] = None
+    package_ecosystem: Optional[str] = None
+    package_name: Optional[str] = None
+    affected_ranges: Optional[list[dict[str, Any]]] = None
+    aliases: Optional[list[str]] = None
+    references: Optional[list[str]] = None
+    known_exploited: Optional[bool] = None
+    date_added: Optional[date] = None
+    due_date: Optional[date] = None
+    published_at: Optional[datetime] = None
+    modified_at: Optional[datetime] = None
+    retrieved_at: datetime
+    source: ThreatIntelligenceSourceSummary
+
+
+class VulnerabilityDetailRead(VulnerabilityRead):
+    advisories: list[ProviderAdvisoryRead] = Field(default_factory=list)
 
 
 class EvidenceCreate(BaseModel):

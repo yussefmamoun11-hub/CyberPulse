@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - basel/platform-engineering
+      - yussef/platform-completion
     paths:
       - "backend/**"
       - "docker-compose.yml"

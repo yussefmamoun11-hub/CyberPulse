@@ -9,6 +9,7 @@ from app.models.conversations_and_actions import Conversation, Message
 from app.models.identity_and_assets import User
 from app.services.nlp_client import (
     NLPServiceUnavailable,
+    NLPServiceTimeout,
     get_nlp_inference_client,
 )
 
@@ -19,12 +20,21 @@ class FakeNLPClient:
     def __init__(self):
         self.payloads = []
         self.fail_with_unavailable = False
+        self.fail_with_timeout = False
+        self.fail_with_runtime_error = False
+        self.return_invalid_response = False
 
     def infer(self, payload):
         self.payloads.append(payload)
 
         if self.fail_with_unavailable:
             raise NLPServiceUnavailable("simulated unavailable service")
+        if self.fail_with_timeout:
+            raise NLPServiceTimeout("simulated timeout")
+        if self.fail_with_runtime_error:
+            raise RuntimeError("simulated internal NLP processing exception")
+        if self.return_invalid_response:
+            return {"intent": "ASSET_INFORMATION", "entities": "not-a-list"}
 
         text = payload["text"]
         opaque_id = payload["context"]["conversation_id"]
@@ -286,6 +296,90 @@ def test_nlp_unavailable_keeps_user_message_without_fake_assistant(
     assert fake_nlp_client.payloads[1]["context"]["conversation_id"] == (
         nlp_conversation_id
     )
+
+
+def test_nlp_timeout_keeps_user_message_without_assistant(
+    authenticated_user,
+    fake_nlp_client,
+):
+    fake_nlp_client.fail_with_timeout = True
+    conversation = create_conversation(authenticated_user["headers"])
+
+    response = client.post(
+        f"/api/v1/chat/conversations/{conversation['id']}/messages",
+        headers=authenticated_user["headers"],
+        json={"content": "Check the affected version"},
+    )
+    assert response.status_code == 504
+
+    history = client.get(
+        f"/api/v1/chat/conversations/{conversation['id']}/messages",
+        headers=authenticated_user["headers"],
+    )
+    assert history.status_code == 200
+    assert [message["sender"] for message in history.json()] == ["user"]
+
+
+def test_invalid_nlp_output_keeps_user_message_without_assistant(
+    authenticated_user,
+    fake_nlp_client,
+):
+    fake_nlp_client.return_invalid_response = True
+    conversation = create_conversation(authenticated_user["headers"])
+
+    response = client.post(
+        f"/api/v1/chat/conversations/{conversation['id']}/messages",
+        headers=authenticated_user["headers"],
+        json={"content": "Explain this CVE"},
+    )
+    assert response.status_code == 502
+
+    history = client.get(
+        f"/api/v1/chat/conversations/{conversation['id']}/messages",
+        headers=authenticated_user["headers"],
+    )
+    assert history.status_code == 200
+    assert [message["sender"] for message in history.json()] == ["user"]
+
+
+def test_unexpected_nlp_error_is_sanitized_and_user_message_is_saved(
+    authenticated_user,
+    fake_nlp_client,
+):
+    fake_nlp_client.fail_with_runtime_error = True
+    conversation = create_conversation(authenticated_user["headers"])
+
+    response = client.post(
+        f"/api/v1/chat/conversations/{conversation['id']}/messages",
+        headers=authenticated_user["headers"],
+        json={"content": "Assess my web server"},
+    )
+    assert response.status_code == 502
+    assert "simulated internal" not in response.text
+
+    history = client.get(
+        f"/api/v1/chat/conversations/{conversation['id']}/messages",
+        headers=authenticated_user["headers"],
+    )
+    assert history.status_code == 200
+    assert [message["sender"] for message in history.json()] == ["user"]
+
+
+def test_user_cannot_send_message_to_another_users_conversation(
+    authenticated_user,
+    second_user,
+    fake_nlp_client,
+):
+    conversation = create_conversation(authenticated_user["headers"])
+
+    response = client.post(
+        f"/api/v1/chat/conversations/{conversation['id']}/messages",
+        headers=second_user["headers"],
+        json={"content": "Try to access someone else's chat"},
+    )
+
+    assert response.status_code == 404
+    assert fake_nlp_client.payloads == []
 
 
 def test_message_request_cannot_change_conversation_id(

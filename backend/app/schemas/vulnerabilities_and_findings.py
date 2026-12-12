@@ -43,6 +43,9 @@ class FindingCreate(BaseModel):
     vulnerability_id: int
     software_version_id: Optional[int] = None
     status: str = Field(default="open", max_length=50)
+    applicability_status: Literal[
+        "affected", "not_affected", "unknown", "needs_review"
+    ] = "unknown"
     confidence_score: float = Field(default=0.0, ge=0.0, le=1.0)
     applicability_reason: Optional[str] = None
 
@@ -68,7 +71,7 @@ class MatchedVulnerabilityItem(BaseModel):
     title: str
     severity: str
     cvss_score: Optional[float] = None
-    applicability_status: Literal["affected", "not_affected", "unknown"] = "unknown"
+    applicability_status: Literal["affected", "not_affected", "unknown", "needs_review"] = "unknown"
     # Backward-compatible field: None is required for unknown applicability.
     is_applicable: Optional[bool] = None
     confidence_score: float = Field(ge=0.0, le=1.0)
@@ -92,6 +95,7 @@ class MatchedVulnerabilityItem(BaseModel):
             "affected": True,
             "not_affected": False,
             "unknown": None,
+            "needs_review": None,
         }[self.applicability_status]
         if self.is_applicable is not None and self.is_applicable is not expected:
             raise ValueError("is_applicable conflicts with applicability_status")

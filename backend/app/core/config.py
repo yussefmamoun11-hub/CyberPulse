@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     CELERY_TASK_SOFT_TIME_LIMIT_SECONDS: int = 240
     CELERY_TASK_TIME_LIMIT_SECONDS: int = 300
     CELERY_TASK_RETRY_BACKOFF_MAX_SECONDS: int = 300
+    NVD_TASK_SOFT_TIME_LIMIT_SECONDS: int = 1800
+    NVD_TASK_TIME_LIMIT_SECONDS: int = 1860
 
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),

@@ -260,6 +260,33 @@ def test_nlp_unavailable_keeps_user_message_without_fake_assistant(
     assert len(history.json()) == 1
     assert history.json()[0]["sender"] == "user"
 
+    # The opaque NLP conversation ID must survive an upstream failure.
+    db = SessionLocal()
+    try:
+        stored = db.query(Conversation).filter(
+            Conversation.id == conversation["id"]
+        ).one()
+        nlp_conversation_id = stored.context_state["nlp_conversation_id"]
+    finally:
+        db.close()
+
+    assert isinstance(nlp_conversation_id, str)
+    assert nlp_conversation_id
+
+    fake_nlp_client.fail_with_unavailable = False
+    retry = client.post(
+        f"/api/v1/chat/conversations/{conversation['id']}/messages",
+        headers=authenticated_user["headers"],
+        json={"content": "Continue the investigation"},
+    )
+    assert retry.status_code == 201, retry.text
+    assert fake_nlp_client.payloads[0]["context"]["conversation_id"] == (
+        nlp_conversation_id
+    )
+    assert fake_nlp_client.payloads[1]["context"]["conversation_id"] == (
+        nlp_conversation_id
+    )
+
 
 def test_message_request_cannot_change_conversation_id(
     authenticated_user,

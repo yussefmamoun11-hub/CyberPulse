@@ -224,6 +224,7 @@ def test_nvd_fetch_pagination_and_incremental_parameters():
             last_mod_start_date="2025-01-01T00:00:00.000",
             last_mod_end_date="2025-01-10T00:00:00.000",
             page_delay_seconds=0,
+            sort_by="publishDate",
         )
 
         assert len(records) == 2
@@ -233,6 +234,7 @@ def test_nvd_fetch_pagination_and_incremental_parameters():
         assert requested[0]["lastModStartDate"] == [
             "2025-01-01T00:00:00.000"
         ]
+        assert requested[0]["sortBy"] == ["publishDate"]
     finally:
         provider.client.close()
 
@@ -791,7 +793,7 @@ def test_nvd_initial_sync_uses_full_paginated_fetch(monkeypatch):
     records = task_module._fetch_records("nvd", provider)
 
     assert records == [{"native_id": "CVE-2026-00001"}]
-    assert provider.calls == [{}]
+    assert provider.calls == [{"sort_by": "publishDate"}]
     assert fake_db.closed is True
 
 

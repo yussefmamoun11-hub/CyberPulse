@@ -91,7 +91,7 @@ CISA KEV was also verified end-to-end through the API, Redis, Celery worker and 
 
 The other three providers were verified with bounded live fetch/parse requests, not a full catalog synchronization through Celery. Worker-path tests now exercise fetch/query, persistence, status updates and provider cleanup for NVD, CISA KEV, OSV and GitHub Advisories. A full initial NVD catalog sync and full GitHub catalog sync have not been run as a live production-scale exercise.
 
-NVD synchronization now uses the persisted provider checkpoint after the first full sync, sends incremental `lastModStartDate`/`lastModEndDate` queries with a five-minute overlap, splits windows to no more than 120 days, and advances the checkpoint only when all fetched records persist successfully. NVD pagination applies a rate-aware delay (shorter when an API key is configured) and the NVD Celery task has dedicated extended limits. Unit tests cover first-run behavior, incremental windows, naive timestamps, rate limiting, persistence checkpoint safety and task limits.
+NVD synchronization now uses the persisted provider checkpoint after the first full sync, sends incremental `lastModStartDate`/`lastModEndDate` queries with a five-minute overlap, splits windows to no more than 120 days, and advances the checkpoint only when all fetched records persist successfully. Initial offset pagination is ordered with `sortBy=publishDate`, following the [NVD CVE API guidance](https://nvd.nist.gov/developers/vulnerabilities) to reduce the risk of missing newly published CVEs while an initial catalog is being populated. NVD pagination applies a rate-aware delay (shorter when an API key is configured) and the NVD Celery task has dedicated extended limits. Unit tests cover first-run behavior, incremental windows, naive timestamps, safe initial ordering, rate limiting, persistence checkpoint safety and task limits.
 
 ### Tasks 09–10 — Alerts and remediation
 
@@ -236,7 +236,7 @@ See root [README.md](../README.md) for full setup details.
 - Backend CI succeeded after the Chat API test suite was introduced (commit `19ab5450795bf64517c8487707478e744744dc1a`).
 - Backend CI succeeded after Dashboard APIs and Dashboard tests were introduced (commit `05c74521d614d3d920655e3a1bc33b9c4b61eebd`).
 - Frontend CI succeeded on commit `32f1b73a830ec43fe2342b613e01bcc0a93eca75`.
-- Backend CI: `https://github.com/yussefmamoun11-hub/CyberPulse/actions/runs/48991529832` on commit `5ef4d0cce3688779ebb278f32a72eb98e7817ff1`: **225 passed**, 10 warnings; Alembic migration and Docker Compose validation succeeded.
+- Backend CI: `https://github.com/yussefmamoun11-hub/CyberPulse/actions/runs/48991848713` on implementation commit `227341ed3cea21327f37f0daecec8b03f2d306a0`: **225 passed**, 10 warnings; Alembic migration and Docker Compose validation succeeded.
 - Frontend CI: `https://github.com/yussefmamoun11-hub/CyberPulse/actions/runs/48991598818` on commit `e977c859ce83aead5c57f7e1913e8305f01c2c38`: Vitest Chat API service tests, TypeScript validation and production build all succeeded.
 
 ## 7. Known limitations and remaining integration work

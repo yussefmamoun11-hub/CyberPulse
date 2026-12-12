@@ -111,12 +111,12 @@ describe("chatService API contract", () => {
   it("maps network failures to an explicit API connection error", async () => {
     fetchMock.mockRejectedValueOnce(new TypeError("network unavailable"));
 
-    const request = chatService.listConversations("test-token");
+    const error = await chatService
+      .listConversations("test-token")
+      .catch((caught: unknown) => caught);
 
-    await expect(request).rejects.toMatchObject({
-      name: "ApiError",
-      status: 0,
-    });
-    await expect(request).rejects.toThrow("Unable to connect");
+    expect(error).toBeInstanceOf(ApiError);
+    expect((error as ApiError).status).toBe(0);
+    expect((error as Error).message).toContain("Unable to connect");
   });
 });

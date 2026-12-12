@@ -9,7 +9,7 @@
 The completion branch was created from the verified Basel branch head:
 
 - Basel base commit: `706c38eb913287ee195701a369082f9d8eda7954`
-- Comparison at handoff: completion branch was 70 commits ahead and 0 commits behind that Basel head.
+- Branch lineage: the completion branch was created directly from Basel base commit `706c38eb913287ee195701a369082f9d8eda7954`. Check the live compare/PR status before merge rather than relying on a static ahead/behind count.
 - The completion branch contains the Basel snapshot plus additive implementation, test, documentation and CI changes.
 - The `basel/platform-engineering` branch itself was not force-updated or rewritten.
 - Do not merge `yussef/nlp-engineering` into this branch without a reviewed integration plan; the two branches have separate ownership/history.
@@ -43,7 +43,8 @@ git status --short
 - Reused the existing Technology and SoftwareVersion models.
 - Added asset-technology association create/list/remove endpoints.
 - Added duplicate association protection and owner-scoped asset checks.
-- Added seven tests for association creation, listing, duplicate protection, removal and cross-user isolation.
+- Added partial `PATCH` update endpoints for Technology and SoftwareVersion while preserving existing full `PUT` compatibility.
+- Added tests for association operations, partial updates, empty-patch rejection and cross-user asset ownership.
 
 ### Task 05 — Vulnerabilities and findings
 
@@ -88,7 +89,9 @@ CISA KEV was also verified end-to-end through the API, Redis, Celery worker and 
 - Failed: 0.
 - Persisted CISA KEV ProviderAdvisory rows: 1,826.
 
-The other three providers were verified with bounded live fetch/parse requests, not a full catalog synchronization through Celery. Do not describe those as full catalog worker-sync proof.
+The other three providers were verified with bounded live fetch/parse requests, not a full catalog synchronization through Celery. Worker-path tests now exercise fetch/query, persistence, status updates and provider cleanup for NVD, CISA KEV, OSV and GitHub Advisories. A full initial NVD catalog sync and full GitHub catalog sync have not been run as a live production-scale exercise.
+
+NVD synchronization now uses the persisted provider checkpoint after the first full sync, sends incremental `lastModStartDate`/`lastModEndDate` queries with a five-minute overlap, splits windows to no more than 120 days, and advances the checkpoint only when all fetched records persist successfully. NVD pagination applies a rate-aware delay (shorter when an API key is configured) and the NVD Celery task has dedicated extended limits. Unit tests cover first-run behavior, incremental windows, naive timestamps, rate limiting, persistence checkpoint safety and task limits.
 
 ### Tasks 09–10 — Alerts and remediation
 
@@ -114,7 +117,7 @@ Behavior:
 - Assistant messages and updated context are persisted only after validating an NLP response.
 - Entity offsets and relation references are validated using the existing NLP adapter.
 - The Backend does not fabricate assistant responses when NLP is unavailable or returns invalid data.
-- Regression tests cover conversation persistence, assistant response, history, identity separation, unauthorized access and unavailable NLP.
+- Regression tests cover conversation persistence, assistant response, history, identity separation, unauthorized access, NLP unavailable/timeout, invalid NLP output and unexpected processing errors. The Backend never fabricates assistant output.
 
 The HTTP client is configurable through `NLP_SERVICE_URL`, `NLP_SERVICE_TIMEOUT_SECONDS` and `NLP_SERVICE_INFERENCE_PATH`. The expected contract is documented in [CHAT_API_CONTRACT.md](CHAT_API_CONTRACT.md).
 
@@ -135,7 +138,7 @@ Created `frontend/` with:
 
 The Chat UI calls the real Backend Chat API. When the Backend returns an NLP service error after persisting a user message, the UI reloads history rather than displaying a made-up assistant result.
 
-Frontend CI completed successfully on commit `32f1b73a830ec43fe2342b613e01bcc0a93eca75`, including TypeScript validation and production build.
+Added Vitest Chat API contract tests for conversation listing/creation, history retrieval, message submission, Backend error propagation and network failures. Frontend CI now runs the tests, TypeScript validation and production build.
 
 ### Task 13 — Dashboard data APIs
 
@@ -157,8 +160,9 @@ Counting definitions, filters, pagination and global provider-status limitation 
 - Added Chat API and Dashboard API contracts.
 - Updated root README and environment examples.
 - Added this platform handoff record.
-- Backend CI passed after Chat and Dashboard API implementation. The most recent Backend CI run after the final Finding PATCH and Compose environment updates must be checked before marking the final handoff green.
-- Frontend CI passed TypeScript validation and production build.
+- Backend CI validates database migrations, the complete pytest suite and `docker compose config -q`.
+- Frontend CI validates Chat API service tests, TypeScript and the production build.
+- Latest run URLs and exact pass counts are recorded below after the final commit is green.
 
 ## 3. Database changes
 
@@ -211,6 +215,7 @@ Set-Location frontend
 Copy-Item .env.example .env
 npm install
 npm run typecheck
+npm test
 npm run build
 npm run dev
 ```
@@ -231,7 +236,8 @@ See root [README.md](../README.md) for full setup details.
 - Backend CI succeeded after the Chat API test suite was introduced (commit `19ab5450795bf64517c8487707478e744744dc1a`).
 - Backend CI succeeded after Dashboard APIs and Dashboard tests were introduced (commit `05c74521d614d3d920655e3a1bc33b9c4b61eebd`).
 - Frontend CI succeeded on commit `32f1b73a830ec43fe2342b613e01bcc0a93eca75`.
-- Latest Backend CI after Task 05 PATCH changes and Compose NLP environment propagation: see the latest run linked from the `yussef/platform-completion` branch.
+- Final Backend CI on the current handoff commit: recorded after the latest NVD worker and all-provider test updates.
+- Final Frontend CI: `https://github.com/yussefmamoun11-hub/CyberPulse/actions/runs/48990924873` (Vitest tests, TypeScript validation and production build all succeeded).
 
 ## 7. Known limitations and remaining integration work
 
@@ -242,7 +248,7 @@ See root [README.md](../README.md) for full setup details.
 5. The current frontend stores the short-lived bearer token in `sessionStorage`; production should review the threat model and consider a Backend-managed HttpOnly-cookie/BFF approach.
 6. Local cross-origin production deployment needs an explicit CORS configuration; local Vite development uses a same-origin proxy.
 7. Technology/Vulnerability catalog records and BackgroundJobs are shared platform data in the current schema. A production role/administrative policy for shared catalog writes and global job control should be agreed before multi-tenant production use.
-8. CISA KEV live persistence is proven. NVD, OSV and GitHub Advisories were live fetched and parsed with bounded page/package queries; full background synchronization for those providers was not executed as part of this smoke test.
+8. CISA KEV live persistence is proven. NVD, OSV and GitHub Advisories were live fetched and parsed with bounded page/package queries. Provider worker execution is covered by deterministic tests; a full production-scale initial NVD catalog sync and full GitHub catalog sync have not yet been run live. The first NVD sync can take materially longer because it imports the existing catalog; the configured worker task has an extended limit and rate-aware pagination.
 
 ## 8. Boundary for Yussef's next work
 

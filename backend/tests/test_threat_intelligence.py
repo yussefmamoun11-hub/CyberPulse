@@ -9,6 +9,7 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.database.session import Base
+from app.core.config import settings
 from app.models import ProviderAdvisory, ThreatIntelligenceSource, Vulnerability
 from app.services.threat_intelligence.base import BaseProvider
 from app.services.threat_intelligence.errors import (
@@ -222,6 +223,7 @@ def test_nvd_fetch_pagination_and_incremental_parameters():
             results_per_page=1,
             last_mod_start_date="2025-01-01T00:00:00.000",
             last_mod_end_date="2025-01-10T00:00:00.000",
+            page_delay_seconds=0,
         )
 
         assert len(records) == 2
@@ -231,6 +233,47 @@ def test_nvd_fetch_pagination_and_incremental_parameters():
         assert requested[0]["lastModStartDate"] == [
             "2025-01-01T00:00:00.000"
         ]
+    finally:
+        provider.client.close()
+
+
+def test_nvd_fetch_applies_default_rate_limit_delay():
+    requested_pages = []
+    delays = []
+
+    def handler(request):
+        page_start = int(request.url.params["startIndex"])
+        requested_pages.append(page_start)
+
+        if page_start == 0:
+            return httpx.Response(
+                200,
+                json={
+                    "totalResults": 2,
+                    "vulnerabilities": [nvd_item("CVE-2025-00011")],
+                },
+            )
+
+        return httpx.Response(
+            200,
+            json={
+                "totalResults": 2,
+                "vulnerabilities": [nvd_item("CVE-2025-00012")],
+            },
+        )
+
+    provider = NVDProvider(client=make_client(handler))
+
+    try:
+        records = provider.fetch(
+            results_per_page=1,
+            sleep=delays.append,
+        )
+
+        assert len(records) == 2
+        assert requested_pages == [0, 1]
+        expected_delay = 0.7 if settings.NVD_API_KEY else 6.2
+        assert delays == [expected_delay]
     finally:
         provider.client.close()
 

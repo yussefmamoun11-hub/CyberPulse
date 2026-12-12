@@ -156,6 +156,9 @@ class Finding(Base):
         nullable=True,
     )
     status = Column(String(50), default="open", index=True, nullable=False)
+    applicability_status = Column(
+        String(30), default="unknown", server_default="unknown", index=True, nullable=False
+    )
     confidence_score = Column(Float, default=0.0, nullable=False)
     applicability_reason = Column(Text, nullable=True)
     detected_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)

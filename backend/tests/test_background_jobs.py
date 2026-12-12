@@ -416,6 +416,11 @@ def test_provider_sync_updates_job_status(
         "SessionLocal",
         FakeDB,
     )
+    monkeypatch.setattr(
+        task_module,
+        "_get_provider_last_synced_at",
+        lambda provider_name: None,
+    )
 
     monkeypatch.setattr(
         task_module,
@@ -480,6 +485,11 @@ def test_provider_sync_reports_partial_success(
         task_module,
         "SessionLocal",
         FakeDB,
+    )
+    monkeypatch.setattr(
+        task_module,
+        "_get_provider_last_synced_at",
+        lambda provider_name: None,
     )
 
     monkeypatch.setattr(

@@ -236,8 +236,8 @@ See root [README.md](../README.md) for full setup details.
 - Backend CI succeeded after the Chat API test suite was introduced (commit `19ab5450795bf64517c8487707478e744744dc1a`).
 - Backend CI succeeded after Dashboard APIs and Dashboard tests were introduced (commit `05c74521d614d3d920655e3a1bc33b9c4b61eebd`).
 - Frontend CI succeeded on commit `32f1b73a830ec43fe2342b613e01bcc0a93eca75`.
-- Final Backend CI on the current handoff commit: recorded after the latest NVD worker and all-provider test updates.
-- Final Frontend CI: `https://github.com/yussefmamoun11-hub/CyberPulse/actions/runs/48990924873` (Vitest tests, TypeScript validation and production build all succeeded).
+- Backend CI: `https://github.com/yussefmamoun11-hub/CyberPulse/actions/runs/48991529832` on commit `5ef4d0cce3688779ebb278f32a72eb98e7817ff1`: **225 passed**, 10 warnings; Alembic migration and Docker Compose validation succeeded.
+- Frontend CI: `https://github.com/yussefmamoun11-hub/CyberPulse/actions/runs/48991598818` on commit `e977c859ce83aead5c57f7e1913e8305f01c2c38`: Vitest Chat API service tests, TypeScript validation and production build all succeeded.
 
 ## 7. Known limitations and remaining integration work
 

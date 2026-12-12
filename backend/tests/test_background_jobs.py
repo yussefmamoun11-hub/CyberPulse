@@ -300,6 +300,17 @@ def test_enqueue_failure_marks_job_as_failed(
         db.close()
 
 
+def test_nvd_sync_uses_dedicated_extended_time_limits():
+    assert (
+        task_module.sync_nvd.soft_time_limit
+        == task_module.settings.NVD_TASK_SOFT_TIME_LIMIT_SECONDS
+    )
+    assert (
+        task_module.sync_nvd.time_limit
+        == task_module.settings.NVD_TASK_TIME_LIMIT_SECONDS
+    )
+
+
 def test_all_six_celery_tasks_are_registered():
     expected = {
         "threat_intelligence.sync_nvd",

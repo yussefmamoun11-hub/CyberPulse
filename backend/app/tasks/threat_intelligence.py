@@ -424,7 +424,12 @@ def _execute_provider_task(
         raise
 
 
-@celery_app.task(bind=True, name="threat_intelligence.sync_nvd")
+@celery_app.task(
+    bind=True,
+    name="threat_intelligence.sync_nvd",
+    soft_time_limit=settings.NVD_TASK_SOFT_TIME_LIMIT_SECONDS,
+    time_limit=settings.NVD_TASK_TIME_LIMIT_SECONDS,
+)
 def sync_nvd(self, job_id):
     return _execute_provider_task(self, "nvd", job_id)
 

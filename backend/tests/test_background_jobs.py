@@ -396,6 +396,85 @@ def test_error_summary_does_not_expose_exception_details():
     assert "super-secret-value" not in summary
 
 
+@pytest.mark.parametrize(
+    "provider_key,provider_name,osv_queries",
+    [
+        ("cisa_kev", "CISA KEV", None),
+        (
+            "osv",
+            "OSV",
+            [{"package": {"ecosystem": "PyPI", "name": "requests"}, "version": "2.31.0"}],
+        ),
+        ("github_advisories", "GitHub Security Advisories", None),
+    ],
+)
+def test_each_provider_background_worker_fetches_persists_and_closes(
+    monkeypatch,
+    provider_key,
+    provider_name,
+    osv_queries,
+):
+    persisted = {}
+    updates = []
+    provider_closed = []
+
+    class FakeDB:
+        def close(self):
+            pass
+
+    class FakeProvider:
+        def fetch(self):
+            return [{"native_id": f"{provider_key}-advisory-001"}]
+
+        def query_batch(self, queries):
+            assert queries == osv_queries
+            return [[{"native_id": "GHSA-osv-test-001"}]]
+
+        def close(self):
+            provider_closed.append(True)
+
+    monkeypatch.setitem(
+        task_module.PROVIDERS,
+        provider_key,
+        (provider_name, FakeProvider),
+    )
+    monkeypatch.setattr(task_module, "SessionLocal", FakeDB)
+    monkeypatch.setattr(
+        task_module,
+        "update_job",
+        lambda job_id, **kwargs: updates.append(kwargs),
+    )
+    monkeypatch.setattr(
+        task_module,
+        "persist_advisories",
+        lambda db, name, records: persisted.update({
+            "provider": name,
+            "records": records,
+        }) or {
+            "total": len(records),
+            "inserted": len(records),
+            "updated": 0,
+            "failed": 0,
+        },
+    )
+
+    result = task_module._run_provider_sync(
+        provider_key,
+        f"test-{provider_key}-job",
+        osv_queries=osv_queries,
+    )
+
+    assert result["status"] == "success"
+    assert result["provider"] == provider_name
+    assert result["processed_records"] == 1
+    assert result["failed_records"] == 0
+    assert persisted["provider"] == provider_name
+    assert len(persisted["records"]) == 1
+    assert updates[0]["status"] == "running"
+    assert updates[-1]["status"] == "success"
+    assert provider_closed == [True]
+
+
 def test_provider_sync_updates_job_status(
     monkeypatch,
 ):

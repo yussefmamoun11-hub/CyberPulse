@@ -1,5 +1,5 @@
 
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import parse_qs, urlparse
 
 import httpx
@@ -9,6 +9,7 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.database.session import Base
+from app.core.config import settings
 from app.models import ProviderAdvisory, ThreatIntelligenceSource, Vulnerability
 from app.services.threat_intelligence.base import BaseProvider
 from app.services.threat_intelligence.errors import (
@@ -24,6 +25,7 @@ from app.services.threat_intelligence.providers import (
     OSVProvider,
 )
 from app.services.threat_intelligence.repository import persist_advisories
+from app.tasks import threat_intelligence as task_module
 
 
 @pytest.fixture
@@ -221,6 +223,8 @@ def test_nvd_fetch_pagination_and_incremental_parameters():
             results_per_page=1,
             last_mod_start_date="2025-01-01T00:00:00.000",
             last_mod_end_date="2025-01-10T00:00:00.000",
+            page_delay_seconds=0,
+            sort_by="publishDate",
         )
 
         assert len(records) == 2
@@ -230,6 +234,48 @@ def test_nvd_fetch_pagination_and_incremental_parameters():
         assert requested[0]["lastModStartDate"] == [
             "2025-01-01T00:00:00.000"
         ]
+        assert requested[0]["sortBy"] == ["publishDate"]
+    finally:
+        provider.client.close()
+
+
+def test_nvd_fetch_applies_default_rate_limit_delay():
+    requested_pages = []
+    delays = []
+
+    def handler(request):
+        page_start = int(request.url.params["startIndex"])
+        requested_pages.append(page_start)
+
+        if page_start == 0:
+            return httpx.Response(
+                200,
+                json={
+                    "totalResults": 2,
+                    "vulnerabilities": [nvd_item("CVE-2025-00011")],
+                },
+            )
+
+        return httpx.Response(
+            200,
+            json={
+                "totalResults": 2,
+                "vulnerabilities": [nvd_item("CVE-2025-00012")],
+            },
+        )
+
+    provider = NVDProvider(client=make_client(handler))
+
+    try:
+        records = provider.fetch(
+            results_per_page=1,
+            sleep=delays.append,
+        )
+
+        assert len(records) == 2
+        assert requested_pages == [0, 1]
+        expected_delay = 0.7 if settings.NVD_API_KEY else 6.2
+        assert delays == [expected_delay]
     finally:
         provider.client.close()
 
@@ -410,6 +456,30 @@ def test_github_parse_and_normalize():
         assert record["package_ecosystem"] == "npm"
         assert record["package_name"] == "sample-package"
         assert len(record["affected_ranges"]) == 1
+    finally:
+        provider.client.close()
+
+
+def test_github_parse_accepts_string_and_object_references():
+    provider = GitHubAdvisoriesProvider(
+        client=make_client(lambda request: httpx.Response(200, json=[])),
+    )
+
+    try:
+        item = github_item()
+        item["references"] = [
+            "https://example.com/string-reference",
+            {"url": "https://example.com/object-reference"},
+            "",
+            {"title": "Reference without URL"},
+        ]
+
+        record = provider.parse_advisory(item)
+
+        assert record["references"] == [
+            "https://example.com/string-reference",
+            "https://example.com/object-reference",
+        ]
     finally:
         provider.client.close()
 
@@ -684,3 +754,170 @@ def test_persist_advisory_with_missing_severity_and_summary(db_session):
 
     assert vulnerability.description == "CVE-2025-99999"
     assert vulnerability.severity == "unknown"
+
+
+# =========================
+# NVD WORKER CHECKPOINT TESTS
+# =========================
+
+def test_nvd_initial_sync_uses_full_paginated_fetch(monkeypatch):
+    class FakeQuery:
+        def filter(self, *args):
+            return self
+
+        def first(self):
+            return None
+
+    class FakeDB:
+        closed = False
+
+        def query(self, model):
+            assert model is ThreatIntelligenceSource
+            return FakeQuery()
+
+        def close(self):
+            self.closed = True
+
+    fake_db = FakeDB()
+    monkeypatch.setattr(task_module, "SessionLocal", lambda: fake_db)
+
+    class FakeProvider:
+        def __init__(self):
+            self.calls = []
+
+        def fetch(self, **kwargs):
+            self.calls.append(kwargs)
+            return [{"native_id": "CVE-2026-00001"}]
+
+    provider = FakeProvider()
+    records = task_module._fetch_records("nvd", provider)
+
+    assert records == [{"native_id": "CVE-2026-00001"}]
+    assert provider.calls == [{"sort_by": "publishDate"}]
+    assert fake_db.closed is True
+
+
+def test_nvd_incremental_sync_splits_windows_to_api_limit(monkeypatch):
+    checkpoint = datetime(2025, 1, 1, tzinfo=timezone.utc)
+    current_time = checkpoint + timedelta(days=250)
+
+    class FakeQuery:
+        def filter(self, *args):
+            return self
+
+        def first(self):
+            return type(
+                "Source",
+                (),
+                {"last_synced_at": checkpoint},
+            )()
+
+    class FakeDB:
+        closed = False
+
+        def query(self, model):
+            assert model is ThreatIntelligenceSource
+            return FakeQuery()
+
+        def close(self):
+            self.closed = True
+
+    fake_db = FakeDB()
+    monkeypatch.setattr(task_module, "SessionLocal", lambda: fake_db)
+    monkeypatch.setattr(task_module, "utcnow", lambda: current_time)
+
+    class FakeProvider:
+        def __init__(self):
+            self.calls = []
+
+        def fetch(self, **kwargs):
+            self.calls.append(kwargs)
+            return [{"native_id": f"page-{len(self.calls)}"}]
+
+    provider = FakeProvider()
+    records = task_module._fetch_records("nvd", provider)
+
+    assert len(records) == 3
+    assert len(provider.calls) == 3
+    assert fake_db.closed is True
+
+    parsed_windows = [
+        (
+            datetime.fromisoformat(
+                call["last_mod_start_date"].replace("Z", "+00:00")
+            ),
+            datetime.fromisoformat(
+                call["last_mod_end_date"].replace("Z", "+00:00")
+            ),
+        )
+        for call in provider.calls
+    ]
+
+    for start, end in parsed_windows:
+        assert end > start
+        assert end - start <= timedelta(days=120)
+
+    assert parsed_windows[0][0] == checkpoint - timedelta(minutes=5)
+    assert parsed_windows[-1][1] == current_time
+    assert parsed_windows[0][1] == parsed_windows[1][0]
+    assert parsed_windows[1][1] == parsed_windows[2][0]
+
+
+def test_nvd_incremental_sync_handles_naive_database_timestamp(monkeypatch):
+    checkpoint = datetime(2026, 1, 1)
+    current_time = datetime(2026, 1, 2, tzinfo=timezone.utc)
+
+    class FakeQuery:
+        def filter(self, *args):
+            return self
+
+        def first(self):
+            return type(
+                "Source",
+                (),
+                {"last_synced_at": checkpoint},
+            )()
+
+    class FakeDB:
+        def query(self, model):
+            return FakeQuery()
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(task_module, "SessionLocal", FakeDB)
+    monkeypatch.setattr(task_module, "utcnow", lambda: current_time)
+
+    class FakeProvider:
+        def __init__(self):
+            self.calls = []
+
+        def fetch(self, **kwargs):
+            self.calls.append(kwargs)
+            return []
+
+    provider = FakeProvider()
+    task_module._fetch_records("nvd", provider)
+
+    assert len(provider.calls) == 1
+    assert provider.calls[0]["last_mod_start_date"].endswith("Z")
+    assert provider.calls[0]["last_mod_end_date"].endswith("Z")
+
+
+def test_partial_advisory_persistence_does_not_advance_provider_checkpoint(
+    db_session,
+):
+    result = persist_advisories(
+        db_session,
+        "NVD",
+        [{"title": "Missing native identifier"}],
+    )
+
+    assert result["failed"] == 1
+
+    source = (
+        db_session.query(ThreatIntelligenceSource)
+        .filter_by(name="NVD")
+        .one()
+    )
+    assert source.last_synced_at is None

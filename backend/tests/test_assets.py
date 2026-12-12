@@ -224,3 +224,30 @@ def test_user_cannot_delete_another_users_asset(
     )
 
     assert response.status_code == 404
+
+def test_asset_search_and_filters(authenticated_user, sample_asset):
+    response = client.get(
+        "/api/v1/assets",
+        headers=authenticated_user["headers"],
+        params={
+            "search": "Test Server",
+            "asset_type": "server",
+            "environment": "staging",
+            "criticality": "high",
+        },
+    )
+
+    assert response.status_code == 200
+    assert [item["id"] for item in response.json()] == [sample_asset["id"]]
+
+
+def test_asset_partial_update(authenticated_user, sample_asset):
+    response = client.patch(
+        f"/api/v1/assets/{sample_asset['id']}",
+        headers=authenticated_user["headers"],
+        json={"criticality": "critical"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["name"] == sample_asset["name"]
+    assert response.json()["criticality"] == "critical"

@@ -29,6 +29,20 @@ class ChatMessageCreate(BaseModel):
     context: Optional[ConversationContext] = None
 
 
+class ConversationCreate(BaseModel):
+    title: Optional[str] = Field(default=None, min_length=1, max_length=255)
+
+
+class ConversationRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    is_active: bool
+    created_at: datetime
+    updated_at: datetime
+
+
 class ChatMessageRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -39,6 +53,13 @@ class ChatMessageRead(BaseModel):
     detected_intent: Optional[str] = None
     extracted_entities: Optional[dict[str, Any]] = None
     created_at: datetime
+    nlp_metadata: Optional[dict[str, Any]] = None
+
+
+class ChatTurnRead(BaseModel):
+    conversation: ConversationRead
+    user_message: ChatMessageRead
+    assistant_message: ChatMessageRead
 
 
 class ExtractedEntity(BaseModel):

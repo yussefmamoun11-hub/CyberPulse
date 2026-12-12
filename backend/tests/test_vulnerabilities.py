@@ -7,7 +7,12 @@ from fastapi.testclient import TestClient
 from app.database.session import SessionLocal
 from app.main import app
 from app.models.identity_and_assets import Asset, SoftwareVersion, User
-from app.models.vulnerabilities_and_findings import Finding, Vulnerability
+from app.models.vulnerabilities_and_findings import (
+    Finding,
+    ProviderAdvisory,
+    ThreatIntelligenceSource,
+    Vulnerability,
+)
 
 client = TestClient(app)
 
@@ -358,6 +363,76 @@ def test_get_vulnerability_by_id(
     assert response.json()["id"] == sample_vulnerability["id"]
 
 
+def test_get_vulnerability_by_cve_returns_provider_advisories(
+    authenticated_user,
+    sample_vulnerability,
+):
+    db = SessionLocal()
+    source_id = None
+    advisory_id = None
+
+    try:
+        source = ThreatIntelligenceSource(
+            name=f"Test Provider {uuid.uuid4().hex}",
+            source_type="test",
+            base_url="https://example.com/advisories",
+        )
+        db.add(source)
+        db.flush()
+        source_id = source.id
+
+        advisory = ProviderAdvisory(
+            source_id=source.id,
+            native_id=f"TEST-{uuid.uuid4().hex[:12]}",
+            cve_id=sample_vulnerability["cve_id"],
+            vulnerability_id=sample_vulnerability["id"],
+            title="Provider advisory for test CVE",
+            summary="Source-specific advisory details.",
+            severity="high",
+            references=["https://example.com/advisory"],
+            aliases=[sample_vulnerability["cve_id"]],
+        )
+        db.add(advisory)
+        db.commit()
+        advisory_id = advisory.id
+
+        response = client.get(
+            f"/api/v1/vulnerabilities/by-cve/{sample_vulnerability['cve_id'].lower()}",
+            headers=authenticated_user["headers"],
+        )
+
+        assert response.status_code == 200
+        payload = response.json()
+        assert payload["cve_id"] == sample_vulnerability["cve_id"]
+        assert len(payload["advisories"]) == 1
+        assert payload["advisories"][0]["native_id"] == advisory.native_id
+        assert payload["advisories"][0]["references"] == [
+            "https://example.com/advisory"
+        ]
+        assert payload["advisories"][0]["source"]["name"] == source.name
+
+    finally:
+        if advisory_id is not None:
+            db.query(ProviderAdvisory).filter(
+                ProviderAdvisory.id == advisory_id
+            ).delete(synchronize_session=False)
+        if source_id is not None:
+            db.query(ThreatIntelligenceSource).filter(
+                ThreatIntelligenceSource.id == source_id
+            ).delete(synchronize_session=False)
+        db.commit()
+        db.close()
+
+
+def test_get_vulnerability_by_unknown_cve_returns_404(authenticated_user):
+    response = client.get(
+        "/api/v1/vulnerabilities/by-cve/CVE-2099-99999",
+        headers=authenticated_user["headers"],
+    )
+
+    assert response.status_code == 404
+
+
 def test_get_nonexistent_vulnerability(authenticated_user):
     response = client.get(
         "/api/v1/vulnerabilities/999999",
@@ -573,6 +648,35 @@ def test_filter_findings_by_severity(
     )
 
 
+def test_get_findings_for_asset_route(
+    authenticated_user,
+    sample_asset,
+    sample_finding,
+):
+    response = client.get(
+        f"/api/v1/assets/{sample_asset['id']}/findings",
+        headers=authenticated_user["headers"],
+    )
+
+    assert response.status_code == 200
+    assert any(
+        item["id"] == sample_finding["id"]
+        for item in response.json()
+    )
+
+
+def test_user_cannot_list_another_users_asset_findings(
+    second_user,
+    sample_asset,
+):
+    response = client.get(
+        f"/api/v1/assets/{sample_asset['id']}/findings",
+        headers=second_user["headers"],
+    )
+
+    assert response.status_code == 404
+
+
 def test_get_finding_by_id(
     authenticated_user,
     sample_finding,
@@ -619,6 +723,53 @@ def test_update_finding(
     assert response.status_code == 200
     assert response.json()["status"] == "confirmed"
     assert response.json()["confidence_score"] == 0.99
+
+
+def test_patch_finding_updates_only_supplied_fields(
+    authenticated_user,
+    sample_finding,
+):
+    response = client.patch(
+        f"/api/v1/findings/{sample_finding['id']}",
+        headers=authenticated_user["headers"],
+        json={
+            "applicability_status": "needs_review",
+            "confidence_score": 0.65,
+        },
+    )
+
+    assert response.status_code == 200, response.text
+    payload = response.json()
+    assert payload["applicability_status"] == "needs_review"
+    assert payload["confidence_score"] == 0.65
+    assert payload["status"] == "open"
+    assert payload["asset_id"] == sample_finding["asset_id"]
+
+
+def test_patch_finding_rejects_invalid_workflow_status(
+    authenticated_user,
+    sample_finding,
+):
+    response = client.patch(
+        f"/api/v1/findings/{sample_finding['id']}",
+        headers=authenticated_user["headers"],
+        json={"status": "unknown"},
+    )
+
+    assert response.status_code == 422
+
+
+def test_user_cannot_patch_another_users_finding(
+    second_user,
+    sample_finding,
+):
+    response = client.patch(
+        f"/api/v1/findings/{sample_finding['id']}",
+        headers=second_user["headers"],
+        json={"status": "confirmed"},
+    )
+
+    assert response.status_code == 404
 
 
 def test_delete_finding(

@@ -108,3 +108,52 @@ def test_get_current_user(registered_user):
 def test_get_current_user_without_token():
     response = client.get("/api/v1/auth/me")
     assert response.status_code in (401, 403)
+
+def test_invalid_token_is_rejected():
+    response = client.get(
+        "/api/v1/auth/me",
+        headers={"Authorization": "Bearer definitely-not-a-valid-token"},
+    )
+    assert response.status_code == 401
+
+
+def test_update_profile(registered_user):
+    login = client.post("/api/v1/auth/login", json=registered_user)
+    headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
+
+    response = client.patch(
+        "/api/v1/users/me",
+        headers=headers,
+        json={"full_name": "Updated Pytest User"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["full_name"] == "Updated Pytest User"
+    assert "hashed_password" not in response.json()
+
+
+def test_update_password(registered_user):
+    login = client.post("/api/v1/auth/login", json=registered_user)
+    headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
+
+    response = client.patch(
+        "/api/v1/users/me/password",
+        headers=headers,
+        json={
+            "current_password": registered_user["password"],
+            "new_password": "NewTestPassword456",
+        },
+    )
+    assert response.status_code == 200
+
+    old_login = client.post("/api/v1/auth/login", json=registered_user)
+    assert old_login.status_code == 401
+
+    new_login = client.post(
+        "/api/v1/auth/login",
+        json={
+            "email": registered_user["email"],
+            "password": "NewTestPassword456",
+        },
+    )
+    assert new_login.status_code == 200

@@ -1,6 +1,6 @@
 
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from celery.exceptions import SoftTimeLimitExceeded
 from celery.signals import task_failure
@@ -11,6 +11,7 @@ from app.database.session import SessionLocal
 from app.models.vulnerabilities_and_findings import (
     BackgroundJob,
     ProviderAdvisory,
+    ThreatIntelligenceSource,
     Vulnerability,
 )
 from app.services.threat_intelligence.errors import (
@@ -160,6 +161,87 @@ def _retry_countdown(task):
     return min(2 ** retries, maximum)
 
 
+def _get_provider_last_synced_at(provider_name):
+    db = SessionLocal()
+
+    try:
+        source = (
+            db.query(ThreatIntelligenceSource)
+            .filter(ThreatIntelligenceSource.name == provider_name)
+            .first()
+        )
+        return source.last_synced_at if source is not None else None
+    finally:
+        db.close()
+
+
+def _format_nvd_timestamp(value):
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    else:
+        value = value.astimezone(timezone.utc)
+
+    return value.strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
+
+
+def _nvd_sync_windows(start, end, max_window_days=120):
+    if start.tzinfo is None:
+        start = start.replace(tzinfo=timezone.utc)
+    else:
+        start = start.astimezone(timezone.utc)
+
+    if end.tzinfo is None:
+        end = end.replace(tzinfo=timezone.utc)
+    else:
+        end = end.astimezone(timezone.utc)
+
+    if end <= start:
+        return []
+
+    windows = []
+    cursor = start
+    maximum = timedelta(days=max_window_days)
+
+    while cursor < end:
+        window_end = min(cursor + maximum, end)
+        windows.append((cursor, window_end))
+        cursor = window_end
+
+    return windows
+
+
+def _fetch_nvd_records(provider):
+    last_synced_at = _get_provider_last_synced_at("NVD")
+
+    # First run: perform the provider's paginated full catalog fetch.
+    if last_synced_at is None:
+        # The NVD recommends publish-date sorting for initial offset
+        # pagination so newly published CVEs are less likely to shift
+        # between pages while the initial catalog is being populated.
+        return provider.fetch(sort_by="publishDate")
+
+    end = utcnow()
+    if last_synced_at.tzinfo is None:
+        last_synced_at = last_synced_at.replace(tzinfo=timezone.utc)
+
+    # Small overlap makes boundary timestamps resilient to provider/API
+    # precision and clock skew. Persistence is idempotent by (source, ID).
+    start = last_synced_at - timedelta(minutes=5)
+    if start >= end:
+        start = end - timedelta(minutes=5)
+
+    records = []
+    for window_start, window_end in _nvd_sync_windows(start, end):
+        records.extend(
+            provider.fetch(
+                last_mod_start_date=_format_nvd_timestamp(window_start),
+                last_mod_end_date=_format_nvd_timestamp(window_end),
+            )
+        )
+
+    return records
+
+
 def _fetch_records(provider_key, provider, osv_queries=None):
     if provider_key == "osv":
         if not osv_queries:
@@ -179,6 +261,9 @@ def _fetch_records(provider_key, provider, osv_queries=None):
                 records.append(result)
 
         return records
+
+    if provider_key == "nvd":
+        return _fetch_nvd_records(provider)
 
     return provider.fetch()
 
@@ -342,7 +427,12 @@ def _execute_provider_task(
         raise
 
 
-@celery_app.task(bind=True, name="threat_intelligence.sync_nvd")
+@celery_app.task(
+    bind=True,
+    name="threat_intelligence.sync_nvd",
+    soft_time_limit=settings.NVD_TASK_SOFT_TIME_LIMIT_SECONDS,
+    time_limit=settings.NVD_TASK_TIME_LIMIT_SECONDS,
+)
 def sync_nvd(self, job_id):
     return _execute_provider_task(self, "nvd", job_id)
 

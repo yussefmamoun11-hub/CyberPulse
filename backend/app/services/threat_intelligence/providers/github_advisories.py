@@ -48,11 +48,24 @@ class GitHubAdvisoriesProvider(BaseProvider):
             })
 
         cvss = item.get("cvss") or {}
-        references = [
-            ref.get("url")
-            for ref in item.get("references", [])
-            if ref.get("url")
-        ]
+        raw_references = item.get("references") or []
+        if not isinstance(raw_references, list):
+            raise ProviderInvalidResponse(
+                "GitHub advisory references must be a list"
+            )
+
+        references = []
+        for reference in raw_references:
+            if isinstance(reference, str):
+                url = reference.strip()
+            elif isinstance(reference, dict):
+                url = reference.get("url")
+                url = url.strip() if isinstance(url, str) else ""
+            else:
+                url = ""
+
+            if url:
+                references.append(url)
 
         cve_id = item.get("cve_id")
 

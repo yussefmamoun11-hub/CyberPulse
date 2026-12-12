@@ -5,10 +5,13 @@ from sqlalchemy.orm import Session
 from app.api.auth import router as auth_router
 from app.api.routes.assets import router as assets_router
 from app.api.routes.background_jobs import router as background_jobs_router
+from app.api.routes.chat import router as chat_router
+from app.api.routes.dashboard import router as dashboard_router
 from app.api.routes.technologies import router as technologies_router
 from app.api.routes.vulnerabilities import router as vulnerabilities_router
 from app.api.routes.alerts import router as alerts_router
 from app.api.routes.remediations import router as remediations_router
+from app.api.routes.users import router as users_router
 from app.database.session import get_db
 
 app = FastAPI(
@@ -18,12 +21,15 @@ app = FastAPI(
 )
 
 app.include_router(auth_router)
+app.include_router(users_router)
 app.include_router(assets_router)
 app.include_router(technologies_router)
 app.include_router(vulnerabilities_router)
 app.include_router(alerts_router)
 app.include_router(remediations_router)
 app.include_router(background_jobs_router)
+app.include_router(chat_router)
+app.include_router(dashboard_router)
 
 
 @app.get("/")

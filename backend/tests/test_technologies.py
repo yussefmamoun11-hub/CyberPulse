@@ -253,6 +253,35 @@ def test_update_technology(authenticated_user, sample_technology):
     assert response.json()["vendor"] == "Updated Vendor"
 
 
+def test_patch_technology_updates_only_supplied_fields(
+    authenticated_user,
+    sample_technology,
+):
+    response = client.patch(
+        f"/api/v1/technologies/{sample_technology['id']}",
+        headers=authenticated_user["headers"],
+        json={"vendor": "Patched Vendor"},
+    )
+
+    assert response.status_code == 200, response.text
+    assert response.json()["vendor"] == "Patched Vendor"
+    assert response.json()["name"] == sample_technology["name"]
+    assert response.json()["category"] == sample_technology["category"]
+
+
+def test_patch_technology_rejects_empty_update(
+    authenticated_user,
+    sample_technology,
+):
+    response = client.patch(
+        f"/api/v1/technologies/{sample_technology['id']}",
+        headers=authenticated_user["headers"],
+        json={},
+    )
+
+    assert response.status_code == 422
+
+
 def test_delete_technology(authenticated_user, sample_technology):
     response = client.delete(
         f"/api/v1/technologies/{sample_technology['id']}",
@@ -284,6 +313,169 @@ def test_cannot_delete_technology_with_versions(
 def test_technologies_require_authentication():
     response = client.get("/api/v1/technologies")
     assert response.status_code in (401, 403)
+
+
+
+# ==================== ASSET-TECHNOLOGY ASSOCIATION TESTS ====================
+
+def test_add_asset_technology(
+    authenticated_user,
+    sample_asset,
+    sample_technology,
+):
+    response = client.post(
+        f"/api/v1/assets/{sample_asset['id']}/technologies",
+        headers=authenticated_user["headers"],
+        json={
+            "technology_id": sample_technology["id"],
+            "version": "1.2.3",
+            "cpe": "cpe:/a:test:technology:1.2.3",
+            "install_path": "/opt/test-technology",
+        },
+    )
+
+    assert response.status_code == 201
+    payload = response.json()
+    assert payload["asset_id"] == sample_asset["id"]
+    assert payload["technology_id"] == sample_technology["id"]
+    assert payload["version"] == "1.2.3"
+
+
+def test_get_asset_technologies(
+    authenticated_user,
+    sample_asset,
+    sample_technology,
+):
+    created = client.post(
+        f"/api/v1/assets/{sample_asset['id']}/technologies",
+        headers=authenticated_user["headers"],
+        json={
+            "technology_id": sample_technology["id"],
+            "version": "2.4.0",
+        },
+    )
+    assert created.status_code == 201
+
+    response = client.get(
+        f"/api/v1/assets/{sample_asset['id']}/technologies",
+        headers=authenticated_user["headers"],
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) == 1
+    assert response.json()[0]["technology_id"] == sample_technology["id"]
+
+
+def test_add_duplicate_asset_technology_returns_conflict(
+    authenticated_user,
+    sample_asset,
+    sample_technology,
+):
+    url = f"/api/v1/assets/{sample_asset['id']}/technologies"
+    payload = {
+        "technology_id": sample_technology["id"],
+        "version": "1.0.0",
+    }
+
+    first = client.post(
+        url,
+        headers=authenticated_user["headers"],
+        json=payload,
+    )
+    second = client.post(
+        url,
+        headers=authenticated_user["headers"],
+        json=payload,
+    )
+
+    assert first.status_code == 201
+    assert second.status_code == 409
+
+
+def test_remove_asset_technology_removes_all_associated_versions(
+    authenticated_user,
+    sample_asset,
+    sample_technology,
+):
+    url = f"/api/v1/assets/{sample_asset['id']}/technologies"
+    for version in ("1.0.0", "2.0.0"):
+        response = client.post(
+            url,
+            headers=authenticated_user["headers"],
+            json={
+                "technology_id": sample_technology["id"],
+                "version": version,
+            },
+        )
+        assert response.status_code == 201
+
+    deleted = client.delete(
+        f"{url}/{sample_technology['id']}",
+        headers=authenticated_user["headers"],
+    )
+    assert deleted.status_code == 204
+
+    listed = client.get(
+        url,
+        headers=authenticated_user["headers"],
+    )
+    assert listed.status_code == 200
+    assert listed.json() == []
+
+
+def test_user_cannot_add_technology_to_another_users_asset(
+    authenticated_user,
+    second_user,
+    sample_asset,
+    sample_technology,
+):
+    response = client.post(
+        f"/api/v1/assets/{sample_asset['id']}/technologies",
+        headers=second_user["headers"],
+        json={
+            "technology_id": sample_technology["id"],
+            "version": "1.0.0",
+        },
+    )
+
+    assert response.status_code == 404
+
+
+def test_user_cannot_list_another_users_asset_technologies(
+    authenticated_user,
+    second_user,
+    sample_asset,
+):
+    response = client.get(
+        f"/api/v1/assets/{sample_asset['id']}/technologies",
+        headers=second_user["headers"],
+    )
+
+    assert response.status_code == 404
+
+
+def test_user_cannot_remove_another_users_asset_technology(
+    authenticated_user,
+    second_user,
+    sample_asset,
+    sample_technology,
+):
+    created = client.post(
+        f"/api/v1/assets/{sample_asset['id']}/technologies",
+        headers=authenticated_user["headers"],
+        json={
+            "technology_id": sample_technology["id"],
+            "version": "1.0.0",
+        },
+    )
+    assert created.status_code == 201
+
+    response = client.delete(
+        f"/api/v1/assets/{sample_asset['id']}/technologies/{sample_technology['id']}",
+        headers=second_user["headers"],
+    )
+
+    assert response.status_code == 404
 
 
 # ==================== SOFTWARE VERSION TESTS ====================
@@ -393,6 +585,46 @@ def test_update_software_version(
 
     assert response.status_code == 200
     assert response.json()["version"] == "3.0.0"
+
+
+def test_patch_software_version_updates_only_supplied_fields(
+    authenticated_user,
+    sample_software_version,
+):
+    response = client.patch(
+        f"/api/v1/software-versions/{sample_software_version['id']}",
+        headers=authenticated_user["headers"],
+        json={"version": "2.4.99"},
+    )
+
+    assert response.status_code == 200, response.text
+    assert response.json()["version"] == "2.4.99"
+    assert response.json()["asset_id"] == sample_software_version["asset_id"]
+    assert response.json()["technology_id"] == sample_software_version["technology_id"]
+
+
+def test_patch_software_version_rejects_other_users_asset(
+    authenticated_user,
+    second_user,
+    sample_software_version,
+):
+    other_asset = client.post(
+        "/api/v1/assets",
+        headers=second_user["headers"],
+        json={
+            "name": "Patch Ownership Test Asset",
+            "asset_type": "server",
+        },
+    )
+    assert other_asset.status_code == 201
+
+    response = client.patch(
+        f"/api/v1/software-versions/{sample_software_version['id']}",
+        headers=authenticated_user["headers"],
+        json={"asset_id": other_asset.json()["id"]},
+    )
+
+    assert response.status_code == 404
 
 
 def test_delete_software_version(

@@ -149,7 +149,7 @@ def map_applicability_result(
 ) -> MatchedVulnerabilityItem:
     """Map NLP matching output without collapsing the three-state status."""
     status = _get(result, "status")
-    if status not in {"affected", "not_affected", "unknown"}:
+    if status not in {"affected", "not_affected", "unknown", "needs_review"}:
         raise ValueError(f"Unsupported applicability status: {status}")
     return MatchedVulnerabilityItem(
         cve_id=cve_id,

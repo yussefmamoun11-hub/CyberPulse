@@ -204,9 +204,10 @@ def test_conversation_context_rejects_invalid_message_role():
         ("affected", True),
         ("not_affected", False),
         ("unknown", None),
+        ("needs_review", None),
     ],
 )
-def test_applicability_adapter_preserves_three_states(status, legacy):
+def test_applicability_adapter_preserves_four_states(status, legacy):
     result = NS(status=status, confidence=0.75, explanation="Evidence review")
     mapped = map_applicability_result(
         result, cve_id="CVE-2026-0001", title="Test", severity="high"

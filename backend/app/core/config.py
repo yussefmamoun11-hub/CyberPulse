@@ -21,6 +21,9 @@ class Settings(BaseSettings):
 
     NVD_API_KEY: str | None = None
     GITHUB_TOKEN: str | None = None
+    NLP_SERVICE_URL: str | None = None
+    NLP_SERVICE_TIMEOUT_SECONDS: float = 30.0
+    NLP_SERVICE_INFERENCE_PATH: str = "/api/v1/infer"
     THREAT_INTEL_TIMEOUT_SECONDS: float = 20.0
 
     CELERY_BROKER_URL: str = "redis://localhost:6379/0"
@@ -30,6 +33,8 @@ class Settings(BaseSettings):
     CELERY_TASK_SOFT_TIME_LIMIT_SECONDS: int = 240
     CELERY_TASK_TIME_LIMIT_SECONDS: int = 300
     CELERY_TASK_RETRY_BACKOFF_MAX_SECONDS: int = 300
+    NVD_TASK_SOFT_TIME_LIMIT_SECONDS: int = 1800
+    NVD_TASK_TIME_LIMIT_SECONDS: int = 1860
 
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),

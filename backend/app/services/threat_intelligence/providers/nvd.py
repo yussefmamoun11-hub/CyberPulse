@@ -1,3 +1,5 @@
+import time
+
 from app.core.config import settings
 from app.services.threat_intelligence.base import BaseProvider
 from app.services.threat_intelligence.errors import ProviderInvalidResponse
@@ -143,6 +145,9 @@ class NVDProvider(BaseProvider):
         last_mod_start_date=None,
         last_mod_end_date=None,
         max_pages=None,
+        page_delay_seconds=None,
+        sleep=None,
+        sort_by=None,
     ):
         records = []
         current_index = start_index
@@ -153,6 +158,9 @@ class NVDProvider(BaseProvider):
                 "startIndex": current_index,
                 "resultsPerPage": results_per_page,
             }
+
+            if sort_by:
+                params["sortBy"] = sort_by
 
             if last_mod_start_date:
                 params["lastModStartDate"] = last_mod_start_date
@@ -180,5 +188,13 @@ class NVDProvider(BaseProvider):
 
             if max_pages is not None and page_count >= max_pages:
                 break
+
+            delay = page_delay_seconds
+            if delay is None:
+                delay = (
+                    0.7 if settings.NVD_API_KEY else 6.2
+                )
+            if delay > 0:
+                (sleep or time.sleep)(delay)
 
         return records

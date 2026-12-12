@@ -15,6 +15,7 @@ Set-Location frontend
 Copy-Item .env.example .env
 npm install
 npm run typecheck
+npm test
 npm run build
 npm run dev
 ```

@@ -54,8 +54,16 @@ class SoftwareVersionCreate(BaseModel):
     install_path: Optional[str] = Field(default=None, max_length=500)
 
 
+class AssetTechnologyCreate(BaseModel):
+    technology_id: int
+    version: str = Field(..., min_length=1, max_length=100)
+    cpe: Optional[str] = Field(default=None, max_length=255)
+    install_path: Optional[str] = Field(default=None, max_length=500)
+
+
 class SoftwareVersionRead(SoftwareVersionCreate):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    asset_id: int
     detected_at: datetime

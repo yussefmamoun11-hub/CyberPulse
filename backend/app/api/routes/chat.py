@@ -353,6 +353,13 @@ def send_message(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail="NLP service returned an invalid response. Your message was saved.",
         ) from exc
+    except Exception as exc:
+        # Do not leak provider exception details or turn an unexpected NLP
+        # processing failure into a fabricated assistant response.
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="NLP processing failed unexpectedly. Your message was saved.",
+        ) from exc
 
     updated_context = inference.updated_context
     if updated_context is None or inference.reply_text is None:

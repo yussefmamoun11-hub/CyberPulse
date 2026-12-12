@@ -319,6 +319,11 @@ def send_message(
     db.refresh(user_message)
 
     context = _conversation_context(conversation, db)
+    # Persist the opaque NLP conversation identifier before the upstream call.
+    # If NLP is unavailable, a retry must continue the same logical conversation.
+    conversation.updated_at = utcnow()
+    db.commit()
+
     request_model = NLPInferenceRequest(
         text=content,
         conversation_id=conversation.id,

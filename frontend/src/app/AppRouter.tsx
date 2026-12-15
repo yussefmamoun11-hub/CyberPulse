@@ -5,6 +5,7 @@ import { LoginPage } from "../features/auth/LoginPage";
 import { ChatPage } from "../features/chat/ChatPage";
 import { DashboardPage } from "../features/dashboard/pages/DashboardPage";
 import { AssetsPage } from "../features/assets/pages/AssetsPage";
+import { VulnerabilitiesPage } from "../features/vulnerabilities/pages/VulnerabilitiesPage";
 
 export function AppRouter() {
   return (
@@ -17,6 +18,7 @@ export function AppRouter() {
             <Route path="/chat" element={<ChatPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/assets" element={<AssetsPage />} />
+            <Route path="/vulnerabilities" element={<VulnerabilitiesPage />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

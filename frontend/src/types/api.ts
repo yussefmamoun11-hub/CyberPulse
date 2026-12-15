@@ -76,3 +76,89 @@ export interface AssetFilters {
   environment?: string;
   criticality?: string;
 }
+
+export type VulnerabilitySeverity = "low" | "medium" | "high" | "critical";
+export type FindingStatus = "open" | "confirmed" | "mitigated" | "false_positive";
+export type ApplicabilityStatus = "affected" | "not_affected" | "unknown" | "needs_review";
+
+export interface Vulnerability {
+  id: number;
+  cve_id: string;
+  title: string;
+  description: string;
+  severity: string;
+  cvss_score: number | null;
+  cvss_vector: string | null;
+  affected_cpes: string[] | null;
+  references: string[] | null;
+  source_id: number | null;
+  published_at: string | null;
+  created_at: string;
+}
+
+export interface ThreatIntelligenceSourceSummary {
+  id: number;
+  name: string;
+  source_type: string;
+  base_url: string | null;
+  last_synced_at: string | null;
+}
+
+export interface ProviderAdvisory {
+  id: number;
+  source_id: number;
+  native_id: string;
+  cve_id: string | null;
+  title: string | null;
+  summary: string | null;
+  severity: string | null;
+  cvss_score: number | null;
+  cvss_vector: string | null;
+  package_ecosystem: string | null;
+  package_name: string | null;
+  affected_ranges: unknown[] | null;
+  aliases: string[] | null;
+  references: string[] | null;
+  known_exploited: boolean | null;
+  date_added: string | null;
+  due_date: string | null;
+  published_at: string | null;
+  modified_at: string | null;
+  retrieved_at: string;
+  source: ThreatIntelligenceSourceSummary;
+}
+
+export interface VulnerabilityDetail extends Vulnerability {
+  advisories: ProviderAdvisory[];
+}
+
+export interface Finding {
+  id: number;
+  asset_id: number;
+  vulnerability_id: number;
+  software_version_id: number | null;
+  status: FindingStatus;
+  applicability_status: ApplicabilityStatus;
+  confidence_score: number;
+  applicability_reason: string | null;
+  detected_at: string;
+  updated_at: string;
+}
+
+export interface FindingUpdate {
+  status?: FindingStatus;
+  applicability_status?: ApplicabilityStatus;
+  confidence_score?: number;
+  applicability_reason?: string | null;
+}
+
+export interface VulnerabilityFilters {
+  cve_id?: string;
+  severity?: string;
+}
+
+export interface FindingFilters {
+  asset_id?: number;
+  status?: string;
+  severity?: string;
+}

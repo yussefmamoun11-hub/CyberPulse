@@ -8,6 +8,7 @@ import { AssetsPage } from "../features/assets/pages/AssetsPage";
 import { VulnerabilitiesPage } from "../features/vulnerabilities/pages/VulnerabilitiesPage";
 import { EvidencePage } from "../features/evidence/pages/EvidencePage";
 import { AlertsPage } from "../features/alerts/pages/AlertsPage";
+import { RemediationsPage } from "../features/remediations/pages/RemediationsPage";
 
 export function AppRouter() {
   return (
@@ -23,6 +24,7 @@ export function AppRouter() {
             <Route path="/vulnerabilities" element={<VulnerabilitiesPage />} />
             <Route path="/evidence" element={<EvidencePage />} />
             <Route path="/alerts" element={<AlertsPage />} />
+            <Route path="/remediations" element={<RemediationsPage />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

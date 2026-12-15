@@ -208,3 +208,65 @@ export interface AlertFilters {
   severity?: string;
   status?: AlertStatus | "";
 }
+
+export type RemediationStatus =
+  | "planned"
+  | "in_progress"
+  | "completed"
+  | "failed";
+
+export type RemediationSource = "recommended" | "user_reported";
+
+export interface Remediation {
+  id: number;
+  finding_id: number;
+  action_type: string;
+  action_source: RemediationSource;
+  summary: string;
+  steps_taken: string | null;
+  status: RemediationStatus;
+  performed_by: string | null;
+  created_at: string;
+  completed_at: string | null;
+}
+
+export interface RemediationCreate {
+  action_type: string;
+  action_source?: RemediationSource;
+  summary: string;
+  steps_taken?: string | null;
+  status?: RemediationStatus;
+  performed_by?: string | null;
+}
+
+export interface RemediationUpdate {
+  action_type?: string;
+  summary?: string;
+  steps_taken?: string | null;
+  status?: RemediationStatus;
+  performed_by?: string | null;
+}
+
+export type VerificationMethod =
+  | "rescan"
+  | "version_check"
+  | "manual_review";
+
+export interface Verification {
+  id: number;
+  finding_id: number;
+  remediation_id: number | null;
+  verification_method: VerificationMethod;
+  is_resolved: boolean;
+  notes: string | null;
+  verified_by: string | null;
+  verified_at: string;
+}
+
+export interface VerificationCreate {
+  remediation_id?: number | null;
+  verification_method: VerificationMethod;
+  is_resolved?: boolean;
+  notes?: string | null;
+  verified_by?: string | null;
+}

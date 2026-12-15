@@ -180,3 +180,31 @@ export interface EvidenceCreate {
   raw_data: string;
   structured_data?: Record<string, unknown> | null;
 }
+
+export type AlertSeverity = "info" | "low" | "medium" | "high" | "critical";
+export type AlertStatus = "acknowledged" | "unacknowledged";
+
+export interface Alert {
+  id: number;
+  asset_id: number | null;
+  finding_id: number | null;
+  severity: AlertSeverity;
+  title: string;
+  message: string;
+  is_acknowledged: boolean;
+  acknowledged_at: string | null;
+  created_at: string;
+}
+
+export interface AlertCreate {
+  asset_id?: number | null;
+  finding_id?: number | null;
+  severity: AlertSeverity;
+  title: string;
+  message: string;
+}
+
+export interface AlertFilters {
+  severity?: string;
+  status?: AlertStatus | "";
+}

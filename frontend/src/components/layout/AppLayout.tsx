@@ -57,6 +57,15 @@ export function AppLayout() {
             Evidence
           </NavLink>
           <NavLink
+            to="/alerts"
+            className={({ isActive }) =>
+              `flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${isActive ? "bg-cyan-400/10 text-cyan-200" : "text-slate-400 hover:bg-white/5 hover:text-white"}`
+            }
+          >
+            <span aria-hidden="true">◉</span>
+            Alerts
+          </NavLink>
+          <NavLink
             to="/chat"
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${isActive ? "bg-cyan-400/10 text-cyan-200" : "text-slate-400 hover:bg-white/5 hover:text-white"}`

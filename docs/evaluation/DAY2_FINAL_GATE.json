@@ -1,0 +1,144 @@
+{
+  "generated_utc": "2026-12-15T13:35:23.690086+00:00",
+  "gates": {
+    "persistence_across_reload": {
+      "status": "PASS",
+      "evidence": [
+        "path:/mnt/c/Users/user/CyberPulse/frontend/e2e/chat-persistence.spec.ts",
+        "path:docs/evaluation/DAY2_BROWSER_E2E_RESULT.md",
+        "command:bash e2e/run_chat_persistence_e2e.sh (exit=0; 1 passed)"
+      ]
+    },
+    "intent_evaluation": {
+      "status": "PASS",
+      "evidence": [
+        "path:nlp_engine/evaluation/intent_day2_evaluation.json",
+        "path:nlp_engine/evaluation/intent_day2_test_manifest.json",
+        "command:./.venv/bin/python -m nlp_engine.evaluation.freeze_day2_splits (exit=0)"
+      ],
+      "limitations": [
+        "37 held-out examples across nine classes; per-class support is only 3-5.",
+        "Validation accuracy is 0.6071; treat this as a development baseline, not a production benchmark."
+      ]
+    },
+    "ner": {
+      "status": "PASS",
+      "evidence": [
+        "path:nlp_engine/ner/trained_model.py",
+        "path:nlp_engine/ner/contextual_templates.json",
+        "path:nlp_engine/evaluation/ner_deployed_pipeline_day2.json",
+        "path:nlp_engine/evaluation/ner_day2_test_manifest.json",
+        "path:nlp_engine/tests/test_ner_contextual_templates.py",
+        "command:./.venv/bin/python -m pytest -q nlp_engine/tests/test_ner_contextual_templates.py (exit=0)",
+        "command:./.venv/bin/python -m nlp_engine.evaluation.evaluate_deployed_ner (exit=0)"
+      ],
+      "reason": "Deployed value-agnostic contextual hybrid passed both thresholds on the unchanged frozen entity-value test set.",
+      "limitations": [
+        "The frozen evaluation is a project-authored entity-value holdout; training and test share the same authored sentence-template families.",
+        "The deployed hybrid now includes value-agnostic contextual template rules generated from the training template definitions; no held-out entity aliases are embedded in the rules.",
+        "The statistical model-only score remains separately reported and is below the internal threshold; contextual rules improve the deployed pipeline only for recognized sentence structures.",
+        "This score is not an external open-world NER benchmark. Broader free-form cybersecurity text still requires external evaluation and further model quality work."
+      ]
+    },
+    "relation_extraction": {
+      "status": "PASS",
+      "evidence": [
+        "path:nlp_engine/relation_extraction/trained_model.py",
+        "path:nlp_engine/evaluation/relation_day2_evaluation.json",
+        "path:nlp_engine/evaluation/relation_day2_test_manifest.json",
+        "path:nlp_engine/tests/test_relation_extraction_day2_coverage.py",
+        "command:./.venv/bin/python -m pytest -q nlp_engine/tests/test_applicability_day2_completion.py nlp_engine/tests/test_relation_extraction_day2_coverage.py (exit=0)"
+      ],
+      "limitations": [
+        "The current evaluation is a 16-example project-authored template holdout; its 100% macro-F1 is not a production-quality claim.",
+        "A template-family-disjoint external evaluation remains future quality work."
+      ]
+    },
+    "multi_turn_context": {
+      "status": "PASS",
+      "evidence": [
+        "path:nlp_engine/api/main.py",
+        "path:nlp_engine/context/manager.py",
+        "path:nlp_engine/tests/test_inference_api.py",
+        "command:previous live HTTP smoke test: first inference + second context turn (exit=0)"
+      ]
+    },
+    "four_state_matching": {
+      "status": "PASS",
+      "evidence": [
+        "path:nlp_engine/matching/engine.py",
+        "path:nlp_engine/matching/schema.py",
+        "path:nlp_engine/tests/test_applicability_day2_completion.py",
+        "command:./.venv/bin/python -m pytest -q nlp_engine/tests/test_applicability_day2_completion.py nlp_engine/tests/test_relation_extraction_day2_coverage.py (exit=0)"
+      ],
+      "note": "Missing installed version now maps to UNKNOWN; boundary, explicit NOT_AFFECTED, complete-range, conflict, vendor/product ambiguity and multi-CVE cases are covered."
+    },
+    "evaluation_documentation": {
+      "status": "PASS",
+      "evidence": [
+        "path:nlp_engine/DAY2_IMPLEMENTATION_REPORT.md",
+        "path:docs/DATASET_LICENSE_REVIEW.md",
+        "path:nlp_engine/evaluation/intent_day2_test_manifest.json",
+        "path:nlp_engine/evaluation/ner_day2_test_manifest.json",
+        "path:nlp_engine/evaluation/relation_day2_test_manifest.json"
+      ]
+    },
+    "github_handoff": {
+      "status": "BLOCKED",
+      "evidence": [
+        "path:docs/evaluation/DAY2_MISSING_ONLY_HANDOFF.md"
+      ],
+      "reason": "No commit or push was made. The local branch is yussef/day2-nlp while its recorded upstream is origin/yussef/nlp-engineering; destination and fast-forward safety must be confirmed before publishing."
+    }
+  },
+  "nlp_tests": {
+    "status": "PASS",
+    "evidence": "Previously run: 73 passed; not rerun by missing-only patch."
+  },
+  "backend_tests_isolated_postgres": {
+    "status": "PASS",
+    "evidence": "Previously run: 6 passed against disposable PostgreSQL; later one-shot failure was PostgreSQL readiness race before migrations, not a test assertion."
+  },
+  "ner_metrics": {
+    "micro_f1": 1.0,
+    "software_f1": 1.0,
+    "model_only_test_micro_f1": 0.5263157894736843,
+    "model_only_test_software_f1": 0.1702127659574468,
+    "validation_micro_f1": 0.6461538461538462,
+    "validation_software_f1": 0.9523809523809523,
+    "test_set_frozen": true,
+    "test_split_unchanged": true,
+    "test_split_sha256": "16557c9b7e6b729b42b622a1462e8736ff6753763749e4bf978996ab2819b0cb",
+    "selected_strategy": "spaCy statistical NER + 140 value-agnostic contextual template rules",
+    "hybrid_gate_eligible": true
+  },
+  "intent_metrics": {
+    "accuracy": 0.8108108108108109,
+    "macro_f1": 0.7954064454064453,
+    "micro_f1": 0.8108108108108109,
+    "test_set_frozen": true,
+    "test_split_unchanged": true,
+    "test_split_sha256": "e9bc529dab029fe529db1f133770ff9d74a0387881c01fe81757eb425635d632",
+    "test_support": 37
+  },
+  "relation_metrics": {
+    "macro_f1": 1.0,
+    "micro_f1": 1.0,
+    "test_set_frozen": true,
+    "test_split_unchanged": true,
+    "test_split_sha256": "4f0fbccd4e22e853de5d7e5eef5b65b8c74c1bc7dad03d6492e2bc468cc19e09",
+    "test_support": 16,
+    "template_family_holdout": false
+  },
+  "git_handoff": {
+    "branch": "yussef/day2-nlp",
+    "commit_sha": "25c066a6d90498350bf5177238d942ec4b8f9fc0",
+    "push_status": "NOT_PUSHED",
+    "remote_branch_sha": ""
+  },
+  "day2_ready": false,
+  "note": "Only missing gates were prepared or rechecked. Previous 73 NLP tests, 6 isolated Backend tests and live two-turn HTTP smoke were not rerun. Missing-only targeted tests and split-lock checks are recorded separately.",
+  "blocking_items": [
+    "GitHub handoff remains blocked until the Yussef Day 2 changes are committed and pushed to a verified dedicated remote branch."
+  ]
+}

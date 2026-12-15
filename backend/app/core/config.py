@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     POSTGRES_PORT: int = 5432
 
     DATABASE_URL: str = (
-        "postgresql://cyberpulse:cyberpulse_password@localhost:5432/cyberpulse_db"
+        "postgresql+psycopg://cyberpulse:cyberpulse_password@localhost:5432/cyberpulse_db"
     )
 
     NVD_API_KEY: str | None = None

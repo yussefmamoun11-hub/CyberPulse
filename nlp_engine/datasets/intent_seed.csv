@@ -1,0 +1,41 @@
+text,intent
+"What is a CVE vulnerability?",vulnerability_lookup
+"How can I check if my server is affected by CVE-2024-1234?",vulnerability_lookup
+"Explain the severity of this software vulnerability",vulnerability_lookup
+"Does this application version contain a known security flaw?",vulnerability_lookup
+"Find details about a reported security vulnerability",vulnerability_lookup
+"What does CVSS score mean for this vulnerability?",vulnerability_lookup
+"How do I identify vulnerable software versions?",vulnerability_lookup
+"Is this CVE exploitable on my system?",vulnerability_lookup
+"My computer is showing suspicious network activity",incident_response
+"What should I do after detecting a malware infection?",incident_response
+"How can I investigate a suspected account compromise?",incident_response
+"Help me respond to a ransomware incident",incident_response
+"What steps should an analyst take after a security alert?",incident_response
+"How do I contain a compromised endpoint?",incident_response
+"Investigate unusual login attempts on my server",incident_response
+"What evidence should I collect during an incident?",incident_response
+"Tell me about the latest ransomware campaigns",threat_intelligence
+"What are the known indicators of compromise for this threat?",threat_intelligence
+"Which threat actor is associated with this attack?",threat_intelligence
+"Explain the tactics used by this advanced persistent threat",threat_intelligence
+"Find intelligence about malicious IP addresses",threat_intelligence
+"What malware families are targeting organizations recently?",threat_intelligence
+"Give me information about current phishing campaigns",threat_intelligence
+"Which MITRE ATT&CK techniques does this group use?",threat_intelligence
+"How can I secure SSH on my Linux server?",security_best_practice
+"Recommend firewall rules for a secure network",security_best_practice
+"What are the best practices for password security?",security_best_practice
+"How should I harden a Windows workstation?",security_best_practice
+"How can I protect my application from SQL injection?",security_best_practice
+"Explain secure configuration for a web server",security_best_practice
+"What security controls should I enable on my router?",security_best_practice
+"How do I reduce the attack surface of my system?",security_best_practice
+"What is a Security Operations Center?",general_cybersecurity
+"Explain the difference between IDS and IPS",general_cybersecurity
+"What does SIEM mean in cybersecurity?",general_cybersecurity
+"Explain the CIA triad",general_cybersecurity
+"What is the purpose of network segmentation?",general_cybersecurity
+"How does multi factor authentication work?",general_cybersecurity
+"What is the difference between hashing and encryption?",general_cybersecurity
+"Explain the role of a SOC analyst",general_cybersecurity

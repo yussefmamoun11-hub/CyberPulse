@@ -1,0 +1,189 @@
+{
+  "dataset": "project-authored cybersecurity relation annotations",
+  "examples": 64,
+  "split": {
+    "train": 48,
+    "test": 16
+  },
+  "labels": [
+    "ADVISORY_DESCRIBES_VULNERABILITY",
+    "ASSET_CONTAINS_COMPONENT",
+    "COMPONENT_HAS_VERSION",
+    "FINDING_RELATES_TO_ASSET",
+    "NO_RELATION",
+    "PRODUCT_AFFECTED_BY_VULNERABILITY",
+    "VENDOR_PUBLISHES_PRODUCT",
+    "VULNERABILITY_AFFECTS_VERSION"
+  ],
+  "accuracy": 1.0,
+  "precision_macro": 1.0,
+  "recall_macro": 1.0,
+  "macro_f1": 1.0,
+  "per_class": {
+    "ADVISORY_DESCRIBES_VULNERABILITY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "ASSET_CONTAINS_COMPONENT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "COMPONENT_HAS_VERSION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "FINDING_RELATES_TO_ASSET": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "NO_RELATION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "PRODUCT_AFFECTED_BY_VULNERABILITY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "VENDOR_PUBLISHES_PRODUCT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "VULNERABILITY_AFFECTS_VERSION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 16.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 16.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ]
+  ],
+  "class_order": [
+    "ADVISORY_DESCRIBES_VULNERABILITY",
+    "ASSET_CONTAINS_COMPONENT",
+    "COMPONENT_HAS_VERSION",
+    "FINDING_RELATES_TO_ASSET",
+    "NO_RELATION",
+    "PRODUCT_AFFECTED_BY_VULNERABILITY",
+    "VENDOR_PUBLISHES_PRODUCT",
+    "VULNERABILITY_AFFECTS_VERSION"
+  ],
+  "limitations": [
+    "Project-authored dataset is a small development set.",
+    "Scores are preliminary and not independent production metrics.",
+    "NO_RELATION is an explicit class; low-confidence relations are omitted."
+  ],
+  "test_set_frozen": true,
+  "test_split_sha256": "4f0fbccd4e22e853de5d7e5eef5b65b8c74c1bc7dad03d6492e2bc468cc19e09",
+  "test_manifest": "nlp_engine/evaluation/relation_day2_test_manifest.json",
+  "test_split_frozen_at_utc": "2026-12-15T01:33:50.478922+00:00",
+  "evaluation_scope": "small project-authored synthetic template holdout; preliminary only",
+  "template_family_holdout": false,
+  "quality_warning": "The 16-example split is too small to support a production-quality claim; template families overlap between train and test."
+}

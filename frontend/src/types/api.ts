@@ -162,3 +162,21 @@ export interface FindingFilters {
   status?: string;
   severity?: string;
 }
+
+export interface Evidence {
+  id: number;
+  finding_id: number;
+  evidence_type: string;
+  source_tool: string | null;
+  raw_data: string;
+  structured_data: Record<string, unknown> | null;
+  collected_at: string;
+}
+
+export interface EvidenceCreate {
+  finding_id: number;
+  evidence_type: string;
+  source_tool?: string | null;
+  raw_data: string;
+  structured_data?: Record<string, unknown> | null;
+}

@@ -39,9 +39,7 @@ def test_does_not_split_inside_entity():
         ["B-Domain-Name", "I-Domain-Name", "I-Domain-Name", "O", "O"],
     )
     assert len(result) == 1
-    assert result[0][0] == [
-        "example", ".", "com", "detected", "."
-    ]
+    assert result[0][0] == ["example", ".", "com", "detected", "."]
 
 
 def test_keeps_final_segment_without_punctuation():

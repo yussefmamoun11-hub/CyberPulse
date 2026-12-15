@@ -20,3 +20,7 @@ __pycache__/
 # Generated NER split datasets
 datasets/processed/splits/
 datasets/processed/*.csv
+models/cyberpulse_ner_day2/
+models/intent_day2.joblib
+models/relation_day2.joblib
+models/intent_day2_config.json

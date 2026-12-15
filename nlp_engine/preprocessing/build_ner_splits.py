@@ -74,9 +74,7 @@ def main() -> None:
 
     source_path = CLEAN if CLEAN.exists() else RAW
     if not source_path.exists():
-        raise FileNotFoundError(
-            f"Dataset not found. Expected {RAW} or {CLEAN}"
-        )
+        raise FileNotFoundError(f"Dataset not found. Expected {RAW} or {CLEAN}")
 
     df = pd.read_csv(source_path)
 
@@ -106,15 +104,17 @@ def main() -> None:
             for token_index, (word, tag) in enumerate(
                 zip(sentence_words, sentence_tags)
             ):
-                records.append({
-                    "Source": source,
-                    "Sentence_ID": sentence_id,
-                    "Group_ID": f"{source}::{sentence_id}",
-                    "Sentence_Index": sentence_index,
-                    "Token_Index": token_index,
-                    "Word": word,
-                    "STIX_Tag": tag,
-                })
+                records.append(
+                    {
+                        "Source": source,
+                        "Sentence_ID": sentence_id,
+                        "Group_ID": f"{source}::{sentence_id}",
+                        "Sentence_Index": sentence_index,
+                        "Token_Index": token_index,
+                        "Word": word,
+                        "STIX_Tag": tag,
+                    }
+                )
 
     prepared = pd.DataFrame(records)
 
@@ -127,9 +127,7 @@ def main() -> None:
     first_split = GroupShuffleSplit(
         n_splits=1, test_size=TEST_SIZE, random_state=RANDOM_STATE
     )
-    train_val_idx, test_idx = next(
-        first_split.split(group_table, groups=groups)
-    )
+    train_val_idx, test_idx = next(first_split.split(group_table, groups=groups))
 
     train_val_groups = groups[train_val_idx]
     second_split = GroupShuffleSplit(
@@ -148,14 +146,21 @@ def main() -> None:
     val_groups = set(train_val_groups[val_idx])
     test_groups = set(groups[test_idx])
 
-    if train_groups & val_groups or train_groups & test_groups or val_groups & test_groups:
+    if (
+        train_groups & val_groups
+        or train_groups & test_groups
+        or val_groups & test_groups
+    ):
         raise RuntimeError("Group leakage detected between dataset splits.")
 
     prepared["Split"] = prepared["Group_ID"].map(
-        lambda group_id:
-            "train" if group_id in train_groups
-            else "validation" if group_id in val_groups
+        lambda group_id: (
+            "train"
+            if group_id in train_groups
+            else "validation"
+            if group_id in val_groups
             else "test"
+        )
     )
 
     split_dir = OUT / "splits"
@@ -168,10 +173,9 @@ def main() -> None:
             index=False,
         )
 
-    entity_tags = sorted({
-        tag[2:] for tag in prepared["STIX_Tag"]
-        if tag.startswith(("B-", "I-"))
-    })
+    entity_tags = sorted(
+        {tag[2:] for tag in prepared["STIX_Tag"] if tag.startswith(("B-", "I-"))}
+    )
 
     report = {
         "dataset": "CyberNER",
@@ -207,9 +211,7 @@ def main() -> None:
             "tokens": len(subset),
             "groups": int(subset["Group_ID"].nunique()),
             "segments": int(
-                subset[["Group_ID", "Sentence_Index"]]
-                .drop_duplicates()
-                .shape[0]
+                subset[["Group_ID", "Sentence_Index"]].drop_duplicates().shape[0]
             ),
         }
 

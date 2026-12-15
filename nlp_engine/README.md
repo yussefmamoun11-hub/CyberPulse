@@ -120,3 +120,20 @@ Important limitations:
 ## Backend integration
 
 See [INTEGRATION_CONTRACT.md](INTEGRATION_CONTRACT.md) for the field-level contract differences and Day 2 acceptance checks. API integration is not delivered in Day 1.
+
+## Day 2 inference baseline
+
+Day 2 adds a FastAPI inference service, deterministic rule-based NER and relation extraction, bounded conversation context management, and evidence-backed version matching. These are engineering baselines, not claims of fine-tuned NER/RE model quality. The intent classifier still uses the small Day 1 seed dataset. See `DAY2_IMPLEMENTATION_REPORT.md` for limitations.
+
+## Day 2 trained models
+
+Train the reproducible Day 2 models before starting the API:
+
+```bash
+python -m spacy download en_core_web_sm
+python -m nlp_engine.intent.train_day2
+python -m nlp_engine.ner.train_day2
+python -m nlp_engine.relation_extraction.train_day2
+```
+
+Model binaries are local ignored artifacts; the annotation datasets and training code are tracked. CyberNER was not used pending license clearance. See `DAY2_IMPLEMENTATION_REPORT.md`.

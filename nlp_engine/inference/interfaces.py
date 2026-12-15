@@ -36,11 +36,9 @@ def validate_ner_result(result: NERResult) -> None:
         seen_ids.add(entity.entity_id)
 
         if entity.end_char > len(result.text):
-            raise ValueError(
-                f"Entity {entity.entity_id} exceeds input text boundaries"
-            )
+            raise ValueError(f"Entity {entity.entity_id} exceeds input text boundaries")
 
-        actual_text = result.text[entity.start_char:entity.end_char]
+        actual_text = result.text[entity.start_char : entity.end_char]
 
         if actual_text != entity.text:
             raise ValueError(
@@ -66,11 +64,7 @@ def validate_relation_result(
         relation_ids.add(relation.relation_id)
 
         if relation.subject_entity_id not in known_ids:
-            raise ValueError(
-                f"Unknown subject entity: {relation.subject_entity_id}"
-            )
+            raise ValueError(f"Unknown subject entity: {relation.subject_entity_id}")
 
         if relation.object_entity_id not in known_ids:
-            raise ValueError(
-                f"Unknown object entity: {relation.object_entity_id}"
-            )
+            raise ValueError(f"Unknown object entity: {relation.object_entity_id}")

@@ -13,25 +13,27 @@ class CyberIntentClassifier:
     """TF-IDF and Logistic Regression intent classifier."""
 
     def __init__(self) -> None:
-        self.pipeline = Pipeline([
-            (
-                "tfidf",
-                TfidfVectorizer(
-                    lowercase=True,
-                    ngram_range=(1, 2),
-                    strip_accents="unicode",
-                    sublinear_tf=True,
+        self.pipeline = Pipeline(
+            [
+                (
+                    "tfidf",
+                    TfidfVectorizer(
+                        lowercase=True,
+                        ngram_range=(1, 2),
+                        strip_accents="unicode",
+                        sublinear_tf=True,
+                    ),
                 ),
-            ),
-            (
-                "classifier",
-                LogisticRegression(
-                    max_iter=1000,
-                    class_weight="balanced",
-                    random_state=42,
+                (
+                    "classifier",
+                    LogisticRegression(
+                        max_iter=1000,
+                        class_weight="balanced",
+                        random_state=42,
+                    ),
                 ),
-            ),
-        ])
+            ]
+        )
         self.is_trained = False
 
     def fit(self, texts: list[str], labels: list[str]) -> "CyberIntentClassifier":
@@ -60,9 +62,7 @@ class CyberIntentClassifier:
         texts = []
         labels = []
 
-        with dataset_path.open(
-            "r", encoding="utf-8-sig", newline=""
-        ) as file:
+        with dataset_path.open("r", encoding="utf-8-sig", newline="") as file:
             reader = csv.DictReader(file)
 
             if not reader.fieldnames or not {"text", "intent"}.issubset(

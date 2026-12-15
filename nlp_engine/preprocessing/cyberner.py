@@ -86,9 +86,7 @@ def process_cyberner_csv(
     ):
         reader = csv.DictReader(source)
 
-        if not reader.fieldnames or not REQUIRED_COLUMNS.issubset(
-            reader.fieldnames
-        ):
+        if not reader.fieldnames or not REQUIRED_COLUMNS.issubset(reader.fieldnames):
             raise ValueError("Dataset does not contain the required columns.")
 
         writer = csv.DictWriter(
@@ -107,9 +105,7 @@ def process_cyberner_csv(
             tag = row["STIX_Tag"].strip()
 
             if not is_valid_bio_tag(tag):
-                raise ValueError(
-                    f"Invalid tag at token {stats['tokens']}: {tag!r}"
-                )
+                raise ValueError(f"Invalid tag at token {stats['tokens']}: {tag!r}")
 
             previous = previous_by_group.get(group_key)
 
@@ -147,12 +143,14 @@ def process_cyberner_csv(
             if key.startswith("repaired_source_"):
                 lines.append(f"{key.removeprefix('repaired_source_')}: {value}")
 
-        lines.extend([
-            "",
-            "Note: Source and Sentence_ID are treated as group identifiers.",
-            "BIO repair does not verify semantic annotation correctness.",
-            "The original input file is never modified.",
-        ])
+        lines.extend(
+            [
+                "",
+                "Note: Source and Sentence_ID are treated as group identifiers.",
+                "BIO repair does not verify semantic annotation correctness.",
+                "The original input file is never modified.",
+            ]
+        )
 
         report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

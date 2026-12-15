@@ -1,0 +1,185 @@
+text,intent
+Is CVE-2021-44228 a known security vulnerability,VULNERABILITY_LOOKUP
+Which CVE describes the reported buffer overflow,VULNERABILITY_LOOKUP
+Has the security fix been applied to the asset,VERIFICATION_REQUEST
+How can I check if my server is affected by CVE-2024-1234?,VULNERABILITY_LOOKUP
+Confirm the server configuration meets the security baseline,VERIFICATION_REQUEST
+Investigate unusual login attempts on my server,RISK_ASSESSMENT
+Determine whether my software release is older than the patched release,VERSION_ANALYSIS
+Recommend actions to close this vulnerability finding,REMEDIATION_REQUEST
+Confirm that OpenSSH is now running the fixed version,VERIFICATION_REQUEST
+Search advisories for this software security issue,VULNERABILITY_LOOKUP
+Find intelligence about malicious IP addresses,THREAT_INTELLIGENCE_QUERY
+Retrieve vulnerability references for this product,VULNERABILITY_LOOKUP
+Analyze the version range for this CVE,VERSION_ANALYSIS
+What does CVSS score mean for this vulnerability?,VULNERABILITY_LOOKUP
+Verify whether the patch was successfully installed,VERIFICATION_REQUEST
+Analyze whether OpenSSH version 9.0 is inside the affected range,VERSION_ANALYSIS
+How do I reduce the attack surface of my system?,REMEDIATION_REQUEST
+What is the difference between IDS and IPS,SECURITY_EXPLANATION
+What malware families are targeting organizations recently?,THREAT_INTELLIGENCE_QUERY
+What is the purpose of network segmentation?,SECURITY_EXPLANATION
+Explain the role of a SOC analyst,SECURITY_EXPLANATION
+Display the technologies installed on my database server,ASSET_INFORMATION
+What tactics does Lazarus Group use,THREAT_INTELLIGENCE_QUERY
+Which applications belong to my infrastructure,ASSET_INFORMATION
+What does SIEM mean in cybersecurity?,SECURITY_EXPLANATION
+Recommend a secure configuration for Apache,REMEDIATION_REQUEST
+Search GitHub Security Advisories for this package,THREAT_INTELLIGENCE_QUERY
+Show the details of my network devices,ASSET_INFORMATION
+Explain the CIA triad,SECURITY_EXPLANATION
+What are the latest exploited vulnerabilities in CISA KEV,THREAT_INTELLIGENCE_QUERY
+Show recently detected findings,MONITORING_ALERT_QUERY
+Determine if version 8.0.36 is included in the vulnerable range,VERSION_ANALYSIS
+Evaluate the version boundaries listed by the vendor,VERSION_ANALYSIS
+Explain the purpose of network segmentation,SECURITY_EXPLANATION
+What is a CVE vulnerability?,VULNERABILITY_LOOKUP
+Find malicious IP addresses linked to this malware,THREAT_INTELLIGENCE_QUERY
+Confirm the remediation result for this finding,VERIFICATION_REQUEST
+My computer is showing suspicious network activity,MONITORING_ALERT_QUERY
+Show the vendor recommended patch steps,REMEDIATION_REQUEST
+Explain how multi factor authentication improves security,SECURITY_EXPLANATION
+Which findings represent the highest business risk,RISK_ASSESSMENT
+Are there new vulnerabilities affecting my assets,MONITORING_ALERT_QUERY
+Look up CVE-2024-12345 and explain the vulnerability,VULNERABILITY_LOOKUP
+Confirm that the vulnerable package was upgraded,VERIFICATION_REQUEST
+List my registered production assets,ASSET_INFORMATION
+Explain the CIA triad in cybersecurity,SECURITY_EXPLANATION
+Review the risk associated with an exposed database,RISK_ASSESSMENT
+Which monitored assets have new security events,MONITORING_ALERT_QUERY
+Check the latest threat intelligence synchronization status,MONITORING_ALERT_QUERY
+Which threat actor is associated with this attack?,THREAT_INTELLIGENCE_QUERY
+Does this application version contain a known security flaw?,VULNERABILITY_LOOKUP
+Does PostgreSQL 16.0.1 fall within the vulnerable version range,VERSION_ANALYSIS
+How does secure boot work,SECURITY_EXPLANATION
+Check the product version compatibility with this CVE,VERSION_ANALYSIS
+Describe the role of a SOC analyst,SECURITY_EXPLANATION
+Validate that the issue is resolved with evidence,VERIFICATION_REQUEST
+Explain the concept of defense in depth,SECURITY_EXPLANATION
+Give me a remediation plan for the affected asset,REMEDIATION_REQUEST
+Provide remediation guidance for this finding,REMEDIATION_REQUEST
+Find details about a reported security vulnerability,VULNERABILITY_LOOKUP
+Show the advisory information for this CVE,VULNERABILITY_LOOKUP
+Which alerts require analyst attention,MONITORING_ALERT_QUERY
+What is the CVSS score for this vulnerability,VULNERABILITY_LOOKUP
+Recommend firewall controls to mitigate this risk,REMEDIATION_REQUEST
+Assess the risk of this critical vulnerability on my internet facing server,RISK_ASSESSMENT
+Are there pending vulnerability notifications,MONITORING_ALERT_QUERY
+Validate that the vulnerability is no longer present,VERIFICATION_REQUEST
+Calculate the exposure priority for this asset,RISK_ASSESSMENT
+Search threat intelligence for LockBit activity,THREAT_INTELLIGENCE_QUERY
+What is the difference between hashing and encryption,SECURITY_EXPLANATION
+What should I change to fix the exposed service,REMEDIATION_REQUEST
+How can I mitigate the SQL injection vulnerability,REMEDIATION_REQUEST
+List unacknowledged critical alerts,MONITORING_ALERT_QUERY
+Compare Apache version 2.4.49 with the vulnerable versions,VERSION_ANALYSIS
+Which Linux servers are registered in inventory,ASSET_INFORMATION
+Check whether the exposed port has been closed,VERIFICATION_REQUEST
+What are the known indicators of compromise for this threat?,THREAT_INTELLIGENCE_QUERY
+Show threat actor campaign information,THREAT_INTELLIGENCE_QUERY
+Evaluate the impact of this security finding,RISK_ASSESSMENT
+Verify that the malware persistence was removed,VERIFICATION_REQUEST
+Explain SQL injection in simple terms,SECURITY_EXPLANATION
+Find my assets by environment,ASSET_INFORMATION
+What are the best practices for password security?,SECURITY_EXPLANATION
+Identify systems with unacceptable security exposure,RISK_ASSESSMENT
+Retrieve the latest CISA KEV additions,THREAT_INTELLIGENCE_QUERY
+What should I do after detecting a malware infection?,REMEDIATION_REQUEST
+Search the vulnerability database for a remote code execution flaw,VULNERABILITY_LOOKUP
+Confirm the firewall rule is active,VERIFICATION_REQUEST
+Recommend firewall rules for a secure network,REMEDIATION_REQUEST
+Is the installed version before the fixed release,VERSION_ANALYSIS
+What evidence should I collect during an incident?,RISK_ASSESSMENT
+What is the difference between hashing and encryption?,SECURITY_EXPLANATION
+What steps should an analyst take after a security alert?,MONITORING_ALERT_QUERY
+Display the current alert queue,MONITORING_ALERT_QUERY
+How do I harden this Linux server,REMEDIATION_REQUEST
+Check whether the affected version is still installed,VERIFICATION_REQUEST
+Validate the evidence for this remediation,VERIFICATION_REQUEST
+Give me information about current phishing campaigns,THREAT_INTELLIGENCE_QUERY
+How do I contain a compromised endpoint?,REMEDIATION_REQUEST
+Show the status of NVD and CISA KEV feeds,MONITORING_ALERT_QUERY
+Which vulnerable assets should be addressed first,RISK_ASSESSMENT
+What does the principle of least privilege mean,SECURITY_EXPLANATION
+Show the hostname and criticality of my assets,ASSET_INFORMATION
+Check whether any new high severity findings appeared,MONITORING_ALERT_QUERY
+Explain the meaning of CVSS severity,SECURITY_EXPLANATION
+Give me the published details for this vulnerability,VULNERABILITY_LOOKUP
+Evaluate the security risk of the affected application,RISK_ASSESSMENT
+How can I protect my application from SQL injection?,REMEDIATION_REQUEST
+Determine whether this issue creates a critical operational risk,RISK_ASSESSMENT
+Is version 9.0 of OpenSSH affected by this advisory,VERSION_ANALYSIS
+Assess the potential impact of this vulnerability,RISK_ASSESSMENT
+Explain the severity of this software vulnerability,VULNERABILITY_LOOKUP
+Analyze the exact software release against the CVE range,VERSION_ANALYSIS
+Review the version start and end conditions,VERSION_ANALYSIS
+Display monitoring events from today,MONITORING_ALERT_QUERY
+Is my current OpenSSL version within the affected versions,VERSION_ANALYSIS
+How can I upgrade to the fixed software version,REMEDIATION_REQUEST
+Prioritize the most exposed assets,RISK_ASSESSMENT
+Show the latest security alerts,MONITORING_ALERT_QUERY
+Explain the difference between IDS and IPS,SECURITY_EXPLANATION
+Find the latest intelligence about APT29,THREAT_INTELLIGENCE_QUERY
+Look up the vulnerability affecting Apache HTTP Server,VULNERABILITY_LOOKUP
+How should I remediate this security alert,REMEDIATION_REQUEST
+Which assets have PostgreSQL installed,ASSET_INFORMATION
+Provide safe recovery steps after malware infection,REMEDIATION_REQUEST
+Identify the CVE associated with this reported weakness,VULNERABILITY_LOOKUP
+Verify the endpoint is clean after containment,VERIFICATION_REQUEST
+Explain how DNS works from a security perspective,SECURITY_EXPLANATION
+Retrieve threat reports about Emotet,THREAT_INTELLIGENCE_QUERY
+Tell me about the latest ransomware campaigns,THREAT_INTELLIGENCE_QUERY
+Show the details of asset web-prod-01,ASSET_INFORMATION
+Show indicators of compromise for this campaign,THREAT_INTELLIGENCE_QUERY
+Assess the risk from the known exploited vulnerability,RISK_ASSESSMENT
+What is zero trust architecture,SECURITY_EXPLANATION
+Find assets that use OpenSSH,ASSET_INFORMATION
+How do I patch the vulnerable OpenSSH installation,REMEDIATION_REQUEST
+List all assets owned by my account,ASSET_INFORMATION
+List newly disclosed CVEs relevant to my inventory,MONITORING_ALERT_QUERY
+Verify the finding after remediation,VERIFICATION_REQUEST
+Find the known exploit information for this CVE,VULNERABILITY_LOOKUP
+Describe how TLS protects data in transit,SECURITY_EXPLANATION
+Rank assets by vulnerability exposure,RISK_ASSESSMENT
+Prioritize remediation based on asset criticality,RISK_ASSESSMENT
+Retrieve asset inventory information,ASSET_INFORMATION
+Give me steps to remediate this CVE,REMEDIATION_REQUEST
+How can I secure SSH on my Linux server?,REMEDIATION_REQUEST
+What is a Security Operations Center?,SECURITY_EXPLANATION
+Identify high risk systems in my inventory,RISK_ASSESSMENT
+Which MITRE ATT&CK techniques does this group use?,THREAT_INTELLIGENCE_QUERY
+Check whether Nginx 1.25.3 is within the affected range,VERSION_ANALYSIS
+Help me respond to a ransomware incident,REMEDIATION_REQUEST
+Evaluate the severity and exploitability of this finding,RISK_ASSESSMENT
+How should I harden a Windows workstation?,REMEDIATION_REQUEST
+Compare my installed package version to the advisory range,VERSION_ANALYSIS
+Find the details and severity for CVE-2023-44487,VULNERABILITY_LOOKUP
+Describe the purpose of endpoint detection and response,SECURITY_EXPLANATION
+How do I identify vulnerable software versions?,VULNERABILITY_LOOKUP
+Check whether the remediation is complete,VERIFICATION_REQUEST
+Find known command and control domains,THREAT_INTELLIGENCE_QUERY
+What configuration changes reduce this attack surface,REMEDIATION_REQUEST
+What security controls should I enable on my router?,REMEDIATION_REQUEST
+Which threat actors target financial organizations,THREAT_INTELLIGENCE_QUERY
+Show monitoring activity for the registered servers,MONITORING_ALERT_QUERY
+How does multi factor authentication work?,SECURITY_EXPLANATION
+How can I investigate a suspected account compromise?,RISK_ASSESSMENT
+Which assets generated new vulnerability alerts,MONITORING_ALERT_QUERY
+Find recent OSV security advisories,THREAT_INTELLIGENCE_QUERY
+Show current phishing campaign intelligence,THREAT_INTELLIGENCE_QUERY
+List my registered Windows workstations,ASSET_INFORMATION
+Retrieve the description and references for CVE-2024-3400,VULNERABILITY_LOOKUP
+Does a public advisory exist for this security flaw,VULNERABILITY_LOOKUP
+Suggest a mitigation while the patch is unavailable,REMEDIATION_REQUEST
+Is this CVE exploitable on my system?,VULNERABILITY_LOOKUP
+What software components are linked to this asset,ASSET_INFORMATION
+Show recent alert acknowledgements,MONITORING_ALERT_QUERY
+Explain secure configuration for a web server,SECURITY_EXPLANATION
+Show technologies associated with server db-server-07,ASSET_INFORMATION
+Check the installed version against the vendor fixed version,VERSION_ANALYSIS
+Which MITRE ATT&CK techniques are associated with this actor,THREAT_INTELLIGENCE_QUERY
+Find intelligence about malicious domains and hashes,THREAT_INTELLIGENCE_QUERY
+How does a SIEM platform work,SECURITY_EXPLANATION
+Find known weaknesses affecting OpenSSL,VULNERABILITY_LOOKUP
+Display the registered asset information for the mail gateway,ASSET_INFORMATION
+Explain the tactics used by this advanced persistent threat,THREAT_INTELLIGENCE_QUERY

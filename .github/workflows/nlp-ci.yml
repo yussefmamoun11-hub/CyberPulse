@@ -61,6 +61,9 @@ jobs:
           python -m nlp_engine.ner.train_day2
           python -m nlp_engine.relation_extraction.train_day2
 
+      - name: Train Domain V4 model
+        run: python -m nlp_engine.intent.train_domain_v4
+
       - name: Compile NLP package
         run: python -m compileall -q nlp_engine
 

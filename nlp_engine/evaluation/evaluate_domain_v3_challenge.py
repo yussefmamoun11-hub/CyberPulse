@@ -13,8 +13,8 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
 )
 
-from nlp_engine.intent.domain_classifier import DomainClassifier
 from nlp_engine.api.pipeline import MODEL_ID
+from nlp_engine.intent.domain_classifier import DomainClassifier
 
 ROOT = Path(__file__).resolve().parents[2]
 DATASET = ROOT / "nlp_engine/datasets/domain_v3_hard_challenge.csv"

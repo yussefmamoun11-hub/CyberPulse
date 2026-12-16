@@ -144,7 +144,7 @@ def test_inference_api_contract_and_opaque_id():
     )
     assert response.status_code == 200, response.text
     payload = response.json()
-    assert payload["model_id"] == "cyberpulse-nlp-day2-trained-v3"
+    assert payload["model_id"] == "cyberpulse-nlp-domain-v4-intent-day2-ner-day2-relations-day2"
     assert payload["updated_context"]["conversation_id"] == "nlp-opaque-uuid"
     assert payload["processing_status"] == "success"
     assert payload["reply_text"]

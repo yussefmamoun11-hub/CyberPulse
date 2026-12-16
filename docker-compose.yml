@@ -30,6 +30,24 @@ services:
       timeout: 3s
       retries: 5
 
+  nlp:
+    build:
+      context: .
+      dockerfile: nlp_engine/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=5)"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
   api:
     build:
       context: ./backend
@@ -43,7 +61,7 @@ services:
       NVD_API_KEY: ${NVD_API_KEY:-}
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
       THREAT_INTEL_TIMEOUT_SECONDS: ${THREAT_INTEL_TIMEOUT_SECONDS:-20}
-      NLP_SERVICE_URL: ${NLP_SERVICE_URL:-}
+      NLP_SERVICE_URL: http://nlp:8001
       NLP_SERVICE_TIMEOUT_SECONDS: ${NLP_SERVICE_TIMEOUT_SECONDS:-30}
       NLP_SERVICE_INFERENCE_PATH: ${NLP_SERVICE_INFERENCE_PATH:-/api/v1/infer}
     ports:
@@ -52,6 +70,8 @@ services:
       db:
         condition: service_healthy
       redis:
+        condition: service_healthy
+      nlp:
         condition: service_healthy
 
   celery_worker:

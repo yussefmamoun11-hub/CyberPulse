@@ -1,0 +1,41 @@
+text,expected
+Which CVEs affect the version of OpenSSL deployed on our servers?,CYBERSECURITY
+Show the security findings associated with our production assets.,CYBERSECURITY
+Assess the business impact of an exposed database service.,CYBERSECURITY
+What remediation steps should we take after detecting ransomware?,CYBERSECURITY
+Verify whether the latest security patch resolved the reported issue.,CYBERSECURITY
+Find threat intelligence about the APT groups targeting financial institutions.,CYBERSECURITY
+Check whether our installed Nginx version falls within the affected range.,CYBERSECURITY
+Explain how attackers exploit an authentication bypass vulnerability.,CYBERSECURITY
+List unacknowledged alerts from our security monitoring platform.,CYBERSECURITY
+Which endpoints have unresolved critical security findings?,CYBERSECURITY
+Determine whether this host is vulnerable to the published advisory.,CYBERSECURITY
+Recommend hardening steps for the SSH service on this asset.,CYBERSECURITY
+Identify indicators of compromise related to this malware campaign.,CYBERSECURITY
+Confirm that the firewall remediation was successfully applied.,CYBERSECURITY
+Compare the installed software version against the vendor's fixed release.,CYBERSECURITY
+Explain the security implications of privilege escalation.,CYBERSECURITY
+Show the registered servers and their installed software inventory.,CYBERSECURITY
+Evaluate the exposure risk associated with this vulnerable service.,CYBERSECURITY
+Retrieve the latest security advisory for the affected component.,CYBERSECURITY
+Which monitored assets generated suspicious security events?,CYBERSECURITY
+Write a Python script to rename all images in a folder.,OUT_OF_DOMAIN
+How do I deploy a React application to a hosting provider?,OUT_OF_DOMAIN
+Explain the difference between PostgreSQL and MySQL.,OUT_OF_DOMAIN
+Create a CSS animation for a navigation menu.,OUT_OF_DOMAIN
+How can I improve the battery life of my laptop?,OUT_OF_DOMAIN
+Recommend a laptop for machine learning coursework.,OUT_OF_DOMAIN
+Explain how DNS resolution works for a normal website.,OUT_OF_DOMAIN
+How do I configure a local development environment?,OUT_OF_DOMAIN
+Write a SQL query that groups orders by customer.,OUT_OF_DOMAIN
+How can I automate Excel reports using Python?,OUT_OF_DOMAIN
+Explain the difference between HTTP and HTTPS for a web developer.,OUT_OF_DOMAIN
+How do I set up a home Wi-Fi router?,OUT_OF_DOMAIN
+Create a Dockerfile for a simple Node.js application.,OUT_OF_DOMAIN
+How can I improve the performance of a PostgreSQL query?,OUT_OF_DOMAIN
+Explain how public key cryptography works for a mathematics class.,OUT_OF_DOMAIN
+Write a program that checks whether a number is prime.,OUT_OF_DOMAIN
+How do I configure environment variables in macOS?,OUT_OF_DOMAIN
+Recommend a framework for building mobile applications.,OUT_OF_DOMAIN
+Explain how a load balancer distributes website traffic.,OUT_OF_DOMAIN
+How do I monitor CPU and memory usage on my laptop?,OUT_OF_DOMAIN

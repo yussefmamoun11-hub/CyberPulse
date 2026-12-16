@@ -658,3 +658,69 @@ def test_verification_rejects_remediation_from_another_finding(
     )
 
     assert response.status_code == 404
+
+
+def test_verification_supports_all_four_outcomes(
+    authenticated_user,
+    sample_finding,
+):
+    outcomes = [
+        "VERIFIED_FIXED",
+        "STILL_AFFECTED",
+        "UNABLE_TO_VERIFY",
+        "NEEDS_REVIEW",
+    ]
+
+    for outcome in outcomes:
+        response = client.post(
+            f"/api/v1/findings/{sample_finding['id']}/verifications",
+            headers=authenticated_user["headers"],
+            json={
+                "verification_method": "manual_review",
+                "outcome": outcome,
+                "notes": f"Testing {outcome}",
+            },
+        )
+
+        assert response.status_code == 201, response.text
+        data = response.json()
+        assert data["outcome"] == outcome
+        assert data["is_resolved"] is (outcome == "VERIFIED_FIXED")
+
+
+def test_legacy_verification_payload_maps_to_outcome(
+    authenticated_user,
+    sample_finding,
+):
+    for legacy_value, expected in [
+        (True, "VERIFIED_FIXED"),
+        (False, "NEEDS_REVIEW"),
+    ]:
+        response = client.post(
+            f"/api/v1/findings/{sample_finding['id']}/verifications",
+            headers=authenticated_user["headers"],
+            json={
+                "verification_method": "rescan",
+                "is_resolved": legacy_value,
+            },
+        )
+
+        assert response.status_code == 201, response.text
+        assert response.json()["outcome"] == expected
+
+
+def test_verification_rejects_conflicting_legacy_boolean(
+    authenticated_user,
+    sample_finding,
+):
+    response = client.post(
+        f"/api/v1/findings/{sample_finding['id']}/verifications",
+        headers=authenticated_user["headers"],
+        json={
+            "verification_method": "manual_review",
+            "outcome": "STILL_AFFECTED",
+            "is_resolved": True,
+        },
+    )
+
+    assert response.status_code == 422

@@ -16,7 +16,11 @@ from app.models import (
     Vulnerability,
 )
 from app.models.conversations_and_actions import Alert
-from app.services.proactive_monitoring import scan_assets
+from app.models.vulnerabilities_and_findings import Evidence
+from app.services.proactive_monitoring import (
+    describe_cpe_match,
+    scan_assets,
+)
 from app.tasks import proactive_monitoring as task_module
 from app.tasks.celery_app import celery_app
 
@@ -116,12 +120,32 @@ def test_scan_creates_finding_and_critical_alert(db_session, inventory):
         .filter(Alert.finding_id == finding.id)
         .one()
     )
+    evidence = (
+        db_session.query(Evidence)
+        .filter_by(finding_id=finding.id)
+        .one()
+    )
 
     assert stats == {
         "processed_records": 1,
         "findings_created": 1,
+        "evidence_created": 1,
         "alerts_created": 1,
     }
+    assert evidence.evidence_type == "cpe_match"
+    assert evidence.source_tool == "CyberPulse CPE Matcher"
+    assert evidence.structured_data["installed_cpe"] == inventory["software"].cpe
+    assert evidence.structured_data["matched_affected_cpe"] == (
+        inventory["vulnerability"].affected_cpes[0]
+    )
+    assert evidence.structured_data["cve_id"] == inventory["vulnerability"].cve_id
+    assert "not evidence of an external host scan" in (
+        evidence.structured_data["assessment_scope"]
+    )
+    assert evidence.structured_data["match_result"] == "deterministic_rule_match"
+    assert evidence.structured_data["match_specificity"] == "wildcard"
+    assert "version" in evidence.structured_data["wildcard_attributes"]
+    assert "exploit likelihood" in evidence.structured_data["confidence_semantics"]
     assert finding.status == "open"
     assert finding.applicability_status == "affected"
     assert finding.confidence_score == 1.0
@@ -149,8 +173,11 @@ def test_scan_does_not_duplicate_findings_or_alerts(db_session, inventory):
     assert first["findings_created"] == 1
     assert first["alerts_created"] == 1
     assert second["findings_created"] == 0
+    assert first["evidence_created"] == 1
+    assert second["evidence_created"] == 0
     assert second["alerts_created"] == 0
     assert db_session.query(Finding).count() == 1
+    assert db_session.query(Evidence).count() == 1
     assert db_session.query(Alert).count() == 1
 
 
@@ -170,6 +197,7 @@ def test_scan_preserves_manual_finding_and_alert_state(db_session, inventory):
     db_session.refresh(alert)
 
     assert second["findings_created"] == 0
+    assert second["evidence_created"] == 0
     assert second["alerts_created"] == 0
     assert finding.status == "confirmed"
     assert alert.is_acknowledged is True
@@ -183,6 +211,7 @@ def test_scan_ignores_unowned_assets(db_session, inventory):
 
     assert stats["processed_records"] == 0
     assert stats["findings_created"] == 0
+    assert stats["evidence_created"] == 0
     assert stats["alerts_created"] == 0
 
 
@@ -210,6 +239,7 @@ def test_task_records_successful_background_job(db_session, monkeypatch):
         lambda db: {
             "processed_records": 4,
             "findings_created": 2,
+            "evidence_created": 2,
             "alerts_created": 1,
         },
     )
@@ -224,6 +254,7 @@ def test_task_records_successful_background_job(db_session, monkeypatch):
 
     assert result["processed_records"] == 4
     assert result["findings_created"] == 2
+    assert result["evidence_created"] == 2
     assert result["alerts_created"] == 1
     assert job.provider == "Proactive Monitoring"
     assert job.status == "success"
@@ -257,3 +288,37 @@ def test_task_records_failure_in_background_job(db_session, monkeypatch):
     assert job.failed_records == 1
     assert "Simulated monitoring failure" in job.error_summary
     assert job.end_time is not None
+
+
+def test_cpe_match_metadata_identifies_exact_match():
+    metadata = describe_cpe_match(
+        "cpe:2.3:a:vendor:product:1.0:update:edition:en:sw:linux:x86:other"
+    )
+
+    assert metadata["match_specificity"] == "exact"
+    assert metadata["wildcard_attributes"] == []
+
+
+def test_cpe_match_metadata_identifies_explicit_wildcards():
+    metadata = describe_cpe_match(
+        "cpe:2.3:a:vendor:product:*:*:*:*:*:*:*:*"
+    )
+
+    assert metadata["match_specificity"] == "wildcard"
+    assert "version" in metadata["explicit_wildcard_attributes"]
+    assert "version" in metadata["wildcard_attributes"]
+
+
+def test_cpe_22_metadata_identifies_implicit_wildcards():
+    metadata = describe_cpe_match("cpe:/a:vendor:product:1.0")
+
+    assert metadata["match_specificity"] == "wildcard"
+    assert metadata["implicit_wildcard_attributes"] == [
+        "update",
+        "edition",
+        "language",
+        "sw_edition",
+        "target_sw",
+        "target_hw",
+        "other",
+    ]

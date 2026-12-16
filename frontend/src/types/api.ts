@@ -252,11 +252,18 @@ export type VerificationMethod =
   | "version_check"
   | "manual_review";
 
+export type VerificationOutcome =
+  | "VERIFIED_FIXED"
+  | "STILL_AFFECTED"
+  | "UNABLE_TO_VERIFY"
+  | "NEEDS_REVIEW";
+
 export interface Verification {
   id: number;
   finding_id: number;
   remediation_id: number | null;
   verification_method: VerificationMethod;
+  outcome: VerificationOutcome;
   is_resolved: boolean;
   notes: string | null;
   verified_by: string | null;
@@ -266,7 +273,68 @@ export interface Verification {
 export interface VerificationCreate {
   remediation_id?: number | null;
   verification_method: VerificationMethod;
+  outcome?: VerificationOutcome;
   is_resolved?: boolean;
   notes?: string | null;
   verified_by?: string | null;
+}
+
+export interface DashboardOverview {
+  total_assets: number;
+  total_technologies: number;
+  total_unique_vulnerabilities: number;
+  total_findings: number;
+  affected_findings: number;
+  open_alerts: number;
+}
+
+export interface DashboardDistribution {
+  key: string;
+  count: number;
+}
+
+export interface DashboardAssetExposure {
+  asset_id: number;
+  asset_name: string;
+  asset_type: string;
+  criticality: string;
+  affected_findings: number;
+  critical_high_findings: number;
+  latest_finding_at: string | null;
+}
+
+export interface DashboardRecentFinding {
+  finding_id: number;
+  asset_id: number;
+  asset_name: string;
+  product: string | null;
+  version: string | null;
+  cve_id: string;
+  title: string;
+  severity: string;
+  applicability_status: string;
+  confidence_score: number;
+  workflow_status: string;
+  updated_at: string;
+}
+
+export interface DashboardRecentAlert {
+  alert_id: number;
+  asset_id: number | null;
+  asset_name: string | null;
+  finding_id: number | null;
+  severity: string;
+  title: string;
+  message: string;
+  is_acknowledged: boolean;
+  created_at: string;
+}
+
+export interface DashboardThreatSource {
+  provider: string;
+  last_successful_sync: string | null;
+  last_attempt: string | null;
+  status: string;
+  records_processed: number;
+  latest_error: string | null;
 }

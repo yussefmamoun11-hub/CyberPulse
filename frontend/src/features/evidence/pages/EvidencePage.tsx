@@ -408,6 +408,39 @@ export function EvidencePage() {
                   <div><p className="text-xs text-cyber-muted">Source tool</p><p className="mt-1 text-white">{detail.source_tool || "—"}</p></div>
                   <div className="sm:col-span-2"><p className="text-xs text-cyber-muted">Collected at</p><p className="mt-1 text-white">{displayDate(detail.collected_at)}</p></div>
                 </div>
+                {detail.evidence_type === "cpe_match" && (
+                  <section className="rounded-xl border border-cyber-border bg-cyber-canvas p-4">
+                    <h3 className="font-medium text-white">CPE match assessment</h3>
+                    <p className="mt-2 text-sm text-slate-300">
+                      Specificity:{" "}
+                      <span className="font-semibold text-white">
+                        {detail.structured_data?.match_specificity === "exact"
+                          ? "Exact"
+                          : "Wildcard"}
+                      </span>
+                    </p>
+                    {typeof detail.structured_data?.assessment_scope === "string" && (
+                      <p className="mt-2 text-sm text-slate-300">
+                        {detail.structured_data.assessment_scope}
+                      </p>
+                    )}
+                    {Array.isArray(detail.structured_data?.wildcard_attributes) && (
+                      <p className="mt-2 text-sm text-slate-400">
+                        Wildcard attributes:{" "}
+                        {detail.structured_data.wildcard_attributes.length
+                          ? detail.structured_data.wildcard_attributes
+                              .map((attribute) => String(attribute))
+                              .join(", ")
+                          : "None"}
+                      </p>
+                    )}
+                    {typeof detail.structured_data?.confidence_semantics === "string" && (
+                      <p className="mt-2 text-xs text-amber-200">
+                        {detail.structured_data.confidence_semantics}
+                      </p>
+                    )}
+                  </section>
+                )}
                 <div>
                   <p className="mb-2 text-xs text-cyber-muted">Raw data</p>
                   <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-cyber-border bg-cyber-canvas p-4 text-xs text-slate-200">{detail.raw_data}</pre>

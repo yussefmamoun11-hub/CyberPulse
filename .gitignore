@@ -52,3 +52,5 @@ env/
 
 # NLP generated dataset splits
 **/datasets/processed/splits/
+
+test-logs/

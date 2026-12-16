@@ -74,7 +74,18 @@ def infer(request: InferenceRequest):
         enriched_text, resolved_references = pipeline["context"].enrich_for_intent(
             request.text, context
         )
+        domain_result = pipeline["domain"].predict(enriched_text)
         intent_result = pipeline["intent"].predict(enriched_text)
+
+        # The intent classifier has its own cybersecurity vocabulary guard.
+        # Preserve supported security intents when the domain model is
+        # uncertain about short follow-ups or security-specific product names.
+        if not domain_result["is_cybersecurity"] and not intent_result["supported"]:
+            intent_result = {
+                "intent": "UNKNOWN",
+                "confidence": 0.0,
+                "supported": False,
+            }
         ner_result = pipeline["ner"].predict(request.text)
         relation_intents = {
             "VULNERABILITY_LOOKUP",

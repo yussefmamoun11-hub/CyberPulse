@@ -12,6 +12,7 @@ import type {
   Verification,
   VerificationCreate,
   VerificationMethod,
+  VerificationOutcome,
   Vulnerability,
 } from "../../../types/api";
 import { assetsService } from "../../assets/services/assetsService";
@@ -73,7 +74,7 @@ export function RemediationsPage() {
 
   const [verificationMethod, setVerificationMethod] = useState<VerificationMethod>("rescan");
   const [verificationRemediationId, setVerificationRemediationId] = useState("");
-  const [isResolved, setIsResolved] = useState(false);
+  const [verificationOutcome, setVerificationOutcome] = useState<VerificationOutcome>("NEEDS_REVIEW");
   const [verificationNotes, setVerificationNotes] = useState("");
   const [verifiedBy, setVerifiedBy] = useState("");
   const [verificationSaving, setVerificationSaving] = useState(false);
@@ -223,7 +224,7 @@ export function RemediationsPage() {
 
     const payload: VerificationCreate = {
       verification_method: verificationMethod,
-      is_resolved: isResolved,
+      outcome: verificationOutcome,
       remediation_id: verificationRemediationId ? Number(verificationRemediationId) : null,
       notes: verificationNotes.trim() || null,
       verified_by: verifiedBy.trim() || null,
@@ -237,7 +238,7 @@ export function RemediationsPage() {
       );
       setVerificationNotes("");
       setVerifiedBy("");
-      setIsResolved(false);
+      setVerificationOutcome("NEEDS_REVIEW");
       setVerificationRemediationId("");
       setRefreshKey((value) => value + 1);
     } catch (caught) {
@@ -447,9 +448,18 @@ export function RemediationsPage() {
                 <label className="mb-2 block text-sm text-slate-300">Verified by</label>
                 <input className={inputClass} value={verifiedBy} onChange={(event) => setVerifiedBy(event.target.value)} placeholder="Analyst name (optional)" />
               </div>
-              <div className="flex items-center gap-3 rounded-xl border border-cyber-border px-3 py-2">
-                <input id="resolved-check" type="checkbox" checked={isResolved} onChange={(event) => setIsResolved(event.target.checked)} className="size-4 accent-cyan-400" />
-                <label htmlFor="resolved-check" className="text-sm text-slate-300">Finding is resolved</label>
+              <div>
+                <label className="mb-2 block text-sm text-slate-300">Verification outcome</label>
+                <select
+                  className={inputClass}
+                  value={verificationOutcome}
+                  onChange={(event) => setVerificationOutcome(event.target.value as VerificationOutcome)}
+                >
+                  <option value="VERIFIED_FIXED">Verified fixed</option>
+                  <option value="STILL_AFFECTED">Still affected</option>
+                  <option value="UNABLE_TO_VERIFY">Unable to verify</option>
+                  <option value="NEEDS_REVIEW">Needs review</option>
+                </select>
               </div>
               <div className="md:col-span-2">
                 <label className="mb-2 block text-sm text-slate-300">Verification notes</label>
@@ -485,8 +495,16 @@ export function RemediationsPage() {
                       {item.notes && <p className="mt-2 text-sm text-slate-400">{item.notes}</p>}
                       <p className="mt-2 text-xs text-cyber-muted">{formatDate(item.verified_at)}</p>
                     </div>
-                    <span className={`inline-flex rounded-full border px-3 py-1.5 text-xs font-medium ${item.is_resolved ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200" : "border-amber-400/30 bg-amber-400/10 text-amber-200"}`}>
-                      {item.is_resolved ? "Resolved" : "Not resolved"}
+                    <span className={`inline-flex rounded-full border px-3 py-1.5 text-xs font-medium ${
+                      item.outcome === "VERIFIED_FIXED"
+                        ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"
+                        : item.outcome === "STILL_AFFECTED"
+                          ? "border-rose-400/30 bg-rose-400/10 text-rose-200"
+                          : item.outcome === "UNABLE_TO_VERIFY"
+                            ? "border-slate-400/30 bg-slate-400/10 text-slate-300"
+                            : "border-amber-400/30 bg-amber-400/10 text-amber-200"
+                    }`}>
+                      {item.outcome.replaceAll("_", " ")}
                     </span>
                   </article>
                 ))}

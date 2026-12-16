@@ -1,0 +1,19 @@
+{
+  "schema": "cyberpulse-day2-test-split-v1",
+  "task": "domain_v3",
+  "dataset_sha256": "3027d72df872d920a7f9407237d5c6cd51b7c8a43a917cf1d531e33d37b3764b",
+  "train_sha256": "bdb4a6317460a7a8280e7d02242418ef4ed99fd501aca40a1361a5d9b8862588",
+  "validation_sha256": "1c94b102cb0e18f73d9eb4e6e0470a0d726e73e01f813bc4a9a6aedc25ef4f6e",
+  "test_sha256": "dbd06da7e5ceb5b769f0c3a866763929e516a9190766b57c853ccc865075b358",
+  "counts": {
+    "dataset": 144,
+    "train": 84,
+    "validation": 30,
+    "test": 30
+  },
+  "split_method": "Nested StratifiedGroupKFold: outer n_splits=5 seed=2035; inner n_splits=4 seed=2036; groups kept intact",
+  "seed": 2035,
+  "group_key": "scenario_id",
+  "frozen": true,
+  "frozen_at_utc": "2026-12-16T16:20:38.328965+00:00"
+}

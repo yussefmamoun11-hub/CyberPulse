@@ -20,6 +20,43 @@ app = FastAPI(
 )
 
 
+def collect_missing_information(
+    *,
+    intent: str,
+    entities: list[dict],
+    resolved_references: list[dict],
+    active_entities: list[str] | None = None,
+) -> list[str]:
+    """Return minimum missing inputs without treating stale context as current evidence."""
+    known = {
+        str(item.get("entity_type"))
+        for item in [*entities, *resolved_references]
+        if isinstance(item, dict) and item.get("entity_type")
+    }
+    missing: list[str] = []
+    if intent == "VERSION_ANALYSIS":
+        if not known.intersection({"SOFTWARE", "PRODUCT", "ASSET"}):
+            missing.append("software, product, or asset name")
+        if "VERSION" not in known:
+            missing.append("exact installed software version")
+    elif intent == "VULNERABILITY_LOOKUP":
+        if not known.intersection({"CVE", "ADVISORY", "SOFTWARE", "PRODUCT", "VULNERABILITY_TYPE"}):
+            missing.append("CVE, advisory, or software name")
+    elif intent == "ASSET_INFORMATION":
+        if not entities and not resolved_references and not active_entities:
+            missing.append("asset name or identifier")
+    elif intent == "RISK_ASSESSMENT":
+        if not known.intersection({"ASSET", "SOFTWARE", "PRODUCT", "CVE", "FINDING", "VULNERABILITY_TYPE"}):
+            missing.append("asset, software, finding, or vulnerability to assess")
+    elif intent == "REMEDIATION_REQUEST":
+        if not known.intersection({"ASSET", "SOFTWARE", "PRODUCT", "CVE", "FINDING", "VULNERABILITY_TYPE"}):
+            missing.append("target asset, component, finding, or vulnerability")
+    elif intent == "VERIFICATION_REQUEST":
+        if not known.intersection({"ASSET", "SOFTWARE", "PRODUCT", "CVE", "FINDING", "ADVISORY"}):
+            missing.append("target asset, component, finding, or vulnerability")
+    return missing
+
+
 def build_reply(
     intent: str,
     confidence: float,
@@ -41,7 +78,27 @@ def build_reply(
             f"{item['vulnerability_id']}={item['status']}" for item in matching[:5]
         )
         return f"Request classified as {intent} (baseline score {confidence:.2f}). Detected {names}. Applicability results: {outcomes}. The decision is limited to the supplied evidence and source references."
-    return f"Request classified as {intent} (baseline score {confidence:.2f}). Detected {names}. This service provides NLP extraction and evidence-gated matching; it does not claim a live threat-intelligence lookup unless a source result is supplied."
+    limitation = (
+        "This NLP response does not itself perform live threat-intelligence retrieval, "
+        "operational remediation, or verification; those claims require explicit results "
+        "from the connected platform or trusted sources."
+    )
+    if intent == "VERIFICATION_REQUEST":
+        limitation = (
+            "This response identifies a verification request; it does not assert that "
+            "a patch, control, or remediation was verified. A verification result is required."
+        )
+    elif intent == "REMEDIATION_REQUEST":
+        limitation = (
+            "This response classifies a remediation request; it does not assert that "
+            "a remediation action was executed."
+        )
+    elif intent == "THREAT_INTELLIGENCE_QUERY":
+        limitation = (
+            "This NLP endpoint does not perform a live threat-intelligence lookup; "
+            "source-backed results must be supplied by the connected platform."
+        )
+    return f"Request classified as {intent} (baseline score {confidence:.2f}). Detected {names}. {limitation}"
 
 
 @app.get("/")
@@ -122,28 +179,12 @@ def infer(request: InferenceRequest):
             matching_results = matcher.evaluate(matching_request)
         else:
             matching_results = []
-        missing = []
-        if intent_result["intent"] == "VERSION_ANALYSIS":
-            current_has_version = any(
-                item["entity_type"] == "VERSION" for item in entity_items
-            )
-            previous = context.metadata.get("last_entities", [])
-            previous_has_version = (
-                any(
-                    isinstance(x, dict) and x.get("entity_type") == "VERSION"
-                    for x in previous
-                )
-                if isinstance(previous, list)
-                else False
-            )
-            if not current_has_version and not previous_has_version:
-                missing.append("exact installed software version")
-        if (
-            intent_result["intent"] == "ASSET_INFORMATION"
-            and not entity_items
-            and not context.active_entities
-        ):
-            missing.append("asset name or identifier")
+        missing = collect_missing_information(
+            intent=intent_result["intent"],
+            entities=entity_items,
+            resolved_references=resolved_references,
+            active_entities=context.active_entities,
+        )
 
         reply_text = build_reply(
             intent_result["intent"],

@@ -5,7 +5,9 @@ import re
 from nlp_engine.context.schema import ConversationContext, ConversationMessage
 
 REFERENCE_RE = re.compile(
-    r"\b(it|this|that|they|them|these|those|the same product|the same version)\b",
+    r"\b(it|its|they|them|their|these|those|this|that|the same product|the same version|"
+    r"the same asset|the same software|the same component|this product|that product|"
+    r"this asset|that asset|this software|that software|this component|that component)\b",
     re.IGNORECASE,
 )
 CORRECTION_RE = re.compile(

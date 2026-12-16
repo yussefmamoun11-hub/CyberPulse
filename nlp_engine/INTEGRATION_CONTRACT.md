@@ -9,7 +9,7 @@ This branch owns the NLP-side contract. The shared decision record is [../docs/D
 - NLP relation endpoints are IDs. Backend keeps the legacy `head` and `tail` surface-text fields for display and also carries `head_entity_id` and `tail_entity_id` as the authoritative references. `relation_id` is preserved.
 - Backend database `conversation_id` is an integer primary key. NLP `ConversationContext.conversation_id` is an opaque string and maps only from Backend `ConversationContext.nlp_conversation_id`. They are never implicitly cast.
 - Conversation message roles, message content, active entities, and metadata are carried without loss.
-- Applicability remains three-state: `affected`, `not_affected`, or `unknown`. Unknown is never false.
+- Runtime applicability is four-state: `affected`, `not_affected`, `unknown`, and `needs_review`. `needs_review` is required for ambiguous identity, conflicting source rules, unsupported version ordering, or unsafe parsing. `unknown` is not equivalent to `not_affected`; neither state may be silently converted to a negative finding. The shared Day 1 decision record must be synchronized with this runtime contract by the Backend owner.
 
 ## NLP ownership boundary
 

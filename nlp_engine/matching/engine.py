@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Literal
@@ -86,7 +87,12 @@ class ApplicabilityRule(BaseModel):
 
 
 def normalize(value: str | None) -> str | None:
-    return re.sub(r"[\s_-]+", " ", value.casefold()).strip() if value else None
+    """Return a conservative comparison key; this does not resolve product aliases."""
+    if not value:
+        return None
+    normalized = unicodedata.normalize("NFKC", value).casefold()
+    normalized = re.sub(r"[\s_-]+", " ", normalized).strip()
+    return normalized or None
 
 
 def similarity(left: str | None, right: str | None) -> float:

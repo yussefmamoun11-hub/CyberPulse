@@ -71,6 +71,12 @@ class TrainedCyberNER:
         # High-precision security identifiers/products supplement the fine-tuned
         # statistical model; exact offsets are always taken from the input string.
         fallback_patterns = [
+            (
+                r"(?<![\w])Apache\s+Log4j(?:\s+Core)?(?![\w])",
+                "SOFTWARE",
+                0.995,
+                125,
+            ),
             (r"\bCVE-\d{4}-\d{4,}\b", "CVE", 0.99, 120),
             (r"\bGHSA-[A-Za-z0-9-]{8,}\b", "ADVISORY", 0.97, 110),
             (r"\b(?:FND|FINDING)-[A-Za-z0-9-]+\b", "FINDING", 0.95, 105),
@@ -132,7 +138,10 @@ class TrainedCyberNER:
 
         selected = []
         for candidate in sorted(
-            candidates, key=lambda item: (item[0], -item[4], -(item[1] - item[0]))
+            # Resolve overlaps by confidence/priority before source position: a
+            # precise identifier or product rule must beat a broad model span
+            # that happens to begin earlier (for example "Analyze Apache").
+            candidates, key=lambda item: (-item[4], item[0], -(item[1] - item[0]))
         ):
             if (
                 candidate[0] < 0

@@ -68,7 +68,7 @@ class TrainedRelationExtractor:
         return cls(joblib.load(path))
 
     @staticmethod
-    def _rule_relation(sentence: str, first, second):
+    def _rule_relation(sentence: str, first, second, between: str = ""):
         """Return a directed, typed relation only when its lexical cue is explicit."""
         types = {first.entity_type, second.entity_type}
         lowered = sentence.casefold()
@@ -85,12 +85,18 @@ class TrainedRelationExtractor:
             cve = first if first.entity_type == "CVE" else second
             version = first if first.entity_type == "VERSION" else second
             return "VULNERABILITY_AFFECTS_VERSION", cve, version
-        if types == {"SOFTWARE", "VERSION"} and re.search(
-            r"\b(version|release|runs|installed at|records)\b", lowered
-        ):
+        if types == {"SOFTWARE", "VERSION"}:
             software = first if first.entity_type == "SOFTWARE" else second
             version = first if first.entity_type == "VERSION" else second
-            return "COMPONENT_HAS_VERSION", software, version
+            # Adjacent version mentions ("Log4j 2.14.1") are an explicit
+            # component-version association even without the word version.
+            adjacent_version = (
+                software.start_char < version.start_char and not between.strip()
+            )
+            if adjacent_version or re.search(
+                r"\b(version|release|runs|installed at|records)\b", lowered
+            ):
+                return "COMPONENT_HAS_VERSION", software, version
         if types == {"ASSET", "SOFTWARE"} and re.search(
             r"\b(contains|installed on|belongs to|runs|hosts|has component)\b", lowered
         ):
@@ -140,7 +146,10 @@ class TrainedRelationExtractor:
                 for second in local[index + 1 :]:
                     if abs(first.start_char - second.start_char) > 180:
                         continue
-                    rule = self._rule_relation(evidence, first, second)
+                    left = first if first.start_char <= second.start_char else second
+                    right = second if left is first else first
+                    between = text[left.end_char : right.start_char]
+                    rule = self._rule_relation(evidence, first, second, between)
                     if rule is not None:
                         label, subject, object_ = rule
                         best[(subject.entity_id, object_.entity_id)] = (
@@ -150,6 +159,20 @@ class TrainedRelationExtractor:
                             label,
                             evidence,
                         )
+                        continue
+                    # A lookup/query linking software "for" a CVE is not proof
+                    # that the software is affected. Do not let the learned model
+                    # turn a question into a confirmed impact relation.
+                    query_only_cve_pair = (
+                        {first.entity_type, second.entity_type} == {"SOFTWARE", "CVE"}
+                        and re.search(r"\bfor\b", between, flags=re.IGNORECASE)
+                        and re.search(
+                            r"\b(analy[sz]e|check|assess|investigate|review|scan|look\s*up)\b",
+                            evidence,
+                            flags=re.IGNORECASE,
+                        )
+                    )
+                    if query_only_cve_pair:
                         continue
                     # The learned classifier remains available for patterns not
                     # represented by the explicit high-precision relation rules.

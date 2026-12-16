@@ -338,3 +338,44 @@ export interface DashboardThreatSource {
   records_processed: number;
   latest_error: string | null;
 }
+
+
+export interface Day3ApplicabilityAssessmentResponse {
+  finding_id: number;
+  vulnerability_id: string;
+  applicability_status: ApplicabilityStatus;
+  confidence_score: number;
+  applicability_reason: string;
+  evidence_id: number;
+  assessment_note: string;
+}
+
+export interface Day3RemediationAssessmentResponse {
+  finding_id: number;
+  status: string | null;
+  note: string;
+  execution_performed: false;
+  recommendations: Array<{
+    id: number;
+    summary: string;
+    status: RemediationStatus;
+    action_source: RemediationSource;
+  }>;
+}
+
+export interface Day3VerificationAssessmentRequest {
+  remediation_reported_by_user?: boolean;
+  observed_version?: string | null;
+  expected_fixed_version?: string | null;
+  technical_evidence_id?: number | null;
+}
+
+export interface Day3VerificationAssessmentResponse {
+  verification_persisted: false;
+  finding_closed: false;
+  note: string;
+  status?: string;
+  verified?: boolean;
+  explanation?: string;
+  [key: string]: unknown;
+}

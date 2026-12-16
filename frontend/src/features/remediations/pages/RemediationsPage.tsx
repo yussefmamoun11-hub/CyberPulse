@@ -5,6 +5,9 @@ import { LoadingState } from "../../../components/common/LoadingState";
 import { ApiError } from "../../../lib/api";
 import type {
   Asset,
+  Day3ApplicabilityAssessmentResponse,
+  Day3RemediationAssessmentResponse,
+  Day3VerificationAssessmentResponse,
   Finding,
   Remediation,
   RemediationCreate,
@@ -18,6 +21,7 @@ import type {
 import { assetsService } from "../../assets/services/assetsService";
 import { vulnerabilitiesService } from "../../vulnerabilities/services/vulnerabilitiesService";
 import { remediationsService } from "../services/remediationsService";
+import { day3IntelligenceService } from "../services/day3IntelligenceService";
 
 const inputClass =
   "w-full rounded-xl border border-cyber-border bg-cyber-canvas px-3 py-2.5 text-sm text-slate-100 outline-none focus:border-cyber-cyan";
@@ -79,6 +83,21 @@ export function RemediationsPage() {
   const [verifiedBy, setVerifiedBy] = useState("");
   const [verificationSaving, setVerificationSaving] = useState(false);
   const [verificationError, setVerificationError] = useState("");
+
+  const [day3Assessment, setDay3Assessment] =
+    useState<Day3ApplicabilityAssessmentResponse | null>(null);
+  const [day3Recommendations, setDay3Recommendations] =
+    useState<Day3RemediationAssessmentResponse | null>(null);
+  const [day3Verification, setDay3Verification] =
+    useState<Day3VerificationAssessmentResponse | null>(null);
+  const [day3Error, setDay3Error] = useState("");
+  const [day3Assessing, setDay3Assessing] = useState(false);
+  const [day3Recommending, setDay3Recommending] = useState(false);
+  const [day3Verifying, setDay3Verifying] = useState(false);
+  const [observedVersion, setObservedVersion] = useState("");
+  const [expectedFixedVersion, setExpectedFixedVersion] = useState("");
+  const [technicalEvidenceId, setTechnicalEvidenceId] = useState("");
+
 
   const loadBaseData = useCallback(async () => {
     if (!token) return;
@@ -248,6 +267,111 @@ export function RemediationsPage() {
     }
   }
 
+
+  async function handleDay3Assessment() {
+    if (!token || !selectedFindingId) return;
+
+    setDay3Assessing(true);
+    setDay3Error("");
+    setDay3Recommendations(null);
+    setDay3Verification(null);
+
+    try {
+      const result = await day3IntelligenceService.assessFinding(
+        token,
+        Number(selectedFindingId),
+      );
+      setDay3Assessment(result);
+      setFindings((current) =>
+        current.map((item) =>
+          item.id === result.finding_id
+            ? {
+                ...item,
+                applicability_status: result.applicability_status,
+                confidence_score: result.confidence_score,
+                applicability_reason: result.applicability_reason,
+              }
+            : item,
+        ),
+      );
+    } catch (caught) {
+      setDay3Error(
+        caught instanceof ApiError ? caught.message : "Unable to assess finding.",
+      );
+    } finally {
+      setDay3Assessing(false);
+    }
+  }
+
+  async function handleDay3Recommendations() {
+    if (!token || !selectedFindingId) return;
+
+    setDay3Recommending(true);
+    setDay3Error("");
+
+    try {
+      const result = await day3IntelligenceService.recommendRemediation(
+        token,
+        Number(selectedFindingId),
+      );
+      setDay3Recommendations(result);
+      // The backend already persists recommendation records.
+      // Reload them instead of creating duplicate records from the frontend.
+      setRefreshKey((value) => value + 1);
+    } catch (caught) {
+      setDay3Error(
+        caught instanceof ApiError
+          ? caught.message
+          : "Unable to generate remediation recommendations.",
+      );
+    } finally {
+      setDay3Recommending(false);
+    }
+  }
+
+  async function handleDay3Verification() {
+    if (!token || !selectedFindingId) return;
+
+    const evidenceId = technicalEvidenceId.trim()
+      ? Number(technicalEvidenceId)
+      : null;
+
+    if (
+      evidenceId !== null &&
+      (!Number.isInteger(evidenceId) || evidenceId <= 0)
+    ) {
+      setDay3Error("Technical evidence ID must be a positive integer.");
+      return;
+    }
+
+    setDay3Verifying(true);
+    setDay3Error("");
+
+    try {
+      const result = await day3IntelligenceService.assessVerification(
+        token,
+        Number(selectedFindingId),
+        {
+          remediation_reported_by_user: remediations.some(
+            (item) => item.status === "completed",
+          ),
+          observed_version: observedVersion.trim() || null,
+          expected_fixed_version: expectedFixedVersion.trim() || null,
+          technical_evidence_id: evidenceId,
+        },
+      );
+      setDay3Verification(result);
+    } catch (caught) {
+      setDay3Error(
+        caught instanceof ApiError
+          ? caught.message
+          : "Unable to assess remediation verification.",
+      );
+    } finally {
+      setDay3Verifying(false);
+    }
+  }
+
   if (loading) return <LoadingState />;
   if (error) return <ErrorState message={error} onRetry={loadBaseData} />;
 
@@ -283,7 +407,13 @@ export function RemediationsPage() {
           id="finding-select"
           className={inputClass}
           value={selectedFindingId}
-          onChange={(event) => setSelectedFindingId(event.target.value)}
+          onChange={(event) => {
+            setSelectedFindingId(event.target.value);
+            setDay3Assessment(null);
+            setDay3Recommendations(null);
+            setDay3Verification(null);
+            setDay3Error("");
+          }}
         >
           {findings.length === 0 && <option value="">No findings available</option>}
           {findings.map((finding) => {
@@ -318,6 +448,150 @@ export function RemediationsPage() {
           </div>
         )}
       </section>
+
+
+      {selectedFinding && (
+        <section className="mb-6 rounded-2xl border border-cyber-border bg-cyber-panel p-5 sm:p-6">
+          <div className="mb-5">
+            <h2 className="text-lg font-semibold text-white">Day 3 Intelligence Workflow</h2>
+            <p className="mt-1 text-xs text-cyber-muted">
+              NLP-assisted applicability, remediation recommendations, and verification assessment.
+            </p>
+          </div>
+
+          {day3Error && (
+            <p role="alert" className="mb-4 rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">
+              {day3Error}
+            </p>
+          )}
+
+          <div className="grid gap-5 lg:grid-cols-3">
+            <article className="rounded-xl border border-cyber-border bg-cyber-canvas/60 p-4">
+              <h3 className="font-semibold text-white">1. Applicability assessment</h3>
+              <p className="mt-2 text-xs text-cyber-muted">
+                Ask NLP to assess this finding against available intelligence evidence.
+              </p>
+              <button
+                type="button"
+                onClick={() => void handleDay3Assessment()}
+                disabled={day3Assessing}
+                className="mt-4 rounded-lg bg-cyber-cyan px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50"
+              >
+                {day3Assessing ? "Assessing..." : "Run NLP assessment"}
+              </button>
+
+              {day3Assessment && (
+                <div className="mt-4 space-y-2 text-sm">
+                  <p className="text-cyber-muted">
+                    Applicability: <strong className="text-white">{day3Assessment.applicability_status.replaceAll("_", " ")}</strong>
+                  </p>
+                  <p className="text-cyber-muted">
+                    Confidence: <strong className="text-white">{(day3Assessment.confidence_score * 100).toFixed(1)}%</strong>
+                  </p>
+                  <p className="text-slate-300">{day3Assessment.applicability_reason}</p>
+                  <p className="text-xs text-cyber-muted">Evidence #{day3Assessment.evidence_id}</p>
+                </div>
+              )}
+            </article>
+
+            <article className="rounded-xl border border-cyber-border bg-cyber-canvas/60 p-4">
+              <h3 className="font-semibold text-white">2. Remediation recommendations</h3>
+              <p className="mt-2 text-xs text-cyber-muted">
+                Recommendations are available only when the finding is assessed as affected.
+              </p>
+              <button
+                type="button"
+                onClick={() => void handleDay3Recommendations()}
+                disabled={
+                  day3Recommending ||
+                  selectedFinding.applicability_status !== "affected"
+                }
+                className="mt-4 rounded-lg bg-cyber-cyan px-4 py-2 text-sm font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {day3Recommending ? "Generating..." : "Generate recommendations"}
+              </button>
+
+              {day3Recommendations && (
+                <div className="mt-4 space-y-3 text-sm">
+                  <p className="text-slate-300">{day3Recommendations.note}</p>
+                  {day3Recommendations.recommendations.length === 0 ? (
+                    <p className="text-xs text-cyber-muted">No recommendations returned.</p>
+                  ) : (
+                    day3Recommendations.recommendations.map((item) => (
+                      <div key={item.id} className="rounded-lg border border-cyber-border p-3">
+                        <p className="text-white">{item.summary}</p>
+                        <p className="mt-1 text-xs text-cyber-muted">
+                          {item.status.replaceAll("_", " ")} · {item.action_source.replaceAll("_", " ")} · #{item.id}
+                        </p>
+                      </div>
+                    ))
+                  )}
+                  <p className="text-xs text-amber-200">
+                    Recommendations are recorded as planned actions. No remediation is executed automatically.
+                  </p>
+                </div>
+              )}
+            </article>
+
+            <article className="rounded-xl border border-cyber-border bg-cyber-canvas/60 p-4">
+              <h3 className="font-semibold text-white">3. Verification assessment</h3>
+              <p className="mt-2 text-xs text-cyber-muted">
+                Submit version claims and optional technical evidence for an NLP assessment.
+              </p>
+
+              <div className="mt-4 space-y-3">
+                <input
+                  className={inputClass}
+                  value={observedVersion}
+                  onChange={(event) => setObservedVersion(event.target.value)}
+                  placeholder="Observed version (optional)"
+                  aria-label="Observed version"
+                />
+                <input
+                  className={inputClass}
+                  value={expectedFixedVersion}
+                  onChange={(event) => setExpectedFixedVersion(event.target.value)}
+                  placeholder="Expected fixed version (optional)"
+                  aria-label="Expected fixed version"
+                />
+                <input
+                  className={inputClass}
+                  inputMode="numeric"
+                  value={technicalEvidenceId}
+                  onChange={(event) => setTechnicalEvidenceId(event.target.value)}
+                  placeholder="Technical evidence ID (optional)"
+                  aria-label="Technical evidence ID"
+                />
+                <button
+                  type="button"
+                  onClick={() => void handleDay3Verification()}
+                  disabled={day3Verifying}
+                  className="rounded-lg bg-cyber-cyan px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50"
+                >
+                  {day3Verifying ? "Assessing..." : "Assess verification"}
+                </button>
+              </div>
+
+              {day3Verification && (
+                <div className="mt-4 space-y-2 text-sm">
+                  {day3Verification.status && (
+                    <p className="text-white">
+                      Status: {day3Verification.status.replaceAll("_", " ")}
+                    </p>
+                  )}
+                  {day3Verification.explanation && (
+                    <p className="text-slate-300">{day3Verification.explanation}</p>
+                  )}
+                  <p className="text-xs text-amber-200">{day3Verification.note}</p>
+                  <p className="text-xs text-cyber-muted">
+                    Persisted: No · Finding closed: No
+                  </p>
+                </div>
+              )}
+            </article>
+          </div>
+        </section>
+      )}
 
       {!selectedFinding ? (
         <div className="rounded-2xl border border-dashed border-cyber-border p-10 text-center">

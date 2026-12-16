@@ -3,6 +3,7 @@ from __future__ import annotations
 from fastapi import FastAPI, HTTPException
 from pydantic import ValidationError
 
+from nlp_engine.api.day3_routes import router as day3_router
 from nlp_engine.api.pipeline import MODEL_ID, build_pipeline
 from nlp_engine.api.schemas import (
     ApplicabilityRequest,
@@ -18,6 +19,9 @@ app = FastAPI(
     version="2.0.0",
     description="Trained nine-class intent, fine-tuned cybersecurity NER, trained relation extraction, context and evidence-backed applicability.",
 )
+
+
+app.include_router(day3_router)
 
 
 def collect_missing_information(

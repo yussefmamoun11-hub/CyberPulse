@@ -3,7 +3,8 @@ import { useAuth } from "../../app/providers/AuthProvider";
 import { ErrorState } from "../../components/common/ErrorState";
 import { LoadingState } from "../../components/common/LoadingState";
 import { ApiError } from "../../lib/api";
-import type { ChatMessage, Conversation } from "../../types/api";
+import type { Asset, ChatMessage, Conversation } from "../../types/api";
+import { assetsService } from "../assets/services/assetsService";
 import { chatService } from "./services/chatService";
 
 function formatTime(value: string) {
@@ -18,6 +19,13 @@ export function ChatPage() {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeConversation, setActiveConversation] = useState<Conversation | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [assets, setAssets] = useState<Asset[]>([]);
+  const [activeAssetId, setActiveAssetId] = useState<number | null>(null);
+  const assetsRef = useRef<Asset[]>([]);
+  const assetsLoadedRef = useRef(false);
+  const conversationLoadRef = useRef(0);
+  const activeConversationIdRef = useRef<number | null>(null);
+  const [savingAssetContext, setSavingAssetContext] = useState(false);
   const [draft, setDraft] = useState("");
   const [loadingConversations, setLoadingConversations] = useState(true);
   const [loadingMessages, setLoadingMessages] = useState(false);
@@ -27,39 +35,80 @@ export function ChatPage() {
 
   async function openConversation(conversation: Conversation) {
     if (!token) return;
+    const requestId = ++conversationLoadRef.current;
+    activeConversationIdRef.current = conversation.id;
     setActiveConversation(conversation);
     setMessages([]);
+    const savedAssetId = conversation.context_state?.active_asset_id;
+    const restoredAssetId = typeof savedAssetId === "number" && Number.isInteger(savedAssetId)
+      ? savedAssetId
+      : null;
+    // DAY3_CONVERSATION_ASSET_RESTORE: restore this conversation's own context.
+    setActiveAssetId(
+      restoredAssetId !== null && assetsLoadedRef.current && !assetsRef.current.some((asset) => asset.id === restoredAssetId)
+        ? null
+        : restoredAssetId,
+    );
     setLoadingMessages(true);
     setError("");
     try {
       const history = await chatService.getMessages(conversation.id, token);
+      if (requestId !== conversationLoadRef.current) return;
       setMessages(history);
     } catch (caught) {
+      if (requestId !== conversationLoadRef.current) return;
       setError(
         caught instanceof ApiError
           ? caught.message
           : "Unable to load conversation history.",
       );
     } finally {
-      setLoadingMessages(false);
+      if (requestId === conversationLoadRef.current) setLoadingMessages(false);
     }
   }
 
   useEffect(() => {
     let cancelled = false;
 
-    async function loadConversations() {
+    async function loadAssets() {
       if (!token) return;
+      try {
+        const assetData = await assetsService.list(token);
+        if (cancelled) return;
+        assetsRef.current = assetData;
+        assetsLoadedRef.current = true;
+        setAssets(assetData);
+        setActiveAssetId((current) =>
+          current !== null && !assetData.some((asset) => asset.id === current) ? null : current,
+        );
+      } catch {
+        // Asset loading is independent: it must not prevent chat history from loading.
+        if (!cancelled) {
+          assetsRef.current = [];
+          assetsLoadedRef.current = true;
+          setAssets([]);
+          setActiveAssetId(null);
+        }
+      }
+    }
+
+    async function loadConversations() {
+      if (!token) {
+        setLoadingConversations(false);
+        return;
+      }
       setLoadingConversations(true);
       try {
         const data = await chatService.listConversations(token);
         if (cancelled) return;
         setConversations(data);
         if (data.length > 0) {
-          setActiveConversation(data[0]);
-          setLoadingMessages(true);
-          const history = await chatService.getMessages(data[0].id, token);
-          if (!cancelled) setMessages(history);
+          await openConversation(data[0]);
+        } else {
+          setActiveConversation(null);
+          activeConversationIdRef.current = null;
+          setMessages([]);
+          setActiveAssetId(null);
         }
       } catch (caught) {
         if (!cancelled) {
@@ -70,22 +119,59 @@ export function ChatPage() {
           );
         }
       } finally {
-        if (!cancelled) {
-          setLoadingConversations(false);
-          setLoadingMessages(false);
-        }
+        if (!cancelled) setLoadingConversations(false);
       }
     }
 
+    // DAY3_INDEPENDENT_ASSET_LOAD: each request has its own failure handling.
+    void loadAssets();
     void loadConversations();
     return () => {
       cancelled = true;
+      conversationLoadRef.current += 1;
     };
   }, [token]);
 
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, sending]);
+
+  async function handleAssetChange(nextAssetId: number | null) {
+    const targetConversation = activeConversation;
+    const previousAssetId = activeAssetId;
+    setActiveAssetId(nextAssetId);
+    if (!token || !targetConversation) return;
+
+    const conversationId = targetConversation.id;
+    setSavingAssetContext(true);
+    setError("");
+    try {
+      const updated = await chatService.updateConversationContext(
+        conversationId,
+        { active_asset_id: nextAssetId },
+        token,
+      );
+      setConversations((current) =>
+        current.map((item) => item.id === conversationId ? updated : item),
+      );
+      setActiveConversation((current) => current?.id === conversationId ? updated : current);
+      if (activeConversationIdRef.current === conversationId) {
+        const savedId = updated.context_state?.active_asset_id;
+        setActiveAssetId(typeof savedId === "number" ? savedId : null);
+      }
+    } catch (caught) {
+      if (activeConversationIdRef.current === conversationId) {
+        setActiveAssetId(previousAssetId);
+      }
+      setError(
+        caught instanceof ApiError
+          ? caught.message
+          : "Unable to save the selected asset for this conversation.",
+      );
+    } finally {
+      setSavingAssetContext(false);
+    }
+  }
 
   async function handleNewConversation() {
     if (!token) return;
@@ -94,7 +180,11 @@ export function ChatPage() {
       const created = await chatService.createConversation(token);
       setConversations((current) => [created, ...current]);
       setActiveConversation(created);
+      activeConversationIdRef.current = created.id;
+      conversationLoadRef.current += 1;
+      setActiveAssetId(null);
       setMessages([]);
+      setLoadingMessages(false);
     } catch (caught) {
       setError(
         caught instanceof ApiError
@@ -118,6 +208,7 @@ export function ChatPage() {
         activeConversation.id,
         content,
         token,
+        { active_asset_id: activeAssetId },
       );
       setMessages((current) => [
         ...current,
@@ -163,9 +254,21 @@ export function ChatPage() {
           </p>
           <h1 className="mt-1 text-xl font-semibold">AI Security Assistant</h1>
         </div>
-        <span className="hidden rounded-full border border-cyber-border px-3 py-1.5 text-xs text-cyber-muted sm:inline-flex">
-          Connected to CyberPulse API
-        </span>
+        <label className="flex items-center gap-2 text-xs text-cyber-muted">
+          <span className="hidden sm:inline">Active asset</span>
+          <select
+            aria-label="Active investigation asset"
+            value={activeAssetId ?? ""}
+            onChange={(event) => void handleAssetChange(event.target.value ? Number(event.target.value) : null)}
+            disabled={!activeConversation || savingAssetContext}
+            className="max-w-56 rounded-lg border border-cyber-border bg-cyber-panel px-3 py-2 text-xs text-slate-100 outline-none focus:border-cyber-cyan/60"
+          >
+            <option value="">No asset selected</option>
+            {assets.map((asset) => (
+              <option key={asset.id} value={asset.id}>{asset.name}</option>
+            ))}
+          </select>
+        </label>
       </header>
 
       <div className="grid min-h-0 flex-1 md:grid-cols-[280px_minmax(0,1fr)]">

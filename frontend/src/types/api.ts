@@ -18,6 +18,8 @@ export interface Conversation {
   is_active: boolean;
   created_at: string;
   updated_at: string;
+
+  context_state?: Record<string, unknown> | null;
 }
 
 export interface ChatMessage {
@@ -35,6 +37,12 @@ export interface ChatTurn {
   conversation: Conversation;
   user_message: ChatMessage;
   assistant_message: ChatMessage;
+}
+
+export interface ChatContext {
+  active_asset_id?: number | null;
+  active_cve_id?: string | null;
+  active_finding_id?: number | null;
 }
 
 export type AssetType =

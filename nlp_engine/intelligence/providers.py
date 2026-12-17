@@ -2,12 +2,15 @@ from __future__ import annotations
 
 import os
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
 
-from nlp_engine.intelligence.schemas import IntelligenceEvidence, IntelligenceLookupRequest
+from nlp_engine.intelligence.schemas import (
+    IntelligenceEvidence,
+    IntelligenceLookupRequest,
+)
 
 CISA_KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 NVD_CVE_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
@@ -18,7 +21,7 @@ _kev_cache: tuple[float, dict[str, dict[str, Any]]] | None = None
 
 
 def utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def _client() -> httpx.Client:
@@ -172,26 +175,32 @@ def osv_records(payload: dict[str, Any], request: IntelligenceLookupRequest, ret
                                 and str(p.get("ecosystem", "")).casefold() == request.ecosystem.casefold()),
                                affected_packages[0] if affected_packages else {})
         matching_rules = []
-        if exact_package_query and request.product_name and request.version and request.ecosystem and primary_package:
-            if (str(primary_package.get("name", "")).casefold() == request.product_name.casefold()
-                and str(primary_package.get("ecosystem", "")).casefold() == request.ecosystem.casefold()
-                and scheme_for_ecosystem(request.ecosystem) != "unsupported"):
-                scheme = scheme_for_ecosystem(request.ecosystem)
-                for target_id in all_ids:
-                    if wanted and target_id.upper() not in wanted:
-                        continue
-                    matching_rules.append({
-                        "vulnerability_id": target_id,
-                        "product_name": request.product_name,
-                        "vendor": request.vendor,
-                        "ecosystem": request.ecosystem,
-                        "version_scheme": scheme,
-                        "version_exact": request.version,
-                        "status": "affected",
-                        "confidence": 0.97,
-                        "evidence": f"OSV returned {target_id} for the exact package query {request.product_name}@{request.version} ({request.ecosystem}).",
-                        "source_reference": "https://api.osv.dev/v1/query"
-                    })
+        if (
+            exact_package_query
+            and request.product_name
+            and request.version
+            and request.ecosystem
+            and primary_package
+            and str(primary_package.get("name", "")).casefold() == request.product_name.casefold()
+            and str(primary_package.get("ecosystem", "")).casefold() == request.ecosystem.casefold()
+            and scheme_for_ecosystem(request.ecosystem) != "unsupported"
+        ):
+            scheme = scheme_for_ecosystem(request.ecosystem)
+            for target_id in all_ids:
+                if wanted and target_id.upper() not in wanted:
+                    continue
+                matching_rules.append({
+                    "vulnerability_id": target_id,
+                    "product_name": request.product_name,
+                    "vendor": request.vendor,
+                    "ecosystem": request.ecosystem,
+                    "version_scheme": scheme,
+                    "version_exact": request.version,
+                    "status": "affected",
+                    "confidence": 0.97,
+                    "evidence": f"OSV returned {target_id} for the exact package query {request.product_name}@{request.version} ({request.ecosystem}).",
+                    "source_reference": "https://api.osv.dev/v1/query"
+                })
         output.append(IntelligenceEvidence(
             source="OSV", identifier=identifier, title=str(vuln.get("summary") or identifier),
             summary=str(vuln.get("details") or vuln.get("summary") or "")[:4000],
@@ -301,7 +310,7 @@ def retrieve_intelligence(request: IntelligenceLookupRequest) -> tuple[list[Inte
             try:
                 payload = _get_json(NVD_CVE_URL, params={"cveId": cve})
                 records.extend(nvd_records(payload, now))
-            except Exception as exc:
+            except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
                 errors.append(f"NVD {cve}: {type(exc).__name__}: {exc}")
         checked.append("CISA_KEV")
         try:
@@ -311,7 +320,7 @@ def retrieve_intelligence(request: IntelligenceLookupRequest) -> tuple[list[Inte
                 mapping = {str(x.get("cveID", "")).upper(): x for x in feed.get("vulnerabilities", []) if isinstance(x, dict)}
                 _kev_cache = (current, {"catalogVersion": feed.get("catalogVersion"), "dateReleased": feed.get("dateReleased"), "vulnerabilities": list(mapping.values())})
             records.extend(kev_records(_kev_cache[1], cves, now))
-        except Exception as exc:
+        except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
             errors.append(f"CISA KEV: {type(exc).__name__}: {exc}")
 
     # OSV ID lookups provide advisory context. They do not prove that the
@@ -328,7 +337,7 @@ def retrieve_intelligence(request: IntelligenceLookupRequest) -> tuple[list[Inte
                 # A CVE may be an alias rather than the canonical OSV record ID.
                 if exc.response.status_code != 404:
                     errors.append(f"OSV {identifier}: {type(exc).__name__}: {exc}")
-            except Exception as exc:
+            except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
                 errors.append(f"OSV {identifier}: {type(exc).__name__}: {exc}")
 
         if request.product_name and request.version and request.ecosystem:
@@ -340,7 +349,7 @@ def retrieve_intelligence(request: IntelligenceLookupRequest) -> tuple[list[Inte
                 # OSV /v1/query is package-and-version scoped; only its returned
                 # vulnerability records may yield exact-version rules.
                 records.extend(osv_records(osv_payload, request, now, exact_package_query=True))
-            except Exception as exc:
+            except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
                 errors.append(f"OSV package/version query: {type(exc).__name__}: {exc}")
 
     if cves or request.advisory_ids or (request.product_name and request.ecosystem):
@@ -351,13 +360,13 @@ def retrieve_intelligence(request: IntelligenceLookupRequest) -> tuple[list[Inte
             try:
                 data = _get_json(GITHUB_ADVISORIES_URL, params={"cve_id": cve, "per_page": 100})
                 records.extend(github_records(data, request, exact_package_query=False, retrieved_at=now))
-            except Exception as exc:
+            except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
                 errors.append(f"GitHub Advisory {cve}: {type(exc).__name__}: {exc}")
         for advisory_id in request.advisory_ids:
             try:
                 data = _get_json(f"{GITHUB_ADVISORIES_URL}/{advisory_id}")
                 records.extend(github_records(data, request, exact_package_query=False, retrieved_at=now))
-            except Exception as exc:
+            except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
                 errors.append(f"GitHub Advisory {advisory_id}: {type(exc).__name__}: {exc}")
         if request.product_name and request.ecosystem:
             try:
@@ -365,7 +374,7 @@ def retrieve_intelligence(request: IntelligenceLookupRequest) -> tuple[list[Inte
                 data = _get_json(GITHUB_ADVISORIES_URL, params={"affects": package_query, "per_page": 100})
                 # Only this package/version-scoped API response may create exact-version rules.
                 records.extend(github_records(data, request, exact_package_query=bool(request.version), retrieved_at=now))
-            except Exception as exc:
+            except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
                 errors.append(f"GitHub Advisory package query: {type(exc).__name__}: {exc}")
 
     # One source can return the same identifier more than once; preserve distinct source records.

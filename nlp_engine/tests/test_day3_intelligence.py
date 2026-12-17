@@ -1,4 +1,9 @@
-from nlp_engine.intelligence.providers import github_records, kev_records, nvd_records, osv_records
+from nlp_engine.intelligence.providers import (
+    github_records,
+    kev_records,
+    nvd_records,
+    osv_records,
+)
 from nlp_engine.intelligence.schemas import IntelligenceLookupRequest
 from nlp_engine.intelligence.service import _generated_rules
 from nlp_engine.matching.engine import VulnerabilityApplicabilityMatcher

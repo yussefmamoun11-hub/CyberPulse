@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from nlp_engine.intelligence.schemas import (
-    RemediationAssessmentRequest, RemediationAssessmentResponse, RemediationRecommendation,
+    RemediationAssessmentRequest,
+    RemediationAssessmentResponse,
+    RemediationRecommendation,
 )
 
 

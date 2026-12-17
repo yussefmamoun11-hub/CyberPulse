@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from nlp_engine.intelligence.schemas import VerificationAssessmentRequest, VerificationAssessmentResponse
+from nlp_engine.intelligence.schemas import (
+    VerificationAssessmentRequest,
+    VerificationAssessmentResponse,
+)
 
 
 def assess_verification(request: VerificationAssessmentRequest) -> VerificationAssessmentResponse:

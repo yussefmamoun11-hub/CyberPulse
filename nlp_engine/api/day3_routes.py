@@ -3,12 +3,19 @@ from pydantic import ValidationError
 
 from nlp_engine.intelligence.remediation import assess_remediation
 from nlp_engine.intelligence.schemas import (
-    IntelligenceAssessmentRequest, IntelligenceAssessmentResponse,
-    IntelligenceLookupRequest, IntelligenceLookupResponse,
-    RemediationAssessmentRequest, RemediationAssessmentResponse,
-    VerificationAssessmentRequest, VerificationAssessmentResponse,
+    IntelligenceAssessmentRequest,
+    IntelligenceAssessmentResponse,
+    IntelligenceLookupRequest,
+    IntelligenceLookupResponse,
+    RemediationAssessmentRequest,
+    RemediationAssessmentResponse,
+    VerificationAssessmentRequest,
+    VerificationAssessmentResponse,
 )
-from nlp_engine.intelligence.service import assess_asset_applicability, lookup_threat_intelligence
+from nlp_engine.intelligence.service import (
+    assess_asset_applicability,
+    lookup_threat_intelligence,
+)
 from nlp_engine.intelligence.verification import assess_verification
 
 router = APIRouter(tags=["Day 3 Security Intelligence"])

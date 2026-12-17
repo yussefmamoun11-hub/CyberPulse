@@ -1,6 +1,8 @@
 from nlp_engine.intelligence.remediation import assess_remediation
 from nlp_engine.intelligence.schemas import (
-    IntelligenceEvidence, RemediationAssessmentRequest, VerificationAssessmentRequest,
+    IntelligenceEvidence,
+    RemediationAssessmentRequest,
+    VerificationAssessmentRequest,
 )
 from nlp_engine.intelligence.verification import assess_verification
 from nlp_engine.matching.schema import SoftwareComponent

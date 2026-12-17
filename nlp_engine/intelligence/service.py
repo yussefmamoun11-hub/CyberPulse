@@ -1,12 +1,22 @@
 from __future__ import annotations
 
+import logging
+
 from nlp_engine.intelligence.providers import retrieve_intelligence
 from nlp_engine.intelligence.schemas import (
-    IntelligenceAssessmentRequest, IntelligenceAssessmentResponse,
-    IntelligenceEvidence, IntelligenceLookupRequest, IntelligenceLookupResponse,
+    IntelligenceAssessmentRequest,
+    IntelligenceAssessmentResponse,
+    IntelligenceEvidence,
+    IntelligenceLookupRequest,
+    IntelligenceLookupResponse,
 )
-from nlp_engine.matching.engine import ApplicabilityRule, VulnerabilityApplicabilityMatcher
+from nlp_engine.matching.engine import (
+    ApplicabilityRule,
+    VulnerabilityApplicabilityMatcher,
+)
 from nlp_engine.matching.schema import VulnerabilityMatchInput
+
+logger = logging.getLogger(__name__)
 
 
 def lookup_threat_intelligence(request: IntelligenceLookupRequest) -> IntelligenceLookupResponse:
@@ -22,8 +32,12 @@ def _generated_rules(records: list[IntelligenceEvidence]) -> list[ApplicabilityR
         for raw in record.details.get("matching_rules", []):
             try:
                 rules.append(ApplicabilityRule.model_validate(raw))
-            except Exception:
-                # Unsupported or malformed upstream version assertions are evidence only.
+            except (TypeError, ValueError) as exc:
+                # Malformed upstream ranges remain evidence only; record why they were skipped.
+                logger.warning(
+                    "Skipping unsupported threat-intelligence matching rule (%s)",
+                    type(exc).__name__,
+                )
                 continue
     return rules
 

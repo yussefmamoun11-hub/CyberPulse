@@ -55,9 +55,10 @@ def collect_missing_information(
     elif intent == "REMEDIATION_REQUEST":
         if not known.intersection({"ASSET", "SOFTWARE", "PRODUCT", "CVE", "FINDING", "VULNERABILITY_TYPE"}):
             missing.append("target asset, component, finding, or vulnerability")
-    elif intent == "VERIFICATION_REQUEST":
-        if not known.intersection({"ASSET", "SOFTWARE", "PRODUCT", "CVE", "FINDING", "ADVISORY"}):
-            missing.append("target asset, component, finding, or vulnerability")
+    elif intent == "VERIFICATION_REQUEST" and not known.intersection(
+        {"ASSET", "SOFTWARE", "PRODUCT", "CVE", "FINDING", "ADVISORY"}
+    ):
+        missing.append("target asset, component, finding, or vulnerability")
     return missing
 
 

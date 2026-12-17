@@ -43,3 +43,14 @@ env/
 **/datasets/processed/*.csv
 **/*.joblib
 **/*.pkl
+
+# NLP generated model artifacts
+**/models/*.pt
+**/models/*.bin
+**/models/cyberpulse_ner_day2/
+**/models/intent_day2_config.json
+
+# NLP generated dataset splits
+**/datasets/processed/splits/
+
+test-logs/

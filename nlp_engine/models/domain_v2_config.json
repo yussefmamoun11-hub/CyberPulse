@@ -1,0 +1,10 @@
+{
+  "version": "DOMAIN_V2",
+  "positive_label": "CYBERSECURITY",
+  "negative_label": "OUT_OF_DOMAIN",
+  "decision_threshold": 0.5,
+  "classes": [
+    "CYBERSECURITY",
+    "OUT_OF_DOMAIN"
+  ]
+}

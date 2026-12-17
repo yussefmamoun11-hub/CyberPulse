@@ -1,0 +1,101 @@
+text,label,source_category
+An attacker gained administrative access to the production server. What should the security team investigate first?,CYBERSECURITY,INCIDENT
+The OpenSSH service on our public host is running an outdated release with a known security flaw.,CYBERSECURITY,VULNERABILITY
+Several employees reported emails directing them to a fake company login page.,CYBERSECURITY,THREAT
+Which machines in the finance department are missing the latest security patches?,CYBERSECURITY,ASSET
+Our web application accepts passwords without enforcing multi-factor authentication.,CYBERSECURITY,RISK
+A critical CVE was published for the version of OpenSSL installed on our gateway.,CYBERSECURITY,VULNERABILITY
+The SIEM recorded repeated authentication failures followed by a successful login from an unusual location.,CYBERSECURITY,MONITORING
+Could excessive permissions on this database allow an attacker to access customer records?,CYBERSECURITY,RISK
+We need to confirm whether the patch actually removed the remote code execution weakness.,CYBERSECURITY,VERIFICATION
+What configuration changes would reduce the attack surface of an exposed Nginx server?,CYBERSECURITY,REMEDIATION
+Our endpoint protection platform detected a suspicious PowerShell execution chain.,CYBERSECURITY,MONITORING
+Is version 8.2 of this component affected by the recently disclosed vulnerability?,CYBERSECURITY,VERSION
+The incident response team found an unknown executable communicating with an external command server.,CYBERSECURITY,THREAT
+Which production assets are running PostgreSQL and who is responsible for maintaining them?,CYBERSECURITY,ASSET
+Explain how an insecure direct object reference can expose another user's information.,CYBERSECURITY,EXPLANATION
+We discovered that an internet-facing server still allows obsolete TLS protocols.,CYBERSECURITY,RISK
+Can you identify the CVE associated with the authentication bypass in this product?,CYBERSECURITY,VULNERABILITY
+"After applying the vendor update, how can we establish that the vulnerability is no longer exploitable?",CYBERSECURITY,VERIFICATION
+The firewall generated alerts for outbound connections to a suspicious domain.,CYBERSECURITY,MONITORING
+What steps should we take to contain a workstation infected with ransomware?,CYBERSECURITY,REMEDIATION
+Does the installed Apache Tomcat release fall within the affected version range?,CYBERSECURITY,VERSION
+A threat actor is using stolen credentials to access cloud infrastructure.,CYBERSECURITY,THREAT
+Show me the inventory of servers hosting the customer-facing application.,CYBERSECURITY,ASSET
+Why does storing API secrets directly in source code create a security weakness?,CYBERSECURITY,EXPLANATION
+The vulnerability scanner reports an exploitable flaw on our payment server.,CYBERSECURITY,VULNERABILITY
+Could an unpatched Redis instance expose sensitive information to remote users?,CYBERSECURITY,RISK
+We changed the access control policy and need evidence that unauthorized users are now blocked.,CYBERSECURITY,VERIFICATION
+Multiple endpoints triggered malware detection alerts during the overnight monitoring window.,CYBERSECURITY,MONITORING
+Recommend controls to prevent privilege escalation on Linux production machines.,CYBERSECURITY,REMEDIATION
+Which software release introduced the fix for CVE-2025-12345?,CYBERSECURITY,VERSION
+Have any new indicators of compromise been associated with this phishing campaign?,CYBERSECURITY,THREAT
+Identify the asset owner and operating system for the server named web-prod-07.,CYBERSECURITY,ASSET
+What makes an exposed management interface dangerous when it has default credentials?,CYBERSECURITY,EXPLANATION
+The application server is vulnerable to SQL injection because user input is not validated.,CYBERSECURITY,VULNERABILITY
+Assess the impact if an attacker obtains write access to our backup repository.,CYBERSECURITY,RISK
+We disabled the vulnerable service. What evidence should confirm that it is no longer reachable?,CYBERSECURITY,VERIFICATION
+The SOC dashboard shows an unexpected increase in blocked intrusion attempts.,CYBERSECURITY,MONITORING
+How should we harden SSH access across our Linux server fleet?,CYBERSECURITY,REMEDIATION
+Is our installed OpenSSH version older than the release that fixed this security issue?,CYBERSECURITY,VERSION
+Find intelligence about the infrastructure used by the latest ransomware operation.,CYBERSECURITY,THREAT
+Which assets belong to the staging environment and are exposed to the public internet?,CYBERSECURITY,ASSET
+Describe why missing authorization checks can lead to horizontal privilege escalation.,CYBERSECURITY,EXPLANATION
+An outdated VPN appliance is reachable from the internet and has a published critical flaw.,CYBERSECURITY,RISK
+Which security advisory describes the buffer overflow affecting this software?,CYBERSECURITY,VULNERABILITY
+Can we verify that the remediation prevents access to the restricted administrative endpoint?,CYBERSECURITY,VERIFICATION
+Our intrusion detection system observed unusual DNS requests from a database host.,CYBERSECURITY,MONITORING
+Propose a remediation plan for servers affected by the vulnerable package.,CYBERSECURITY,REMEDIATION
+Does this software build contain the security fix released by the vendor last month?,CYBERSECURITY,VERSION
+Are there known malicious IP addresses associated with this malware family?,CYBERSECURITY,THREAT
+List the applications and services deployed on the host identified as app-server-12.,CYBERSECURITY,ASSET
+How do I make Egyptian koshari at home?,OUT_OF_DOMAIN,COOKING
+What is the difference between a list and a tuple in Python?,OUT_OF_DOMAIN,PROGRAMMING
+Calculate the area of a circle with a radius of seven centimeters.,OUT_OF_DOMAIN,MATH
+Which museums are worth visiting during a weekend in Paris?,OUT_OF_DOMAIN,TRAVEL
+Why does ice float on liquid water?,OUT_OF_DOMAIN,SCIENCE
+Write a short birthday message for my younger brother.,OUT_OF_DOMAIN,WRITING
+How can I improve the battery life of my wireless headphones?,OUT_OF_DOMAIN,CONSUMER_TECH
+What are the main differences between revenue and profit?,OUT_OF_DOMAIN,BUSINESS
+Explain how photosynthesis works in green plants.,OUT_OF_DOMAIN,SCIENCE
+How long does it take to travel by train from Cairo to Alexandria?,OUT_OF_DOMAIN,TRAVEL
+Can you suggest a beginner-friendly guitar practice routine?,OUT_OF_DOMAIN,MUSIC
+What ingredients do I need to bake a chocolate cake?,OUT_OF_DOMAIN,COOKING
+How can I sort a dictionary by value in Python?,OUT_OF_DOMAIN,PROGRAMMING
+Convert 15 miles into kilometers.,OUT_OF_DOMAIN,MATH
+What is the capital city of Argentina?,OUT_OF_DOMAIN,GEOGRAPHY
+Help me prepare a weekly household grocery budget.,OUT_OF_DOMAIN,PERSONAL_FINANCE
+Why do leaves change color during autumn?,OUT_OF_DOMAIN,SCIENCE
+Recommend some classic novels for a literature student.,OUT_OF_DOMAIN,LITERATURE
+How do I connect a Bluetooth keyboard to my tablet?,OUT_OF_DOMAIN,CONSUMER_TECH
+What are the benefits of learning a second language?,OUT_OF_DOMAIN,EDUCATION
+Explain the difference between simple and compound interest.,OUT_OF_DOMAIN,PERSONAL_FINANCE
+Give me a recipe for a traditional Italian risotto.,OUT_OF_DOMAIN,COOKING
+How can I create a bar chart using Matplotlib?,OUT_OF_DOMAIN,PROGRAMMING
+What is the square root of 144?,OUT_OF_DOMAIN,MATH
+Which countries share a border with Germany?,OUT_OF_DOMAIN,GEOGRAPHY
+Suggest a three-day itinerary for visiting Istanbul.,OUT_OF_DOMAIN,TRAVEL
+How does the human digestive system process food?,OUT_OF_DOMAIN,SCIENCE
+Write a polite email asking to reschedule a meeting.,OUT_OF_DOMAIN,WRITING
+What should I look for when buying a new office chair?,OUT_OF_DOMAIN,CONSUMER_TECH
+Explain the rules of chess for someone who has never played.,OUT_OF_DOMAIN,GAMES
+How do I remove a coffee stain from a cotton shirt?,OUT_OF_DOMAIN,HOUSEHOLD
+What is the difference between weather and climate?,OUT_OF_DOMAIN,SCIENCE
+Can you recommend exercises to improve my flexibility?,OUT_OF_DOMAIN,FITNESS
+How do I calculate the median of a set of numbers?,OUT_OF_DOMAIN,MATH
+What are the most widely spoken languages in South America?,OUT_OF_DOMAIN,GEOGRAPHY
+Help me write a product description for a handmade notebook.,OUT_OF_DOMAIN,WRITING
+How can I merge two dictionaries in modern Python?,OUT_OF_DOMAIN,PROGRAMMING
+What is the best way to organize a small kitchen?,OUT_OF_DOMAIN,HOUSEHOLD
+Explain how supply and demand affect market prices.,OUT_OF_DOMAIN,BUSINESS
+Suggest some affordable indoor plants for an apartment.,OUT_OF_DOMAIN,LIFESTYLE
+How many planets are in our solar system?,OUT_OF_DOMAIN,SCIENCE
+What is the difference between a debit card and a credit card?,OUT_OF_DOMAIN,PERSONAL_FINANCE
+Plan a walking tour around the historical center of Rome.,OUT_OF_DOMAIN,TRAVEL
+How can I improve my public speaking skills?,OUT_OF_DOMAIN,EDUCATION
+Write a funny caption for a photograph of a sleepy cat.,OUT_OF_DOMAIN,WRITING
+Why do some metals conduct electricity better than others?,OUT_OF_DOMAIN,SCIENCE
+Show me how to calculate factorials recursively in Python.,OUT_OF_DOMAIN,PROGRAMMING
+What are some healthy lunch ideas that are easy to prepare?,OUT_OF_DOMAIN,COOKING
+How do I convert a temperature from Fahrenheit to Celsius?,OUT_OF_DOMAIN,MATH
+Recommend animated movies suitable for a family movie night.,OUT_OF_DOMAIN,ENTERTAINMENT

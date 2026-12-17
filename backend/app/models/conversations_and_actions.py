@@ -85,6 +85,12 @@ class VerificationRecord(Base):
     finding_id = Column(Integer, ForeignKey("findings.id", ondelete="CASCADE"), nullable=False)
     remediation_id = Column(Integer, ForeignKey("remediation_records.id", ondelete="SET NULL"), nullable=True)
     verification_method = Column(String(100), nullable=False)  # rescan, version_check, manual_review
+    outcome = Column(
+        String(30),
+        default="NEEDS_REVIEW",
+        server_default="NEEDS_REVIEW",
+        nullable=False,
+    )
     is_resolved = Column(Boolean, default=False, nullable=False)
     notes = Column(Text, nullable=True)
     verified_by = Column(String(255), nullable=True)

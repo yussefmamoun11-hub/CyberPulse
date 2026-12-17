@@ -1,0 +1,153 @@
+{
+  "report_type": "cyberpulse_day3_integrated_acceptance",
+  "generated_at": "2026-12-16T21:24:33.656713+00:00",
+  "branch": "yussef/day3-nlp",
+  "checks": {
+    "required_files": {
+      "status": "passed",
+      "count": 8
+    },
+    "static_wiring": {
+      "status": "passed",
+      "details": {
+        "nvd_adapter": true,
+        "cisa_kev_adapter": true,
+        "osv_id_lookup": true,
+        "osv_exact_package_query": true,
+        "github_advisory_adapter": true,
+        "day3_router_included": true,
+        "lookup_route": true,
+        "assessment_route": true,
+        "remediation_route": true,
+        "verification_route": true
+      }
+    },
+    "compileall": {
+      "status": "passed"
+    },
+    "pytest": {
+      "status": "passed",
+      "exit_code": 0,
+      "output_tail": "........................................................................ [ 50%]\n......................................................................   [100%]\n142 passed in 3.52s\n"
+    },
+    "openapi_routes": {
+      "status": "passed",
+      "paths": [
+        "/api/v1/intelligence/assess",
+        "/api/v1/intelligence/lookup",
+        "/api/v1/remediation/assess",
+        "/api/v1/verification/assess"
+      ]
+    },
+    "remediation_verification_contracts": {
+      "status": "passed",
+      "user_report_only": "needs_review",
+      "sample_technical_contract": "verified (synthetic contract fixture only)",
+      "unknown_match_recommendations": 0
+    }
+  },
+  "live_workflow": {
+    "cve": "CVE-2021-44228",
+    "component": {
+      "product_name": "org.apache.logging.log4j:log4j-core",
+      "vendor": "Apache",
+      "version": "2.14.1",
+      "ecosystem": "Maven"
+    },
+    "asset_id": "acceptance-test-asset (synthetic correlation label; not fetched from Backend)",
+    "sources_checked": [
+      "NVD",
+      "CISA_KEV",
+      "OSV",
+      "GITHUB_ADVISORY"
+    ],
+    "provider_errors": [],
+    "record_counts_by_source": {
+      "NVD": 1,
+      "CISA_KEV": 1,
+      "OSV": 2,
+      "GITHUB_ADVISORY": 9
+    },
+    "matches": [
+      {
+        "vulnerability_id": "CVE-2021-44228",
+        "component": {
+          "product_name": "org.apache.logging.log4j:log4j-core",
+          "vendor": "Apache",
+          "version": "2.14.1",
+          "ecosystem": "Maven",
+          "product_identifier": null,
+          "version_scheme": null
+        },
+        "status": "affected",
+        "confidence": 0.97,
+        "evidence": [
+          "OSV returned CVE-2021-44228 for the exact package query org.apache.logging.log4j:log4j-core@2.14.1 (Maven).",
+          "GitHub Advisory API returned GHSA-jfh8-c2jp-5v3q for package@version org.apache.logging.log4j:log4j-core@2.14.1.",
+          "GitHub Advisory API returned GHSA-jfh8-c2jp-5v3q for package@version org.apache.logging.log4j:log4j-core@2.14.1.",
+          "GitHub Advisory API returned GHSA-jfh8-c2jp-5v3q for package@version org.apache.logging.log4j:log4j-core@2.14.1.",
+          "GitHub Advisory API returned GHSA-jfh8-c2jp-5v3q for package@version org.apache.logging.log4j:log4j-core@2.14.1.",
+          "GitHub Advisory API returned GHSA-jfh8-c2jp-5v3q for package@version org.apache.logging.log4j:log4j-core@2.14.1.",
+          "GitHub Advisory API returned GHSA-jfh8-c2jp-5v3q for package@version org.apache.logging.log4j:log4j-core@2.14.1."
+        ],
+        "source_references": [
+          "https://api.osv.dev/v1/query",
+          "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q",
+          "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q",
+          "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q",
+          "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q",
+          "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q",
+          "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q"
+        ],
+        "explanation": "7 explicit source rule(s) match org.apache.logging.log4j:log4j-core 2.14.1."
+      }
+    ],
+    "remediation": {
+      "status": "recommendations_available",
+      "recommendations": [
+        {
+          "action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+          "basis": "CISA KEV requiredAction from the source record; validate that it applies to this exact asset and product version.",
+          "source_references": [
+            "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+          ],
+          "asset_id": "acceptance-test-asset",
+          "finding_id": "acceptance-test-finding",
+          "execution_status": "not_executed",
+          "verification_required": true
+        },
+        {
+          "action": "Plan an upgrade of org.apache.logging.log4j:log4j-core to 2.15.0, then run a technical retest.",
+          "basis": "The supplied OSV record identifies 2.15.0 as a first patched version. Confirm vendor applicability and deployment compatibility before change.",
+          "source_references": [
+            "https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q",
+            "https://github.com/advisories/GHSA-jfh8-c2jp-5v3q"
+          ],
+          "asset_id": "acceptance-test-asset",
+          "finding_id": "acceptance-test-finding",
+          "execution_status": "not_executed",
+          "verification_required": true
+        }
+      ],
+      "note": "Recommendations only. This endpoint does not execute commands, change hosts, create tickets, or mark a finding fixed. Technical verification is a separate step."
+    },
+    "verification_user_report_only": {
+      "status": "needs_review",
+      "asset_id": "acceptance-test-asset",
+      "finding_id": "acceptance-test-finding",
+      "verified": false,
+      "explanation": "A user reported the remediation, but no passing technical check with a retained evidence reference and observed fixed version was supplied. This is not verified.",
+      "evidence_reference": null
+    },
+    "retrieved_at": "2026-12-16T21:24:43.379782+00:00",
+    "assessment_note": "Results use source records returned for this exact query. NVD descriptions and CISA KEV exploitation status are context, not independent proof of product-version applicability. Unsupported ranges and conflicting sources fail closed.",
+    "status": "providers_checked_records_returned",
+    "overall_result": "live_assessment_affected_with_source_records"
+  },
+  "limitations": [
+    "This runner validates the NLP service and live public-source lookups; it does not call the authenticated CyberPulse Backend or verify a registered production asset.",
+    "A technical verification decision is contract logic tested with supplied sample evidence; it is not a real host scan or patch verification.",
+    "Provider errors, missing source records, and unsupported version schemes never mean NOT_AFFECTED.",
+    "Offline test success does not prove provider uptime, source completeness, model quality outside the authored test data, or full application E2E readiness."
+  ]
+}

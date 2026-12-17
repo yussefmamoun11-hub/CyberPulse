@@ -1,0 +1,66 @@
+{
+  "dataset": "CyberNER",
+  "source_file": "cyberner_combined_stix_clean.csv",
+  "label_column": "STIX_Tag",
+  "grouping": [
+    "Source",
+    "Sentence_ID"
+  ],
+  "split_method": "GroupShuffleSplit",
+  "random_state": 42,
+  "split_ratios_requested": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "total_tokens": 609922,
+  "total_groups": 23477,
+  "total_segments": 24853,
+  "bio_repairs": 0,
+  "entity_types": [
+    "Attack-Pattern",
+    "Campaign",
+    "Course-of-Action",
+    "Domain-Name",
+    "Email-Addr",
+    "File",
+    "IPv4-Addr",
+    "Identity",
+    "Indicator",
+    "Infrastructure",
+    "Intrusion-Set",
+    "Location",
+    "Malware",
+    "Malware-Analysis",
+    "Network-Traffic",
+    "Observed-Data",
+    "Software",
+    "Threat-Actor",
+    "Tool",
+    "URL",
+    "Vulnerability"
+  ],
+  "splits": {
+    "train": {
+      "tokens": 426914,
+      "groups": 16433,
+      "segments": 17380
+    },
+    "validation": {
+      "tokens": 93364,
+      "groups": 3522,
+      "segments": 3824
+    },
+    "test": {
+      "tokens": 89644,
+      "groups": 3522,
+      "segments": 3649
+    }
+  },
+  "limitations": [
+    "Sentence boundaries are reconstructed only at standalone punctuation tokens outside entities.",
+    "Composite source and sentence IDs are treated as grouping units, not verified document identities.",
+    "Dataset redistribution remains blocked pending upstream license verification.",
+    "This preprocessing does not claim semantic annotation correctness."
+  ]
+}

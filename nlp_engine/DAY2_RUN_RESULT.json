@@ -1,0 +1,33 @@
+{
+  "branch": "yussef/day2-nlp",
+  "base_commit": "25c066a6d90498350bf5177238d942ec4b8f9fc0",
+  "backup_directory": "/home/mamoun/CyberPulse-Day2-source-backup-20261214-230524",
+  "test_exit_code": 0,
+  "diff_check_exit_code": 0,
+  "files_created_or_updated": [
+    "nlp_engine/ner/rule_based.py",
+    "nlp_engine/relation_extraction/rule_based.py",
+    "nlp_engine/context/schema.py",
+    "nlp_engine/context/manager.py",
+    "nlp_engine/matching/engine.py",
+    "nlp_engine/api/__init__.py",
+    "nlp_engine/api/schemas.py",
+    "nlp_engine/api/pipeline.py",
+    "nlp_engine/api/main.py",
+    "nlp_engine/data/applicability_rules.json",
+    "nlp_engine/tests/test_rule_based_ner.py",
+    "nlp_engine/tests/test_rule_based_relations.py",
+    "nlp_engine/tests/test_context_manager.py",
+    "nlp_engine/tests/test_applicability_engine.py",
+    "nlp_engine/tests/test_inference_api.py",
+    "nlp_engine/DAY2_IMPLEMENTATION_REPORT.md",
+    "nlp_engine/requirements.txt"
+  ],
+  "limitations": [
+    "NER and relation extraction are transparent rule-based baselines, not trained models.",
+    "Intent quality remains bounded by the 40-example Day 1 seed dataset.",
+    "CyberNER was not used because license clearance remains pending.",
+    "Applicability remains unknown unless an explicit verified local rule matches.",
+    "No commit, push, merge, reset, or change to other worktrees was performed."
+  ]
+}

@@ -1,0 +1,145 @@
+text,label,scenario_id
+Can a customer retrieve another customer's invoice by changing an object ID in the URL?,CYBERSECURITY,cyber_idor
+The API returns records belonging to other users when the account identifier is modified.,CYBERSECURITY,cyber_idor
+How does broken object-level authorization expose private customer data?,CYBERSECURITY,cyber_idor
+A logged-in user can access another tenant's profile through a predictable record identifier.,CYBERSECURITY,cyber_idor
+What server-side checks prevent users from reading objects they do not own?,CYBERSECURITY,cyber_idor
+Our application trusts the requested resource ID without checking the caller's ownership.,CYBERSECURITY,cyber_idor
+Several workstations are encrypting shared files after a suspected ransomware infection.,CYBERSECURITY,cyber_ransomware
+What should an incident response team do when ransomware begins spreading across network shares?,CYBERSECURITY,cyber_ransomware
+A compromised endpoint is attempting to encrypt files on connected backup storage.,CYBERSECURITY,cyber_ransomware
+How should we contain a ransomware incident while preserving evidence?,CYBERSECURITY,cyber_ransomware
+Employees report ransom notes appearing on multiple company computers.,CYBERSECURITY,cyber_ransomware
+What actions should the security team take after detecting ransomware activity on a server?,CYBERSECURITY,cyber_ransomware
+A production API token was accidentally committed to a public source repository.,CYBERSECURITY,cyber_secrets
+Our application contains cloud credentials directly inside its source code.,CYBERSECURITY,cyber_secrets
+What should we do after discovering a private signing key in a public Git commit?,CYBERSECURITY,cyber_secrets
+A developer embedded a privileged database password in a mobile application.,CYBERSECURITY,cyber_secrets
+How can exposed API secrets be abused to access production resources?,CYBERSECURITY,cyber_secrets
+We found an active access token in application logs that are visible to external users.,CYBERSECURITY,cyber_secrets
+A normal account can invoke an administrative endpoint by changing a role field in the request.,CYBERSECURITY,cyber_authorization
+The application verifies login status but does not check permission before deleting records.,CYBERSECURITY,cyber_authorization
+How can missing authorization checks allow horizontal privilege escalation?,CYBERSECURITY,cyber_authorization
+Users can perform actions outside their assigned permissions by calling backend endpoints directly.,CYBERSECURITY,cyber_authorization
+An employee can access restricted reports despite having no assigned permission.,CYBERSECURITY,cyber_authorization
+What security controls prevent unauthorized actions against another user's account?,CYBERSECURITY,cyber_authorization
+Employees received emails directing them to a fake company login page.,CYBERSECURITY,cyber_phishing
+Several staff members entered their passwords into a suspicious website linked from an email.,CYBERSECURITY,cyber_phishing
+How can we investigate a phishing campaign targeting our corporate accounts?,CYBERSECURITY,cyber_phishing
+A message impersonating the finance department asks employees to open an unfamiliar link.,CYBERSECURITY,cyber_phishing
+What indicators help identify credential-harvesting emails?,CYBERSECURITY,cyber_phishing
+Our mail gateway detected a message pretending to be an internal password reset notification.,CYBERSECURITY,cyber_phishing
+How should we harden SSH access across our Linux server fleet?,CYBERSECURITY,cyber_ssh
+Our internet-facing servers still permit password-based SSH authentication for root.,CYBERSECURITY,cyber_ssh
+What risks arise from exposing SSH management access to the entire internet?,CYBERSECURITY,cyber_ssh
+We detected repeated unauthorized login attempts against the production SSH service.,CYBERSECURITY,cyber_ssh
+How can we restrict remote shell access to approved administrators?,CYBERSECURITY,cyber_ssh
+A server accepts weak SSH credentials and has no login rate limiting.,CYBERSECURITY,cyber_ssh
+Could an unpatched Redis instance expose sensitive information to remote users?,CYBERSECURITY,cyber_vulnerability
+How do we determine whether our installed OpenSSL version is affected by a known CVE?,CYBERSECURITY,cyber_vulnerability
+A public vulnerability advisory describes remote code execution in our web server.,CYBERSECURITY,cyber_vulnerability
+Which remediation steps should follow confirmation that a production component is vulnerable?,CYBERSECURITY,cyber_vulnerability
+Our server software is missing a security fix released by its vendor.,CYBERSECURITY,cyber_vulnerability
+Can an attacker exploit this outdated package to execute commands remotely?,CYBERSECURITY,cyber_vulnerability
+A cloud storage bucket containing customer documents is publicly accessible.,CYBERSECURITY,cyber_cloud_storage
+How can we investigate unintended public access to sensitive files in object storage?,CYBERSECURITY,cyber_cloud_storage
+Our cloud audit logs show anonymous users downloading internal backups.,CYBERSECURITY,cyber_cloud_storage
+What security controls prevent unauthorized access to production storage buckets?,CYBERSECURITY,cyber_cloud_storage
+A storage policy grants read access to everyone on the internet.,CYBERSECURITY,cyber_cloud_storage
+How should we respond to an exposed cloud backup containing confidential information?,CYBERSECURITY,cyber_cloud_storage
+User input is concatenated into SQL queries and may allow database injection.,CYBERSECURITY,cyber_injection
+How can SQL injection expose records from our production customer database?,CYBERSECURITY,cyber_injection
+Our login endpoint appears vulnerable to injection through the username parameter.,CYBERSECURITY,cyber_injection
+What protections should we apply to prevent malicious input from changing database queries?,CYBERSECURITY,cyber_injection
+A security assessment found that an attacker can manipulate a database query through a search field.,CYBERSECURITY,cyber_injection
+Can parameterized queries mitigate this vulnerability in our application?,CYBERSECURITY,cyber_injection
+Our authentication logs show successful logins from unfamiliar locations after repeated failures.,CYBERSECURITY,cyber_incident_logs
+How should we investigate suspicious privilege changes recorded on a production server?,CYBERSECURITY,cyber_incident_logs
+The SIEM detected unusual outbound connections from a database host.,CYBERSECURITY,cyber_incident_logs
+We observed an unexpected administrator account being created overnight.,CYBERSECURITY,cyber_incident_logs
+What evidence should be collected after detecting suspicious access to sensitive systems?,CYBERSECURITY,cyber_incident_logs
+A server is communicating with an unknown external host and triggering security alerts.,CYBERSECURITY,cyber_incident_logs
+A production database port is reachable from untrusted external networks.,CYBERSECURITY,cyber_network_exposure
+How can we identify exposed management interfaces across our server environment?,CYBERSECURITY,cyber_network_exposure
+Our firewall rules allow public access to an internal administration service.,CYBERSECURITY,cyber_network_exposure
+A network scan found an unexpected service listening on a public-facing host.,CYBERSECURITY,cyber_network_exposure
+What risks result from leaving internal management ports exposed to the internet?,CYBERSECURITY,cyber_network_exposure
+We need to investigate an externally reachable service that should be restricted to the private network.,CYBERSECURITY,cyber_network_exposure
+An endpoint protection alert reports a suspicious executable launching from a temporary folder.,CYBERSECURITY,cyber_malware
+How should we investigate malware detected on an employee workstation?,CYBERSECURITY,cyber_malware
+A computer is making repeated connections to infrastructure associated with a known malware family.,CYBERSECURITY,cyber_malware
+Our security monitoring detected an unknown process attempting to disable endpoint protection.,CYBERSECURITY,cyber_malware
+What containment steps are appropriate after detecting a malware infection?,CYBERSECURITY,cyber_malware
+A suspicious attachment launched a process that is modifying system startup settings.,CYBERSECURITY,cyber_malware
+How do I build a REST API that returns weather information for a list of cities?,OUT_OF_DOMAIN,ood_api_development
+My Flask endpoint returns an empty JSON response even though the database query succeeds.,OUT_OF_DOMAIN,ood_api_development
+Can you show me how to document API routes in a Python project?,OUT_OF_DOMAIN,ood_api_development
+I need to paginate product results returned by a Django REST endpoint.,OUT_OF_DOMAIN,ood_api_development
+How can I test an API response using pytest fixtures?,OUT_OF_DOMAIN,ood_api_development
+My frontend sends the wrong JSON field name to a backend endpoint.,OUT_OF_DOMAIN,ood_api_development
+How should I design database tables for a university course registration system?,OUT_OF_DOMAIN,ood_database_design
+My SQL query returns duplicate rows after joining customers and orders.,OUT_OF_DOMAIN,ood_database_design
+What is database normalization and why is it useful?,OUT_OF_DOMAIN,ood_database_design
+How can I add an index to speed up a product search query?,OUT_OF_DOMAIN,ood_database_design
+I need to calculate monthly sales totals from a PostgreSQL table.,OUT_OF_DOMAIN,ood_database_design
+Why does my application fail when two database transactions update the same row?,OUT_OF_DOMAIN,ood_database_design
+My laptop cannot open files after an external hard drive developed bad sectors.,OUT_OF_DOMAIN,ood_file_recovery
+How can I recover photos accidentally deleted from a memory card?,OUT_OF_DOMAIN,ood_file_recovery
+The file system on my USB drive appears corrupted after an unsafe removal.,OUT_OF_DOMAIN,ood_file_recovery
+What is the safest way to back up family videos to another storage device?,OUT_OF_DOMAIN,ood_file_recovery
+My computer stopped recognizing an external SSD after a power interruption.,OUT_OF_DOMAIN,ood_file_recovery
+How do I restore an earlier version of a document from a local backup?,OUT_OF_DOMAIN,ood_file_recovery
+How can I let some coworkers edit a spreadsheet while others can only view it?,OUT_OF_DOMAIN,ood_spreadsheet_permissions
+I want to protect selected cells in a shared Excel workbook.,OUT_OF_DOMAIN,ood_spreadsheet_permissions
+How do I create separate editor and viewer roles in a project planning sheet?,OUT_OF_DOMAIN,ood_spreadsheet_permissions
+Why can't my colleague modify a range in a shared Google spreadsheet?,OUT_OF_DOMAIN,ood_spreadsheet_permissions
+Can I restrict who changes formulas in a financial workbook?,OUT_OF_DOMAIN,ood_spreadsheet_permissions
+How do I share a spreadsheet with different access levels for each department?,OUT_OF_DOMAIN,ood_spreadsheet_permissions
+Why does my home Wi-Fi connection become slow when several devices are connected?,OUT_OF_DOMAIN,ood_networking
+How can I improve wireless coverage in a two-story apartment?,OUT_OF_DOMAIN,ood_networking
+My laptop keeps disconnecting from the office wireless network.,OUT_OF_DOMAIN,ood_networking
+What is the difference between a router and a network switch?,OUT_OF_DOMAIN,ood_networking
+How do I configure a guest Wi-Fi network for visitors at home?,OUT_OF_DOMAIN,ood_networking
+Why does video streaming buffer even though my internet speed test looks normal?,OUT_OF_DOMAIN,ood_networking
+How does full-disk encryption protect files if a laptop is lost?,OUT_OF_DOMAIN,ood_disk_encryption
+Can I encrypt an external hard drive using the built-in tools on macOS?,OUT_OF_DOMAIN,ood_disk_encryption
+I forgot the recovery key for my personal encrypted USB drive.,OUT_OF_DOMAIN,ood_disk_encryption
+What is the difference between file encryption and disk encryption?,OUT_OF_DOMAIN,ood_disk_encryption
+How can I move encrypted personal files to a new computer?,OUT_OF_DOMAIN,ood_disk_encryption
+Does encrypting a backup drive make copying files slower?,OUT_OF_DOMAIN,ood_disk_encryption
+How can a library website remember that a member has signed in?,OUT_OF_DOMAIN,ood_membership_authentication
+I am building a membership system for a local sports club.,OUT_OF_DOMAIN,ood_membership_authentication
+What information should a cinema membership card contain?,OUT_OF_DOMAIN,ood_membership_authentication
+How do I add a password reset page to a student portal project?,OUT_OF_DOMAIN,ood_membership_authentication
+Can a gym website support separate member and receptionist accounts?,OUT_OF_DOMAIN,ood_membership_authentication
+How should a book lending application store member login sessions?,OUT_OF_DOMAIN,ood_membership_authentication
+Why does changing a product ID in my shopping catalog URL display a different item?,OUT_OF_DOMAIN,ood_catalog_api
+How can I filter a REST API response by product category and price?,OUT_OF_DOMAIN,ood_catalog_api
+My inventory API returns the wrong item when the URL contains a numeric identifier.,OUT_OF_DOMAIN,ood_catalog_api
+How do I design endpoints for adding and removing products from a shopping cart?,OUT_OF_DOMAIN,ood_catalog_api
+I need to expose product details through a public catalog API.,OUT_OF_DOMAIN,ood_catalog_api
+What is the best way to sort catalog results by publication date?,OUT_OF_DOMAIN,ood_catalog_api
+My Python dictionary lookup returns None because the key does not exist.,OUT_OF_DOMAIN,ood_python_debugging
+Why does changing a list index make my program display a different customer record?,OUT_OF_DOMAIN,ood_python_debugging
+How do I debug a KeyError in a pandas data processing script?,OUT_OF_DOMAIN,ood_python_debugging
+My Python function modifies a list even though I expected a separate copy.,OUT_OF_DOMAIN,ood_python_debugging
+Can you explain how dictionaries store key-value pairs in Python?,OUT_OF_DOMAIN,ood_python_debugging
+My application crashes because a variable contains a string instead of an integer.,OUT_OF_DOMAIN,ood_python_debugging
+How often should a small photography studio back up its project files?,OUT_OF_DOMAIN,ood_backup_operations
+Can I automatically copy documents from my laptop to a network drive?,OUT_OF_DOMAIN,ood_backup_operations
+What is the difference between incremental and full backups?,OUT_OF_DOMAIN,ood_backup_operations
+How do I restore a deleted folder from a Windows backup?,OUT_OF_DOMAIN,ood_backup_operations
+I need a backup schedule for a small accounting office.,OUT_OF_DOMAIN,ood_backup_operations
+Why does my scheduled backup job skip files that are currently open?,OUT_OF_DOMAIN,ood_backup_operations
+How can I deploy a Django application to a cloud hosting platform?,OUT_OF_DOMAIN,ood_cloud_deployment
+My cloud application cannot connect to its managed PostgreSQL database.,OUT_OF_DOMAIN,ood_cloud_deployment
+What is the easiest way to configure environment variables for a staging deployment?,OUT_OF_DOMAIN,ood_cloud_deployment
+How do I scale a web application when website traffic increases?,OUT_OF_DOMAIN,ood_cloud_deployment
+My container exits immediately after the deployment starts.,OUT_OF_DOMAIN,ood_cloud_deployment
+Can you explain the difference between a virtual machine and a managed app service?,OUT_OF_DOMAIN,ood_cloud_deployment
+My laptop becomes unusually hot when I run video editing software.,OUT_OF_DOMAIN,ood_general_troubleshooting
+Why does a printer remain offline after I reconnect it to the office network?,OUT_OF_DOMAIN,ood_general_troubleshooting
+How can I check which application is using most of my computer memory?,OUT_OF_DOMAIN,ood_general_troubleshooting
+My phone cannot synchronize calendar events with my laptop.,OUT_OF_DOMAIN,ood_general_troubleshooting
+What should I do when a desktop application freezes during startup?,OUT_OF_DOMAIN,ood_general_troubleshooting
+How can I improve the battery life of a university laptop?,OUT_OF_DOMAIN,ood_general_troubleshooting

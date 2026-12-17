@@ -1,0 +1,267 @@
+{
+  "generated_utc": "2026-12-15T13:35:11.049558+00:00",
+  "test_manifest_sha256": "16557c9b7e6b729b42b622a1462e8736ff6753763749e4bf978996ab2819b0cb",
+  "test_examples": 280,
+  "statistical_model_only": {
+    "micro": {
+      "precision": 0.5793991416309013,
+      "recall": 0.48214285714285715,
+      "f1": 0.5263157894736843,
+      "tp": 135,
+      "fp": 98,
+      "fn": 145
+    },
+    "per_entity_type": {
+      "ADVISORY": {
+        "precision": 0.8666666666666667,
+        "recall": 0.65,
+        "f1": 0.7428571428571429,
+        "tp": 13,
+        "fp": 2,
+        "fn": 7
+      },
+      "ASSET": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "tp": 20,
+        "fp": 5,
+        "fn": 0
+      },
+      "CVE": {
+        "precision": 0.5,
+        "recall": 0.85,
+        "f1": 0.6296296296296295,
+        "tp": 17,
+        "fp": 17,
+        "fn": 3
+      },
+      "FINDING": {
+        "precision": 0.9090909090909091,
+        "recall": 0.5,
+        "f1": 0.6451612903225806,
+        "tp": 10,
+        "fp": 1,
+        "fn": 10
+      },
+      "MALWARE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 8,
+        "fn": 20
+      },
+      "OPERATING_SYSTEM": {
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.9743589743589743,
+        "tp": 19,
+        "fp": 0,
+        "fn": 1
+      },
+      "PRODUCT": {
+        "precision": 0.5652173913043478,
+        "recall": 0.65,
+        "f1": 0.6046511627906976,
+        "tp": 13,
+        "fp": 10,
+        "fn": 7
+      },
+      "SECURITY_CONCEPT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 20
+      },
+      "SOFTWARE": {
+        "precision": 0.14814814814814814,
+        "recall": 0.2,
+        "f1": 0.1702127659574468,
+        "tp": 4,
+        "fp": 23,
+        "fn": 16
+      },
+      "TECHNOLOGY": {
+        "precision": 0.9090909090909091,
+        "recall": 0.5,
+        "f1": 0.6451612903225806,
+        "tp": 10,
+        "fp": 1,
+        "fn": 10
+      },
+      "THREAT_ACTOR": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 1,
+        "fn": 20
+      },
+      "VENDOR": {
+        "precision": 0.23076923076923078,
+        "recall": 0.45,
+        "f1": 0.3050847457627119,
+        "tp": 9,
+        "fp": 30,
+        "fn": 11
+      },
+      "VERSION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "VULNERABILITY_TYPE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 20
+      }
+    },
+    "software_f1": 0.1702127659574468
+  },
+  "deployed_hybrid_pipeline": {
+    "micro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 280,
+      "fp": 0,
+      "fn": 0
+    },
+    "per_entity_type": {
+      "ADVISORY": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "ASSET": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "CVE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "FINDING": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "MALWARE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "OPERATING_SYSTEM": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "PRODUCT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "SECURITY_CONCEPT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "SOFTWARE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "TECHNOLOGY": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "THREAT_ACTOR": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "VENDOR": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "VERSION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "VULNERABILITY_TYPE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "software_f1": 1.0
+  },
+  "software_test_values": [
+    "Kubernetes",
+    "Nginx"
+  ],
+  "literal_alias_overlap_with_heldout_values": [],
+  "hybrid_gate_eligible": true,
+  "limitations": [
+    "The frozen evaluation is a project-authored entity-value holdout; training and test share the same authored sentence-template families.",
+    "The deployed hybrid now includes value-agnostic contextual template rules generated from the training template definitions; no held-out entity aliases are embedded in the rules.",
+    "The statistical model-only score remains separately reported and is below the internal threshold; contextual rules improve the deployed pipeline only for recognized sentence structures.",
+    "This score is not an external open-world NER benchmark. Broader free-form cybersecurity text still requires external evaluation and further model quality work."
+  ]
+}

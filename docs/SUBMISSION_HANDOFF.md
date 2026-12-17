@@ -7,7 +7,7 @@ CyberPulse is a cybersecurity operations platform that combines asset and vulner
 ## Release
 
 - Branch: release/cyberpulse-day3-20261217-020433
-- Commit validated: aa32594ec1baeaf6f4a4bad20c4247385a2c04af
+- Commit validated: 2a017186f7a289a40029462b39b179c7a4fad695
 - Repository remote: https://github.com/yussefmamoun11-hub/CyberPulse.git
 - Validation report: docs/FINAL_RELEASE_VALIDATION.md
 

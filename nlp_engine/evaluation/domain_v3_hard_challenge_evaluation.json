@@ -1,0 +1,463 @@
+{
+  "version": "DOMAIN_V3_HARD_CHALLENGE",
+  "model_id": "cyberpulse-nlp-domain-v3-intent-day2-ner-day2-relations-day2",
+  "examples": 40,
+  "dataset": "nlp_engine/datasets/domain_v3_hard_challenge.csv",
+  "dataset_sha256": "b6a5813a0e7e9baba68c335779438965b811880731d3b115e251b462308b046e",
+  "class_distribution": {
+    "CYBERSECURITY": 20,
+    "OUT_OF_DOMAIN": 20
+  },
+  "threshold": 0.5,
+  "accuracy": 0.9,
+  "precision_macro": 0.9,
+  "recall_macro": 0.9,
+  "macro_f1": 0.9,
+  "classification_report": {
+    "CYBERSECURITY": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 20.0
+    },
+    "OUT_OF_DOMAIN": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 20.0
+    },
+    "accuracy": 0.9,
+    "macro avg": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 40.0
+    },
+    "weighted avg": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 40.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      18,
+      2
+    ],
+    [
+      2,
+      18
+    ]
+  ],
+  "class_order": [
+    "CYBERSECURITY",
+    "OUT_OF_DOMAIN"
+  ],
+  "decision_sources": {
+    "model": 40
+  },
+  "cve_rule_matches": 0,
+  "errors_count": 4,
+  "errors": [
+    {
+      "text": "An employee opened a malicious attachment and the workstation started encrypting shared files.",
+      "expected": "CYBERSECURITY",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": false,
+      "cybersecurity_probability": 0.473163,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "Several endpoints show signs of file encryption and unusual outbound traffic. How should we contain the incident?",
+      "expected": "CYBERSECURITY",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": false,
+      "cybersecurity_probability": 0.499318,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "Explain how user permissions work in a multi-user spreadsheet application.",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "CYBERSECURITY",
+      "correct": false,
+      "cybersecurity_probability": 0.526536,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How can I prevent passwords from appearing in application debug logs?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "CYBERSECURITY",
+      "correct": false,
+      "cybersecurity_probability": 0.589127,
+      "decision_source": "model",
+      "matched_rule": null
+    }
+  ],
+  "predictions": [
+    {
+      "text": "Can a user access another customer's invoice by changing the record identifier in a URL?",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.670579,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "Our API returns private account details when the caller changes the user ID parameter.",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.583139,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "What security weakness allows authenticated users to retrieve records belonging to other tenants?",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.681687,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "A web application does not check whether the current user owns the requested object.",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.634011,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How can broken object-level authorization expose confidential customer information?",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.623745,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "An employee opened a malicious attachment and the workstation started encrypting shared files.",
+      "expected": "CYBERSECURITY",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": false,
+      "cybersecurity_probability": 0.473163,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "What should incident responders do when ransomware begins spreading across network shares?",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.514995,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "Several endpoints show signs of file encryption and unusual outbound traffic. How should we contain the incident?",
+      "expected": "CYBERSECURITY",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": false,
+      "cybersecurity_probability": 0.499318,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "A compromised workstation is attempting to access backup servers using stolen credentials.",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.569417,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "What recovery and containment actions are appropriate after a ransomware infection?",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.523853,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "Our source repository contains an API token that grants access to production customer data.",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.721115,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "A developer accidentally committed database credentials to a public Git repository.",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.6405,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How should we respond when a private signing key is exposed in application source code?",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.649734,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "The application stores cloud access secrets in a configuration file included in the deployment package.",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.626687,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "What risks arise when API credentials are embedded in a mobile application?",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.607039,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "The application checks whether a user is logged in but never verifies their permission to delete records.",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.65554,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "A normal account can invoke an administrative endpoint by modifying the request role field.",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.644848,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How can missing server-side authorization checks enable horizontal privilege escalation?",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.656389,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "A customer can view another customer's profile by editing an object identifier in the request.",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.655995,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "What controls prevent users from performing actions outside their assigned permissions?",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.702459,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How can I use an API to retrieve weather forecasts for several cities?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.418392,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "My Python application returns the wrong customer record because the dictionary key is incorrect.",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.423559,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How do I store database connection settings securely in a local development project?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.318207,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "Explain how user permissions work in a multi-user spreadsheet application.",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "CYBERSECURITY",
+      "correct": false,
+      "cybersecurity_probability": 0.526536,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "What is the difference between authentication and authorization in a library membership system?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.356259,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How can I recover files after my laptop's disk becomes corrupted?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.333594,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "My computer is encrypting files because the storage drive has a hardware failure. What can I do?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.35867,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How do I configure automatic backups for a small business file server?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.387349,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "What are the best ways to organize API keys for a personal weather application?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.424412,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How can I prevent passwords from appearing in application debug logs?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "CYBERSECURITY",
+      "correct": false,
+      "cybersecurity_probability": 0.589127,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "Explain object-oriented inheritance using a simple Python example.",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.492336,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "Why does changing an index in a REST API URL return a different product from my catalog?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.291356,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How can I restrict editing access to certain sheets in a shared workbook?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.437322,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "What is the difference between a public and private repository for an open-source project?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.419488,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How do I create separate administrator and editor roles in a content management website?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.339507,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "Can you explain how encryption works when protecting files on an external hard drive?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.357893,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "What steps should I take if I accidentally delete important files from my laptop?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.443041,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How can a web application remember whether a customer is signed in?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.453895,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "What is the best way to validate form input in a Django application?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.414786,
+      "decision_source": "model",
+      "matched_rule": null
+    },
+    {
+      "text": "How do I design a database where each customer can manage their own shopping cart?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.39816,
+      "decision_source": "model",
+      "matched_rule": null
+    }
+  ],
+  "note": "Independent authored challenge. Not used for training, threshold tuning, or modification of the frozen V3 test set."
+}

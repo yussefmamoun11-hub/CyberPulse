@@ -1,0 +1,226 @@
+{
+  "dataset": "independently authored CyberPulse intent V2 dataset",
+  "version": "V2",
+  "examples": 270,
+  "class_distribution": {
+    "VULNERABILITY_LOOKUP": 30,
+    "ASSET_INFORMATION": 30,
+    "VERSION_ANALYSIS": 30,
+    "THREAT_INTELLIGENCE_QUERY": 30,
+    "SECURITY_EXPLANATION": 30,
+    "RISK_ASSESSMENT": 30,
+    "REMEDIATION_REQUEST": 30,
+    "VERIFICATION_REQUEST": 30,
+    "MONITORING_ALERT_QUERY": 30
+  },
+  "classes": [
+    "ASSET_INFORMATION",
+    "MONITORING_ALERT_QUERY",
+    "REMEDIATION_REQUEST",
+    "RISK_ASSESSMENT",
+    "SECURITY_EXPLANATION",
+    "THREAT_INTELLIGENCE_QUERY",
+    "VERIFICATION_REQUEST",
+    "VERSION_ANALYSIS",
+    "VULNERABILITY_LOOKUP"
+  ],
+  "split": {
+    "train": 172,
+    "validation": 44,
+    "test": 54
+  },
+  "accuracy": 0.8888888888888888,
+  "precision_macro": 0.8984126984126983,
+  "recall_macro": 0.8888888888888888,
+  "macro_f1": 0.888111888111888,
+  "validation_accuracy": 0.8181818181818182,
+  "per_class": {
+    "ASSET_INFORMATION": {
+      "precision": 0.8,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.7272727272727273,
+      "support": 6.0
+    },
+    "MONITORING_ALERT_QUERY": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.9090909090909091,
+      "support": 6.0
+    },
+    "REMEDIATION_REQUEST": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "RISK_ASSESSMENT": {
+      "precision": 0.7142857142857143,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.7692307692307693,
+      "support": 6.0
+    },
+    "SECURITY_EXPLANATION": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1-score": 0.9230769230769231,
+      "support": 6.0
+    },
+    "THREAT_INTELLIGENCE_QUERY": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1-score": 0.9230769230769231,
+      "support": 6.0
+    },
+    "VERIFICATION_REQUEST": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1-score": 0.9230769230769231,
+      "support": 6.0
+    },
+    "VERSION_ANALYSIS": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.9090909090909091,
+      "support": 6.0
+    },
+    "VULNERABILITY_LOOKUP": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.9090909090909091,
+      "support": 6.0
+    },
+    "accuracy": 0.8888888888888888,
+    "macro avg": {
+      "precision": 0.8984126984126983,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.888111888111888,
+      "support": 54.0
+    },
+    "weighted avg": {
+      "precision": 0.8984126984126983,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.8881118881118881,
+      "support": 54.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      4,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      5,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      5
+    ]
+  ],
+  "class_order": [
+    "ASSET_INFORMATION",
+    "MONITORING_ALERT_QUERY",
+    "REMEDIATION_REQUEST",
+    "RISK_ASSESSMENT",
+    "SECURITY_EXPLANATION",
+    "THREAT_INTELLIGENCE_QUERY",
+    "VERIFICATION_REQUEST",
+    "VERSION_ANALYSIS",
+    "VULNERABILITY_LOOKUP"
+  ],
+  "test_set_frozen": true,
+  "test_split_sha256": "bc9b090cceed13e46722987c542d99301fffc052a625be3a11bdc726b7ef5ec4",
+  "test_manifest": "nlp_engine/evaluation/intent_v2_test_manifest.json",
+  "limitations": [
+    "Project-authored development dataset, not an independent production benchmark.",
+    "Confidence values are not calibrated probabilities.",
+    "Test results must not be used for model tuning."
+  ]
+}

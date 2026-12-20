@@ -1,5 +1,10 @@
 
 import uuid
+import logging
+import uuid
+from datetime import datetime, timezone
+
+logger = logging.getLogger(__name__)
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -65,6 +70,12 @@ def create_job(db, provider, task, args):
             task_id=job_id,
         )
     except Exception:
+        logger.exception(
+            "Failed to enqueue background job: provider=%s job_id=%s",
+            provider,
+            job_id,
+        )
+
         job.status = "failed"
         job.end_time = datetime.now(timezone.utc)
         job.error_summary = "Unable to enqueue background task."

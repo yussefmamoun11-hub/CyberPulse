@@ -1,0 +1,46 @@
+text,intent
+What security defect is documented in the latest vendor bulletin?,VULNERABILITY_LOOKUP
+Identify the published weakness behind the reported buffer overflow.,VULNERABILITY_LOOKUP
+Retrieve the public record describing this software flaw.,VULNERABILITY_LOOKUP
+Where can I find the official advisory for this security issue?,VULNERABILITY_LOOKUP
+What does the disclosed authentication bypass vulnerability mean?,VULNERABILITY_LOOKUP
+Which machines are assigned to the research department?,ASSET_INFORMATION
+Show the inventory metadata for our backup infrastructure.,ASSET_INFORMATION
+How many cloud instances are registered under this account?,ASSET_INFORMATION
+Display the applications deployed on the internal mail gateway.,ASSET_INFORMATION
+Who is responsible for maintaining the analytics workstation?,ASSET_INFORMATION
+Does release 8.6.2 fall between the affected version boundaries?,VERSION_ANALYSIS
+Compare our deployed build with the vendor's patched release.,VERSION_ANALYSIS
+Is the library revision installed on this host affected by the advisory?,VERSION_ANALYSIS
+Determine whether firmware 2.7.4 predates the corrected release.,VERSION_ANALYSIS
+Does the running application version satisfy the vendor's fixed-version condition?,VERSION_ANALYSIS
+Which intrusion groups are associated with recent attacks on energy providers?,THREAT_INTELLIGENCE_QUERY
+Find observed infrastructure used by this espionage campaign.,THREAT_INTELLIGENCE_QUERY
+What indicators have researchers linked to this malware operation?,THREAT_INTELLIGENCE_QUERY
+Retrieve adversary behavior mapped to the ATT&CK framework.,THREAT_INTELLIGENCE_QUERY
+Show intelligence reports about credential-stealing campaigns.,THREAT_INTELLIGENCE_QUERY
+Why should organizations separate internal network segments?,SECURITY_EXPLANATION
+Describe how certificate pinning helps protect applications.,SECURITY_EXPLANATION
+What is the purpose of a hardware security module?,SECURITY_EXPLANATION
+Explain the difference between an exploit and a payload.,SECURITY_EXPLANATION
+How does privilege separation reduce the impact of a compromise?,SECURITY_EXPLANATION
+Which business services would suffer most from this compromise?,RISK_ASSESSMENT
+Evaluate the consequences of leaving this exposure unresolved.,RISK_ASSESSMENT
+How should we prioritize these weaknesses for management review?,RISK_ASSESSMENT
+Determine the potential impact on critical business operations.,RISK_ASSESSMENT
+Which systems represent the greatest likelihood of financial loss?,RISK_ASSESSMENT
+Walk me through disabling the unnecessary administrative interface.,REMEDIATION_REQUEST
+What steps should we take to eliminate this unsafe configuration?,REMEDIATION_REQUEST
+Help me restrict access to the affected database service.,REMEDIATION_REQUEST
+Recommend a recovery procedure for the compromised workstation.,REMEDIATION_REQUEST
+How can we replace the insecure component with a safe alternative?,REMEDIATION_REQUEST
+Can we confirm that the corrective change survived a reboot?,VERIFICATION_REQUEST
+Check whether the affected component is still detectable.,VERIFICATION_REQUEST
+Establish that the containment procedure actually succeeded.,VERIFICATION_REQUEST
+Has the new access restriction been enforced across all hosts?,VERIFICATION_REQUEST
+Confirm that the corrective action has supporting evidence.,VERIFICATION_REQUEST
+What new notifications arrived in the event queue?,MONITORING_ALERT_QUERY
+Show events that have not yet been reviewed by an analyst.,MONITORING_ALERT_QUERY
+Which monitored machines reported unusual activity overnight?,MONITORING_ALERT_QUERY
+Display the latest updates received from our monitoring sources.,MONITORING_ALERT_QUERY
+Are there outstanding notifications awaiting assignment?,MONITORING_ALERT_QUERY

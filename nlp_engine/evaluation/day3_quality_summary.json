@@ -1,0 +1,107 @@
+{
+  "report_type": "existing_evaluation_rollup_and_error_triage",
+  "generated_from_existing_reports": true,
+  "intent": {
+    "examples": 184,
+    "accuracy": 0.8108108108108109,
+    "macro_f1": 0.7954064454064453,
+    "validation_accuracy": 0.6071428571428571,
+    "weakest_classes": [
+      {
+        "label": "REMEDIATION_REQUEST",
+        "f1": 0.6,
+        "support": 5.0
+      },
+      {
+        "label": "ASSET_INFORMATION",
+        "f1": 0.6666666666666666,
+        "support": 3.0
+      },
+      {
+        "label": "RISK_ASSESSMENT",
+        "f1": 0.6666666666666666,
+        "support": 4.0
+      },
+      {
+        "label": "VERSION_ANALYSIS",
+        "f1": 0.75,
+        "support": 3.0
+      },
+      {
+        "label": "macro avg",
+        "f1": 0.7954064454064453,
+        "support": 37.0
+      }
+    ]
+  },
+  "ner": {
+    "test_examples": 280,
+    "deployed_hybrid_micro_f1": 1.0,
+    "statistical_model_micro_f1": 0.5263157894736843,
+    "weakest_entity_types": [
+      {
+        "label": "ADVISORY",
+        "f1": 1.0,
+        "support": 20
+      },
+      {
+        "label": "ASSET",
+        "f1": 1.0,
+        "support": 20
+      },
+      {
+        "label": "CVE",
+        "f1": 1.0,
+        "support": 20
+      },
+      {
+        "label": "FINDING",
+        "f1": 1.0,
+        "support": 20
+      },
+      {
+        "label": "MALWARE",
+        "f1": 1.0,
+        "support": 20
+      }
+    ]
+  },
+  "relations": {
+    "examples": 64,
+    "macro_f1": 1.0,
+    "weakest_classes": [
+      {
+        "label": "ADVISORY_DESCRIBES_VULNERABILITY",
+        "f1": 1.0,
+        "support": 2.0
+      },
+      {
+        "label": "ASSET_CONTAINS_COMPONENT",
+        "f1": 1.0,
+        "support": 3.0
+      },
+      {
+        "label": "COMPONENT_HAS_VERSION",
+        "f1": 1.0,
+        "support": 1.0
+      },
+      {
+        "label": "FINDING_RELATES_TO_ASSET",
+        "f1": 1.0,
+        "support": 1.0
+      },
+      {
+        "label": "NO_RELATION",
+        "f1": 1.0,
+        "support": 2.0
+      }
+    ]
+  },
+  "limitations": [
+    "This file summarizes existing evaluation reports; it does not rerun model evaluation or create new scores.",
+    "Intent and relation results use small project-authored/template-based holdouts.",
+    "The deployed NER hybrid score shares authored template families across train/test and is not an open-world benchmark.",
+    "The statistical NER model-only score is reported separately and is substantially lower than the template-aware hybrid score.",
+    "External, independently annotated and template-family-disjoint evaluation is still required for production-quality claims."
+  ]
+}

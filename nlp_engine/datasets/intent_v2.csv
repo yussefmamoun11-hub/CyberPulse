@@ -1,0 +1,271 @@
+text,intent
+What does CVE-2024-3094 describe?,VULNERABILITY_LOOKUP
+Find the public security advisory for Log4Shell.,VULNERABILITY_LOOKUP
+Give me the technical description of the OpenSSL vulnerability.,VULNERABILITY_LOOKUP
+Which weakness is tracked under CVE-2023-34362?,VULNERABILITY_LOOKUP
+Look up the published severity of CVE-2022-22965.,VULNERABILITY_LOOKUP
+Find references documenting the ProxyLogon vulnerabilities.,VULNERABILITY_LOOKUP
+Is there a public record for this buffer overflow?,VULNERABILITY_LOOKUP
+Retrieve the vendor advisory about the authentication bypass.,VULNERABILITY_LOOKUP
+What security flaw is associated with this identifier?,VULNERABILITY_LOOKUP
+Show the known details of the Apache Struts vulnerability.,VULNERABILITY_LOOKUP
+Find the vulnerability entry affecting Microsoft Exchange.,VULNERABILITY_LOOKUP
+Explain the security issue reported in this advisory.,VULNERABILITY_LOOKUP
+Search the vulnerability catalog for a path traversal flaw.,VULNERABILITY_LOOKUP
+What is publicly documented about CVE-2021-41773?,VULNERABILITY_LOOKUP
+Retrieve the CVSS vector for CVE-2024-21762.,VULNERABILITY_LOOKUP
+Find the official description of this remote code execution issue.,VULNERABILITY_LOOKUP
+Which vulnerability corresponds to the reported memory corruption?,VULNERABILITY_LOOKUP
+Show published references for the discovered software weakness.,VULNERABILITY_LOOKUP
+Look up the security bulletin for this product vulnerability.,VULNERABILITY_LOOKUP
+Does this vulnerability have an assigned CVE identifier?,VULNERABILITY_LOOKUP
+Find the details of the authentication weakness in this package.,VULNERABILITY_LOOKUP
+Retrieve the public vulnerability record for OpenSSH.,VULNERABILITY_LOOKUP
+What is the impact described in the vendor security notice?,VULNERABILITY_LOOKUP
+Search for the advisory covering an insecure deserialization flaw.,VULNERABILITY_LOOKUP
+Show the known affected products listed in this vulnerability record.,VULNERABILITY_LOOKUP
+Find the official security notice for this newly disclosed flaw.,VULNERABILITY_LOOKUP
+Give me the CVE description and published references.,VULNERABILITY_LOOKUP
+Which public vulnerability entry describes this information disclosure?,VULNERABILITY_LOOKUP
+Look up the reported denial-of-service weakness in this service.,VULNERABILITY_LOOKUP
+Retrieve the published details for the software security defect.,VULNERABILITY_LOOKUP
+How many servers are registered in my environment?,ASSET_INFORMATION
+Show the inventory record for the finance workstation.,ASSET_INFORMATION
+Which machines belong to the staging environment?,ASSET_INFORMATION
+Display the operating systems recorded for our endpoints.,ASSET_INFORMATION
+Who owns the production database server?,ASSET_INFORMATION
+List all assets assigned to the payment department.,ASSET_INFORMATION
+Which devices are categorized as network infrastructure?,ASSET_INFORMATION
+Show the hardware and operating system details for db-02.,ASSET_INFORMATION
+Find every workstation registered under my account.,ASSET_INFORMATION
+Display the inventory of cloud instances.,ASSET_INFORMATION
+Which applications are installed on the mail server?,ASSET_INFORMATION
+Show the environment tags assigned to our servers.,ASSET_INFORMATION
+Retrieve the owner and location of asset app-node-4.,ASSET_INFORMATION
+List the database systems in the corporate inventory.,ASSET_INFORMATION
+Which assets are currently marked as critical?,ASSET_INFORMATION
+Show the registered hostnames and IP addresses.,ASSET_INFORMATION
+Find all machines running Ubuntu in the inventory.,ASSET_INFORMATION
+Display the software components associated with web-02.,ASSET_INFORMATION
+How is our infrastructure distributed across environments?,ASSET_INFORMATION
+List the assets assigned to the engineering team.,ASSET_INFORMATION
+Show the metadata stored for the network gateway.,ASSET_INFORMATION
+Which servers are registered in the development environment?,ASSET_INFORMATION
+Retrieve the inventory details for laptop-117.,ASSET_INFORMATION
+Find assets associated with the customer portal.,ASSET_INFORMATION
+Show the installed applications on our Windows endpoints.,ASSET_INFORMATION
+Which cloud resources are linked to this account?,ASSET_INFORMATION
+Display the asset classification and ownership information.,ASSET_INFORMATION
+List all registered devices without filtering by severity.,ASSET_INFORMATION
+Show the inventory entry for the backup server.,ASSET_INFORMATION
+Which physical machines are part of our infrastructure?,ASSET_INFORMATION
+Is Nginx 1.18.0 within the affected release range?,VERSION_ANALYSIS
+Compare the installed OpenSSL release with the vendor's vulnerable range.,VERSION_ANALYSIS
+Does PostgreSQL 12.4 fall before the fixed version?,VERSION_ANALYSIS
+Determine whether Apache 2.4.49 is affected by this CVE.,VERSION_ANALYSIS
+Check if our Python package version includes the security fix.,VERSION_ANALYSIS
+Is the installed kernel older than the patched release?,VERSION_ANALYSIS
+Evaluate Redis 6.0.8 against the advisory's version boundaries.,VERSION_ANALYSIS
+Does OpenSSH 8.2 fall within the affected versions?,VERSION_ANALYSIS
+Compare the running Tomcat release to the fixed release.,VERSION_ANALYSIS
+Is version 7.4.2 vulnerable according to this bulletin?,VERSION_ANALYSIS
+Check whether our installed library is in the impacted range.,VERSION_ANALYSIS
+Does this software build meet the vendor's minimum fixed version?,VERSION_ANALYSIS
+Analyze whether firmware 3.2.1 is affected by the advisory.,VERSION_ANALYSIS
+Is our current release newer than the vulnerable versions?,VERSION_ANALYSIS
+Determine if package 2.6.14 contains the reported weakness.,VERSION_ANALYSIS
+Compare the installed Java version against the affected range.,VERSION_ANALYSIS
+Does the vendor list version 10.1 as vulnerable?,VERSION_ANALYSIS
+Check the exact release boundaries for this security issue.,VERSION_ANALYSIS
+Is the version deployed on app-node-4 included in the CVE range?,VERSION_ANALYSIS
+Assess whether our installed database release is affected.,VERSION_ANALYSIS
+Find out if upgrading from 4.8.1 would resolve the version exposure.,VERSION_ANALYSIS
+Is version 5.0.3 earlier than the vendor's fixed release?,VERSION_ANALYSIS
+Evaluate the installed browser build against the advisory.,VERSION_ANALYSIS
+Check whether firmware 1.9.7 falls inside the impacted range.,VERSION_ANALYSIS
+Does the current package satisfy the fixed-version requirement?,VERSION_ANALYSIS
+Compare version 11.2 with the vulnerable release interval.,VERSION_ANALYSIS
+Is our deployed OpenSSL build listed among affected versions?,VERSION_ANALYSIS
+Determine whether the installed component predates the security fix.,VERSION_ANALYSIS
+Check the version-specific applicability of this advisory.,VERSION_ANALYSIS
+Does release 3.7.0 fall within the CVE's affected range?,VERSION_ANALYSIS
+What campaigns are currently attributed to APT29?,THREAT_INTELLIGENCE_QUERY
+Find indicators linked to the latest LockBit activity.,THREAT_INTELLIGENCE_QUERY
+Which threat groups target telecommunications companies?,THREAT_INTELLIGENCE_QUERY
+Show intelligence reports about the Lazarus Group.,THREAT_INTELLIGENCE_QUERY
+Find command-and-control infrastructure associated with this campaign.,THREAT_INTELLIGENCE_QUERY
+What malware families are being used in recent phishing operations?,THREAT_INTELLIGENCE_QUERY
+Retrieve threat actor profiles related to espionage campaigns.,THREAT_INTELLIGENCE_QUERY
+Which MITRE ATT&CK techniques are used by this group?,THREAT_INTELLIGENCE_QUERY
+Find malicious file hashes connected to Emotet.,THREAT_INTELLIGENCE_QUERY
+Show intelligence about ransomware operators targeting healthcare.,THREAT_INTELLIGENCE_QUERY
+What domains have been associated with this threat campaign?,THREAT_INTELLIGENCE_QUERY
+Search for recent reports about nation-state cyber operations.,THREAT_INTELLIGENCE_QUERY
+Which adversaries are known to exploit edge devices?,THREAT_INTELLIGENCE_QUERY
+Retrieve intelligence on the latest credential theft campaign.,THREAT_INTELLIGENCE_QUERY
+Find observed tactics used by the Sandworm group.,THREAT_INTELLIGENCE_QUERY
+What indicators are associated with this malware operation?,THREAT_INTELLIGENCE_QUERY
+Show threat intelligence concerning supply-chain attacks.,THREAT_INTELLIGENCE_QUERY
+Which actors have been linked to attacks on financial institutions?,THREAT_INTELLIGENCE_QUERY
+Find recent intelligence about botnet infrastructure.,THREAT_INTELLIGENCE_QUERY
+Retrieve known IP indicators for this intrusion campaign.,THREAT_INTELLIGENCE_QUERY
+What techniques are attributed to the FIN7 group?,THREAT_INTELLIGENCE_QUERY
+Show reports tracking the evolution of this malware family.,THREAT_INTELLIGENCE_QUERY
+Find intelligence about active exploitation campaigns worldwide.,THREAT_INTELLIGENCE_QUERY
+Which threat actors use spear-phishing against government agencies?,THREAT_INTELLIGENCE_QUERY
+Retrieve known hashes and network indicators for this threat.,THREAT_INTELLIGENCE_QUERY
+Show the latest intelligence on cybercriminal activity.,THREAT_INTELLIGENCE_QUERY
+Find reports about attacks involving malicious PowerShell scripts.,THREAT_INTELLIGENCE_QUERY
+What campaigns have been associated with this adversary?,THREAT_INTELLIGENCE_QUERY
+Search threat feeds for indicators linked to this actor.,THREAT_INTELLIGENCE_QUERY
+Which adversary behaviors are documented in ATT&CK?,THREAT_INTELLIGENCE_QUERY
+Explain the difference between authentication and authorization.,SECURITY_EXPLANATION
+How does public key cryptography work?,SECURITY_EXPLANATION
+What is the purpose of a network firewall?,SECURITY_EXPLANATION
+Describe the concept of defense in depth.,SECURITY_EXPLANATION
+Why is multi-factor authentication important?,SECURITY_EXPLANATION
+Explain how a buffer overflow happens conceptually.,SECURITY_EXPLANATION
+What does zero trust mean in cybersecurity?,SECURITY_EXPLANATION
+How does a digital signature establish authenticity?,SECURITY_EXPLANATION
+Describe the role of a security operations center.,SECURITY_EXPLANATION
+What is the difference between symmetric and asymmetric encryption?,SECURITY_EXPLANATION
+Explain how DNS cache poisoning works.,SECURITY_EXPLANATION
+What is the principle of least privilege?,SECURITY_EXPLANATION
+How does endpoint detection differ from antivirus software?,SECURITY_EXPLANATION
+Describe the purpose of a web application firewall.,SECURITY_EXPLANATION
+What does CVSS measure?,SECURITY_EXPLANATION
+Explain the difference between hashing and encryption.,SECURITY_EXPLANATION
+How does network segmentation limit lateral movement?,SECURITY_EXPLANATION
+What is a software supply-chain attack?,SECURITY_EXPLANATION
+Explain the purpose of a certificate authority.,SECURITY_EXPLANATION
+How does a SIEM correlate security events?,SECURITY_EXPLANATION
+What is the role of an intrusion prevention system?,SECURITY_EXPLANATION
+Describe how TLS protects communication.,SECURITY_EXPLANATION
+What does secure boot protect against?,SECURITY_EXPLANATION
+Explain the concept of attack surface.,SECURITY_EXPLANATION
+How do honeypots help security teams?,SECURITY_EXPLANATION
+What is the difference between a vulnerability and an exploit?,SECURITY_EXPLANATION
+Explain how ransomware typically affects data availability.,SECURITY_EXPLANATION
+What is threat modeling used for?,SECURITY_EXPLANATION
+Describe the purpose of security patch management.,SECURITY_EXPLANATION
+How does role-based access control work?,SECURITY_EXPLANATION
+Which exposed systems pose the greatest business risk?,RISK_ASSESSMENT
+Assess the potential consequences of a breach affecting our payment platform.,RISK_ASSESSMENT
+Prioritize findings based on their business impact.,RISK_ASSESSMENT
+How dangerous is this weakness on an internet-facing database?,RISK_ASSESSMENT
+Evaluate the likelihood of compromise for our critical servers.,RISK_ASSESSMENT
+Which assets create the largest exposure for the organization?,RISK_ASSESSMENT
+Determine the operational impact if this service is exploited.,RISK_ASSESSMENT
+Rank our security findings by overall risk.,RISK_ASSESSMENT
+Assess the exposure created by unsupported operating systems.,RISK_ASSESSMENT
+Which vulnerability should receive the highest business priority?,RISK_ASSESSMENT
+Evaluate the risk of leaving this issue unresolved.,RISK_ASSESSMENT
+Identify systems with an unacceptable level of exposure.,RISK_ASSESSMENT
+How could this security weakness affect customer information?,RISK_ASSESSMENT
+Assess the potential impact of a compromised domain controller.,RISK_ASSESSMENT
+Which findings represent the greatest threat to business continuity?,RISK_ASSESSMENT
+Estimate the risk associated with this externally accessible service.,RISK_ASSESSMENT
+Review the exposure of critical assets with known weaknesses.,RISK_ASSESSMENT
+Which security issues could cause the most operational disruption?,RISK_ASSESSMENT
+Assess the likelihood and impact of this attack scenario.,RISK_ASSESSMENT
+Determine whether this finding presents a high organizational risk.,RISK_ASSESSMENT
+Prioritize affected applications according to their business criticality.,RISK_ASSESSMENT
+Evaluate the consequences of a successful attack on this server.,RISK_ASSESSMENT
+Which weaknesses should management consider most urgent?,RISK_ASSESSMENT
+Assess the security posture of our most important infrastructure.,RISK_ASSESSMENT
+Identify high-impact exposure across the production environment.,RISK_ASSESSMENT
+How significant is the risk to our customer-facing services?,RISK_ASSESSMENT
+Evaluate the combined risk of these unresolved findings.,RISK_ASSESSMENT
+Which assets have the most serious security exposure?,RISK_ASSESSMENT
+Determine the business risk associated with this incident.,RISK_ASSESSMENT
+Review the potential impact of a compromise in the backup environment.,RISK_ASSESSMENT
+Give me a safe procedure for upgrading the vulnerable package.,REMEDIATION_REQUEST
+How should I disable the exposed service?,REMEDIATION_REQUEST
+Recommend configuration changes to secure this database.,REMEDIATION_REQUEST
+Provide steps to restrict unnecessary inbound network traffic.,REMEDIATION_REQUEST
+What actions should we take to contain this compromised machine?,REMEDIATION_REQUEST
+Help me apply the vendor's security fix.,REMEDIATION_REQUEST
+Suggest a mitigation for this authentication weakness.,REMEDIATION_REQUEST
+How can I harden the SSH configuration?,REMEDIATION_REQUEST
+Create a recovery plan for an infected workstation.,REMEDIATION_REQUEST
+What changes would reduce the attack surface of this server?,REMEDIATION_REQUEST
+Recommend controls to prevent unauthorized access to this application.,REMEDIATION_REQUEST
+How do I remove the vulnerable software component?,REMEDIATION_REQUEST
+Provide steps to rotate potentially exposed credentials.,REMEDIATION_REQUEST
+Suggest a secure configuration for the web server.,REMEDIATION_REQUEST
+How can we isolate the affected endpoint from the network?,REMEDIATION_REQUEST
+Give me a plan to patch the production database safely.,REMEDIATION_REQUEST
+What firewall changes would help protect this service?,REMEDIATION_REQUEST
+Recommend actions to eliminate this misconfiguration.,REMEDIATION_REQUEST
+How should I disable outdated encryption protocols?,REMEDIATION_REQUEST
+Provide instructions for updating the affected firmware.,REMEDIATION_REQUEST
+What should the team do to contain this malware infection?,REMEDIATION_REQUEST
+Help me enforce stronger authentication on this system.,REMEDIATION_REQUEST
+Suggest a workaround until the permanent patch is available.,REMEDIATION_REQUEST
+How can I close unnecessary listening ports?,REMEDIATION_REQUEST
+Give me steps to remove persistence from a compromised host.,REMEDIATION_REQUEST
+Recommend remediation for excessive account privileges.,REMEDIATION_REQUEST
+How do I secure the exposed administrative interface?,REMEDIATION_REQUEST
+Prepare a mitigation plan for this vulnerable application.,REMEDIATION_REQUEST
+What changes should I make to protect stored credentials?,REMEDIATION_REQUEST
+Provide a practical plan to remediate the affected server.,REMEDIATION_REQUEST
+Confirm that the vulnerable package is no longer installed.,VERIFICATION_REQUEST
+Can you verify that the firewall change took effect?,VERIFICATION_REQUEST
+Check whether the server is running the patched release now.,VERIFICATION_REQUEST
+Validate that the exposed port is no longer reachable.,VERIFICATION_REQUEST
+Determine whether the remediation evidence is sufficient.,VERIFICATION_REQUEST
+Confirm that the compromised account has been disabled.,VERIFICATION_REQUEST
+Verify that the malicious scheduled task was removed.,VERIFICATION_REQUEST
+Check whether the endpoint isolation was successful.,VERIFICATION_REQUEST
+Has the security configuration been applied correctly?,VERIFICATION_REQUEST
+Validate that the database no longer allows public access.,VERIFICATION_REQUEST
+Confirm that all affected hosts received the update.,VERIFICATION_REQUEST
+Verify that the vulnerable service has been disabled.,VERIFICATION_REQUEST
+Check whether the security finding can be marked resolved.,VERIFICATION_REQUEST
+Ensure that the new access policy is active.,VERIFICATION_REQUEST
+Confirm that the exposed credentials have been rotated.,VERIFICATION_REQUEST
+Validate the system against the required security baseline.,VERIFICATION_REQUEST
+Did the patch eliminate the reported weakness?,VERIFICATION_REQUEST
+Verify that the malware indicators are no longer present.,VERIFICATION_REQUEST
+Check whether the remediation was completed on every affected asset.,VERIFICATION_REQUEST
+Confirm that unauthorized access has been blocked.,VERIFICATION_REQUEST
+Validate that the old software version has been replaced.,VERIFICATION_REQUEST
+Is the application now protected against the reported issue?,VERIFICATION_REQUEST
+Verify the result of the firewall remediation.,VERIFICATION_REQUEST
+Check whether the endpoint is clean after recovery.,VERIFICATION_REQUEST
+Confirm that the security control is functioning as intended.,VERIFICATION_REQUEST
+Determine whether the vulnerability remains detectable after patching.,VERIFICATION_REQUEST
+Validate that the corrective configuration survived a restart.,VERIFICATION_REQUEST
+Has the affected server passed its post-remediation checks?,VERIFICATION_REQUEST
+Verify that the incident containment actions are complete.,VERIFICATION_REQUEST
+Confirm that the finding has been resolved with supporting evidence.,VERIFICATION_REQUEST
+Show all critical alerts received since yesterday.,MONITORING_ALERT_QUERY
+Which new security events need analyst review?,MONITORING_ALERT_QUERY
+List unresolved findings generated by monitoring.,MONITORING_ALERT_QUERY
+Are there any unacknowledged alerts in the queue?,MONITORING_ALERT_QUERY
+Display the latest endpoint detection notifications.,MONITORING_ALERT_QUERY
+Show security events collected from production servers today.,MONITORING_ALERT_QUERY
+Which monitored hosts generated repeated alerts?,MONITORING_ALERT_QUERY
+Retrieve the newest vulnerability notifications.,MONITORING_ALERT_QUERY
+How many alerts are waiting for acknowledgment?,MONITORING_ALERT_QUERY
+Show recent changes in the alert queue.,MONITORING_ALERT_QUERY
+List monitoring events associated with the payment service.,MONITORING_ALERT_QUERY
+Are any security data feeds currently reporting errors?,MONITORING_ALERT_QUERY
+Display alerts received during the last monitoring cycle.,MONITORING_ALERT_QUERY
+Which assets generated new suspicious activity events?,MONITORING_ALERT_QUERY
+Show the current status of vulnerability monitoring.,MONITORING_ALERT_QUERY
+List all open high-severity security notifications.,MONITORING_ALERT_QUERY
+Have any new findings appeared in the production environment?,MONITORING_ALERT_QUERY
+Retrieve recent alerts from the network monitoring system.,MONITORING_ALERT_QUERY
+Show the latest alert acknowledgment activity.,MONITORING_ALERT_QUERY
+Which security notifications were generated this morning?,MONITORING_ALERT_QUERY
+Display pending incidents created by monitoring rules.,MONITORING_ALERT_QUERY
+Are there new events involving our internet-facing systems?,MONITORING_ALERT_QUERY
+Show the latest updates from the monitored security feeds.,MONITORING_ALERT_QUERY
+List alerts that have not yet been assigned to an analyst.,MONITORING_ALERT_QUERY
+Which endpoints reported suspicious behavior recently?,MONITORING_ALERT_QUERY
+Retrieve the monitoring history for the database servers.,MONITORING_ALERT_QUERY
+Show newly detected security findings across all assets.,MONITORING_ALERT_QUERY
+Are there any overdue alerts awaiting investigation?,MONITORING_ALERT_QUERY
+Display the number of new alerts grouped by severity.,MONITORING_ALERT_QUERY
+Check whether the monitoring pipeline has received recent events.,MONITORING_ALERT_QUERY

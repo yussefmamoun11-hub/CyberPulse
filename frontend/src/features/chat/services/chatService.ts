@@ -1,5 +1,5 @@
 import { apiRequest } from "../../../lib/api";
-import type { ChatMessage, ChatTurn, Conversation } from "../../../types/api";
+import type { ChatContext, ChatMessage, ChatTurn, Conversation } from "../../../types/api";
 
 export const chatService = {
   listConversations(token: string) {
@@ -22,10 +22,19 @@ export const chatService = {
     );
   },
 
-  sendMessage(conversationId: number, content: string, token: string) {
+  updateConversationContext(conversationId: number, context: ChatContext, token: string) {
+    return apiRequest<Conversation>(
+      `/api/v1/chat/conversations/${conversationId}/context`,
+      { method: "PATCH", body: JSON.stringify(context) },
+      token,
+    );
+  },
+
+  sendMessage(conversationId: number, content: string, token: string, context?: ChatContext) {
+    const payload = context ? { content, context } : { content };
     return apiRequest<ChatTurn>(
       `/api/v1/chat/conversations/${conversationId}/messages`,
-      { method: "POST", body: JSON.stringify({ content }) },
+      { method: "POST", body: JSON.stringify(payload) },
       token,
     );
   },

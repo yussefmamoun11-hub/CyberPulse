@@ -1,0 +1,222 @@
+{
+  "dataset": "project-authored cybersecurity intent examples",
+  "examples": 184,
+  "legacy_examples_included": 40,
+  "classes": [
+    "ASSET_INFORMATION",
+    "MONITORING_ALERT_QUERY",
+    "REMEDIATION_REQUEST",
+    "RISK_ASSESSMENT",
+    "SECURITY_EXPLANATION",
+    "THREAT_INTELLIGENCE_QUERY",
+    "VERIFICATION_REQUEST",
+    "VERSION_ANALYSIS",
+    "VULNERABILITY_LOOKUP"
+  ],
+  "split": {
+    "train": 119,
+    "validation": 28,
+    "test": 37
+  },
+  "accuracy": 0.8108108108108109,
+  "precision_macro": 0.837037037037037,
+  "recall_macro": 0.7981481481481482,
+  "macro_f1": 0.7954064454064453,
+  "validation_accuracy": 0.6071428571428571,
+  "per_class": {
+    "ASSET_INFORMATION": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6666666666666666,
+      "support": 3.0
+    },
+    "MONITORING_ALERT_QUERY": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
+      "support": 4.0
+    },
+    "REMEDIATION_REQUEST": {
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1-score": 0.6,
+      "support": 5.0
+    },
+    "RISK_ASSESSMENT": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1-score": 0.6666666666666666,
+      "support": 4.0
+    },
+    "SECURITY_EXPLANATION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 5.0
+    },
+    "THREAT_INTELLIGENCE_QUERY": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1-score": 0.9090909090909091,
+      "support": 5.0
+    },
+    "VERIFICATION_REQUEST": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "VERSION_ANALYSIS": {
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1-score": 0.75,
+      "support": 3.0
+    },
+    "VULNERABILITY_LOOKUP": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1-score": 0.9090909090909091,
+      "support": 5.0
+    },
+    "accuracy": 0.8108108108108109,
+    "macro avg": {
+      "precision": 0.837037037037037,
+      "recall": 0.7981481481481482,
+      "f1-score": 0.7954064454064453,
+      "support": 37.0
+    },
+    "weighted avg": {
+      "precision": 0.8414414414414415,
+      "recall": 0.8108108108108109,
+      "f1-score": 0.8063823563823564,
+      "support": 37.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ]
+  ],
+  "class_order": [
+    "ASSET_INFORMATION",
+    "MONITORING_ALERT_QUERY",
+    "REMEDIATION_REQUEST",
+    "RISK_ASSESSMENT",
+    "SECURITY_EXPLANATION",
+    "THREAT_INTELLIGENCE_QUERY",
+    "VERIFICATION_REQUEST",
+    "VERSION_ANALYSIS",
+    "VULNERABILITY_LOOKUP"
+  ],
+  "day1_comparison": {
+    "accuracy": 0.475,
+    "macro_f1": 0.48289592760180994
+  },
+  "limitations": [
+    "Project-authored development dataset, not an independent production benchmark.",
+    "Confidence values are not calibrated probabilities.",
+    "UNKNOWN uses an out-of-domain vocabulary guard plus a minimum score."
+  ],
+  "test_set_frozen": true,
+  "test_split_sha256": "e9bc529dab029fe529db1f133770ff9d74a0387881c01fe81757eb425635d632",
+  "test_manifest": "nlp_engine/evaluation/intent_day2_test_manifest.json",
+  "test_split_frozen_at_utc": "2026-12-15T01:33:48.405508+00:00",
+  "micro_f1": 0.8108108108108109,
+  "evaluation_scope": "held-out project-authored development set; not an external production benchmark"
+}

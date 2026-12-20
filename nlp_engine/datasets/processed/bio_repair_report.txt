@@ -1,0 +1,16 @@
+CyberNER Preprocessing Report
+=============================
+Input: nlp_engine/datasets/raw/cyberner_combined_stix.csv
+Output: nlp_engine/datasets/processed/cyberner_combined_stix_clean.csv
+Total tokens: 609922
+Composite groups: 23477
+Repaired BIO tags: 430
+
+Repairs by source:
+APTNER: 77
+CyNER: 321
+DNRTI: 32
+
+Note: Source and Sentence_ID are treated as group identifiers.
+BIO repair does not verify semantic annotation correctness.
+The original input file is never modified.

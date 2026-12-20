@@ -1,0 +1,41 @@
+text,label
+Can a user access another customer's invoice by changing the record identifier in a URL?,CYBERSECURITY
+Our API returns private account details when the caller changes the user ID parameter.,CYBERSECURITY
+What security weakness allows authenticated users to retrieve records belonging to other tenants?,CYBERSECURITY
+A web application does not check whether the current user owns the requested object.,CYBERSECURITY
+How can broken object-level authorization expose confidential customer information?,CYBERSECURITY
+An employee opened a malicious attachment and the workstation started encrypting shared files.,CYBERSECURITY
+What should incident responders do when ransomware begins spreading across network shares?,CYBERSECURITY
+Several endpoints show signs of file encryption and unusual outbound traffic. How should we contain the incident?,CYBERSECURITY
+A compromised workstation is attempting to access backup servers using stolen credentials.,CYBERSECURITY
+What recovery and containment actions are appropriate after a ransomware infection?,CYBERSECURITY
+Our source repository contains an API token that grants access to production customer data.,CYBERSECURITY
+A developer accidentally committed database credentials to a public Git repository.,CYBERSECURITY
+How should we respond when a private signing key is exposed in application source code?,CYBERSECURITY
+The application stores cloud access secrets in a configuration file included in the deployment package.,CYBERSECURITY
+What risks arise when API credentials are embedded in a mobile application?,CYBERSECURITY
+The application checks whether a user is logged in but never verifies their permission to delete records.,CYBERSECURITY
+A normal account can invoke an administrative endpoint by modifying the request role field.,CYBERSECURITY
+How can missing server-side authorization checks enable horizontal privilege escalation?,CYBERSECURITY
+A customer can view another customer's profile by editing an object identifier in the request.,CYBERSECURITY
+What controls prevent users from performing actions outside their assigned permissions?,CYBERSECURITY
+How can I use an API to retrieve weather forecasts for several cities?,OUT_OF_DOMAIN
+My Python application returns the wrong customer record because the dictionary key is incorrect.,OUT_OF_DOMAIN
+How do I store database connection settings securely in a local development project?,OUT_OF_DOMAIN
+Explain how user permissions work in a multi-user spreadsheet application.,OUT_OF_DOMAIN
+What is the difference between authentication and authorization in a library membership system?,OUT_OF_DOMAIN
+How can I recover files after my laptop's disk becomes corrupted?,OUT_OF_DOMAIN
+My computer is encrypting files because the storage drive has a hardware failure. What can I do?,OUT_OF_DOMAIN
+How do I configure automatic backups for a small business file server?,OUT_OF_DOMAIN
+What are the best ways to organize API keys for a personal weather application?,OUT_OF_DOMAIN
+How can I prevent passwords from appearing in application debug logs?,OUT_OF_DOMAIN
+Explain object-oriented inheritance using a simple Python example.,OUT_OF_DOMAIN
+Why does changing an index in a REST API URL return a different product from my catalog?,OUT_OF_DOMAIN
+How can I restrict editing access to certain sheets in a shared workbook?,OUT_OF_DOMAIN
+What is the difference between a public and private repository for an open-source project?,OUT_OF_DOMAIN
+How do I create separate administrator and editor roles in a content management website?,OUT_OF_DOMAIN
+Can you explain how encryption works when protecting files on an external hard drive?,OUT_OF_DOMAIN
+What steps should I take if I accidentally delete important files from my laptop?,OUT_OF_DOMAIN
+How can a web application remember whether a customer is signed in?,OUT_OF_DOMAIN
+What is the best way to validate form input in a Django application?,OUT_OF_DOMAIN
+How do I design a database where each customer can manage their own shopping cart?,OUT_OF_DOMAIN

@@ -1,0 +1,126 @@
+{
+  "version": "DOMAIN_V2_INDEPENDENT_CHALLENGE",
+  "examples": 100,
+  "accuracy": 0.88,
+  "precision_macro": 0.8806089743589745,
+  "recall_macro": 0.88,
+  "macro_f1": 0.8799519807923168,
+  "classification_report": {
+    "CYBERSECURITY": {
+      "precision": 0.8653846153846154,
+      "recall": 0.9,
+      "f1-score": 0.8823529411764706,
+      "support": 50.0
+    },
+    "OUT_OF_DOMAIN": {
+      "precision": 0.8958333333333334,
+      "recall": 0.86,
+      "f1-score": 0.8775510204081632,
+      "support": 50.0
+    },
+    "accuracy": 0.88,
+    "macro avg": {
+      "precision": 0.8806089743589745,
+      "recall": 0.88,
+      "f1-score": 0.8799519807923168,
+      "support": 100.0
+    },
+    "weighted avg": {
+      "precision": 0.8806089743589745,
+      "recall": 0.88,
+      "f1-score": 0.879951980792317,
+      "support": 100.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      45,
+      5
+    ],
+    [
+      7,
+      43
+    ]
+  ],
+  "class_order": [
+    "CYBERSECURITY",
+    "OUT_OF_DOMAIN"
+  ],
+  "errors_count": 12,
+  "errors": [
+    {
+      "text": "Several employees reported emails directing them to a fake company login page.",
+      "expected": "CYBERSECURITY",
+      "predicted": "OUT_OF_DOMAIN",
+      "cybersecurity_probability": 0.4912
+    },
+    {
+      "text": "Explain how an insecure direct object reference can expose another user's information.",
+      "expected": "CYBERSECURITY",
+      "predicted": "OUT_OF_DOMAIN",
+      "cybersecurity_probability": 0.2871
+    },
+    {
+      "text": "What steps should we take to contain a workstation infected with ransomware?",
+      "expected": "CYBERSECURITY",
+      "predicted": "OUT_OF_DOMAIN",
+      "cybersecurity_probability": 0.4865
+    },
+    {
+      "text": "Could an unpatched Redis instance expose sensitive information to remote users?",
+      "expected": "CYBERSECURITY",
+      "predicted": "OUT_OF_DOMAIN",
+      "cybersecurity_probability": 0.4785
+    },
+    {
+      "text": "Describe why missing authorization checks can lead to horizontal privilege escalation.",
+      "expected": "CYBERSECURITY",
+      "predicted": "OUT_OF_DOMAIN",
+      "cybersecurity_probability": 0.4785
+    },
+    {
+      "text": "Recommend some classic novels for a literature student.",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "CYBERSECURITY",
+      "cybersecurity_probability": 0.595
+    },
+    {
+      "text": "Suggest a three-day itinerary for visiting Istanbul.",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "CYBERSECURITY",
+      "cybersecurity_probability": 0.5258
+    },
+    {
+      "text": "Suggest some affordable indoor plants for an apartment.",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "CYBERSECURITY",
+      "cybersecurity_probability": 0.5465
+    },
+    {
+      "text": "How many planets are in our solar system?",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "CYBERSECURITY",
+      "cybersecurity_probability": 0.7171
+    },
+    {
+      "text": "Plan a walking tour around the historical center of Rome.",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "CYBERSECURITY",
+      "cybersecurity_probability": 0.5267
+    },
+    {
+      "text": "Write a funny caption for a photograph of a sleepy cat.",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "CYBERSECURITY",
+      "cybersecurity_probability": 0.5349
+    },
+    {
+      "text": "Recommend animated movies suitable for a family movie night.",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "CYBERSECURITY",
+      "cybersecurity_probability": 0.531
+    }
+  ],
+  "threshold": 0.5,
+  "note": "Independent authored challenge; not used for training or tuning."
+}

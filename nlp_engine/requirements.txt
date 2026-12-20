@@ -1,0 +1,19 @@
+# Core NLP engineering dependencies
+numpy
+pandas
+scikit-learn
+pydantic
+pyyaml
+joblib
+
+# Testing and code quality
+pytest
+pytest-cov
+ruff
+
+# Day 2 HTTP API and version parsing
+fastapi>=0.115
+uvicorn>=0.30
+httpx>=0.27
+packaging>=24
+spacy>=3.8,<4

@@ -1,0 +1,92 @@
+{
+  "version": "DOMAIN_V4",
+  "dataset": "CyberPulse cybersecurity vs out-of-domain",
+  "examples": 192,
+  "class_distribution": {
+    "CYBERSECURITY": 96,
+    "OUT_OF_DOMAIN": 96
+  },
+  "split": {
+    "train": {
+      "examples": 114,
+      "scenarios": 19,
+      "class_distribution": {
+        "CYBERSECURITY": 54,
+        "OUT_OF_DOMAIN": 60
+      }
+    },
+    "validation": {
+      "examples": 36,
+      "scenarios": 6,
+      "class_distribution": {
+        "CYBERSECURITY": 18,
+        "OUT_OF_DOMAIN": 18
+      }
+    },
+    "test": {
+      "examples": 42,
+      "scenarios": 7,
+      "class_distribution": {
+        "CYBERSECURITY": 24,
+        "OUT_OF_DOMAIN": 18
+      }
+    }
+  },
+  "accuracy": 0.9523809523809523,
+  "precision_macro": 0.9513888888888888,
+  "recall_macro": 0.9513888888888888,
+  "macro_f1": 0.9513888888888888,
+  "validation_accuracy": 0.9444444444444444,
+  "per_class": {
+    "CYBERSECURITY": {
+      "precision": 0.9583333333333334,
+      "recall": 0.9583333333333334,
+      "f1-score": 0.9583333333333334,
+      "support": 24.0
+    },
+    "OUT_OF_DOMAIN": {
+      "precision": 0.9444444444444444,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.9444444444444444,
+      "support": 18.0
+    },
+    "accuracy": 0.9523809523809523,
+    "macro avg": {
+      "precision": 0.9513888888888888,
+      "recall": 0.9513888888888888,
+      "f1-score": 0.9513888888888888,
+      "support": 42.0
+    },
+    "weighted avg": {
+      "precision": 0.9523809523809523,
+      "recall": 0.9523809523809523,
+      "f1-score": 0.9523809523809523,
+      "support": 42.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      23,
+      1
+    ],
+    [
+      1,
+      17
+    ]
+  ],
+  "class_order": [
+    "CYBERSECURITY",
+    "OUT_OF_DOMAIN"
+  ],
+  "group_key": "scenario_id",
+  "group_overlap": false,
+  "test_set_frozen": true,
+  "test_split_sha256": "123dab855841ab0466c6b54f593aaed3676e8882e5ab29fdaaec583ad1687cc9",
+  "limitations": [
+    "Small project-authored dataset; not a production benchmark.",
+    "Scenario-level split reduces related-example leakage.",
+    "Class probabilities are not calibrated.",
+    "The frozen test set must not be used for tuning.",
+    "Independent hard challenge evaluation is required."
+  ]
+}

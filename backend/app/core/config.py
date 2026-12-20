@@ -1,4 +1,3 @@
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -16,7 +15,7 @@ class Settings(BaseSettings):
     POSTGRES_PORT: int = 5432
 
     DATABASE_URL: str = (
-        "postgresql://cyberpulse:cyberpulse_password@localhost:5432/cyberpulse_db"
+        "postgresql+psycopg://cyberpulse:cyberpulse_password@localhost:5432/cyberpulse_db"
     )
 
     NVD_API_KEY: str | None = None
@@ -27,9 +26,9 @@ class Settings(BaseSettings):
     THREAT_INTEL_TIMEOUT_SECONDS: float = 20.0
 
     CELERY_BROKER_URL: str = "redis://localhost:6379/0"
+    CELERY_RESULT_BACKEND: str = "redis://localhost:6379/1"
     RATE_LIMIT_REDIS_URL: str | None = None
     RATE_LIMIT_ENABLED: bool = True
-    CELERY_RESULT_BACKEND: str = "redis://localhost:6379/1"
 
     CELERY_TASK_MAX_RETRIES: int = 3
     CELERY_TASK_SOFT_TIME_LIMIT_SECONDS: int = 240
@@ -37,6 +36,8 @@ class Settings(BaseSettings):
     CELERY_TASK_RETRY_BACKOFF_MAX_SECONDS: int = 300
     NVD_TASK_SOFT_TIME_LIMIT_SECONDS: int = 1800
     NVD_TASK_TIME_LIMIT_SECONDS: int = 1860
+
+    PROACTIVE_MONITORING_INTERVAL_HOURS: int = 6
 
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),

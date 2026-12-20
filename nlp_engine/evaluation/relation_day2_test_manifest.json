@@ -1,0 +1,19 @@
+{
+  "schema": "cyberpulse-day2-test-split-v1",
+  "task": "relation_extraction",
+  "dataset_sha256": "3dd9d4351f77d7003a4bab53220d25a6ffbe459de36851af4849110d9dacfe91",
+  "train_sha256": "20b09fa275ea054073b898997faf00a459cef8f4f56239e29eda499c279b3c0e",
+  "validation_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "test_sha256": "4f0fbccd4e22e853de5d7e5eef5b65b8c74c1bc7dad03d6492e2bc468cc19e09",
+  "counts": {
+    "dataset": 64,
+    "train": 48,
+    "validation": 0,
+    "test": 16
+  },
+  "split_method": "GroupShuffleSplit test_size=.25 seed=42; groups currently use unique text rows",
+  "seed": 42,
+  "group_key": "label:subject:object:text",
+  "frozen": true,
+  "frozen_at_utc": "2026-12-15T01:33:50.478922+00:00"
+}

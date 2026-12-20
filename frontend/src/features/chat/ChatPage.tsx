@@ -3,7 +3,8 @@ import { useAuth } from "../../app/providers/AuthProvider";
 import { ErrorState } from "../../components/common/ErrorState";
 import { LoadingState } from "../../components/common/LoadingState";
 import { ApiError } from "../../lib/api";
-import type { ChatMessage, Conversation } from "../../types/api";
+import type { Asset, ChatMessage, Conversation } from "../../types/api";
+import { assetsService } from "../assets/services/assetsService";
 import { chatService } from "./services/chatService";
 
 function formatTime(value: string) {
@@ -18,6 +19,13 @@ export function ChatPage() {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeConversation, setActiveConversation] = useState<Conversation | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [assets, setAssets] = useState<Asset[]>([]);
+  const [activeAssetId, setActiveAssetId] = useState<number | null>(null);
+  const assetsRef = useRef<Asset[]>([]);
+  const assetsLoadedRef = useRef(false);
+  const conversationLoadRef = useRef(0);
+  const activeConversationIdRef = useRef<number | null>(null);
+  const [savingAssetContext, setSavingAssetContext] = useState(false);
   const [draft, setDraft] = useState("");
   const [loadingConversations, setLoadingConversations] = useState(true);
   const [loadingMessages, setLoadingMessages] = useState(false);
@@ -27,39 +35,80 @@ export function ChatPage() {
 
   async function openConversation(conversation: Conversation) {
     if (!token) return;
+    const requestId = ++conversationLoadRef.current;
+    activeConversationIdRef.current = conversation.id;
     setActiveConversation(conversation);
     setMessages([]);
+    const savedAssetId = conversation.context_state?.active_asset_id;
+    const restoredAssetId = typeof savedAssetId === "number" && Number.isInteger(savedAssetId)
+      ? savedAssetId
+      : null;
+    // DAY3_CONVERSATION_ASSET_RESTORE: restore this conversation's own context.
+    setActiveAssetId(
+      restoredAssetId !== null && assetsLoadedRef.current && !assetsRef.current.some((asset) => asset.id === restoredAssetId)
+        ? null
+        : restoredAssetId,
+    );
     setLoadingMessages(true);
     setError("");
     try {
       const history = await chatService.getMessages(conversation.id, token);
+      if (requestId !== conversationLoadRef.current) return;
       setMessages(history);
     } catch (caught) {
+      if (requestId !== conversationLoadRef.current) return;
       setError(
         caught instanceof ApiError
           ? caught.message
           : "Unable to load conversation history.",
       );
     } finally {
-      setLoadingMessages(false);
+      if (requestId === conversationLoadRef.current) setLoadingMessages(false);
     }
   }
 
   useEffect(() => {
     let cancelled = false;
 
-    async function loadConversations() {
+    async function loadAssets() {
       if (!token) return;
+      try {
+        const assetData = await assetsService.list(token);
+        if (cancelled) return;
+        assetsRef.current = assetData;
+        assetsLoadedRef.current = true;
+        setAssets(assetData);
+        setActiveAssetId((current) =>
+          current !== null && !assetData.some((asset) => asset.id === current) ? null : current,
+        );
+      } catch {
+        // Asset loading is independent: it must not prevent chat history from loading.
+        if (!cancelled) {
+          assetsRef.current = [];
+          assetsLoadedRef.current = true;
+          setAssets([]);
+          setActiveAssetId(null);
+        }
+      }
+    }
+
+    async function loadConversations() {
+      if (!token) {
+        setLoadingConversations(false);
+        return;
+      }
       setLoadingConversations(true);
       try {
         const data = await chatService.listConversations(token);
         if (cancelled) return;
         setConversations(data);
         if (data.length > 0) {
-          setActiveConversation(data[0]);
-          setLoadingMessages(true);
-          const history = await chatService.getMessages(data[0].id, token);
-          if (!cancelled) setMessages(history);
+          await openConversation(data[0]);
+        } else {
+          setActiveConversation(null);
+          activeConversationIdRef.current = null;
+          setMessages([]);
+          setActiveAssetId(null);
         }
       } catch (caught) {
         if (!cancelled) {
@@ -70,22 +119,59 @@ export function ChatPage() {
           );
         }
       } finally {
-        if (!cancelled) {
-          setLoadingConversations(false);
-          setLoadingMessages(false);
-        }
+        if (!cancelled) setLoadingConversations(false);
       }
     }
 
+    // DAY3_INDEPENDENT_ASSET_LOAD: each request has its own failure handling.
+    void loadAssets();
     void loadConversations();
     return () => {
       cancelled = true;
+      conversationLoadRef.current += 1;
     };
   }, [token]);
 
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, sending]);
+
+  async function handleAssetChange(nextAssetId: number | null) {
+    const targetConversation = activeConversation;
+    const previousAssetId = activeAssetId;
+    setActiveAssetId(nextAssetId);
+    if (!token || !targetConversation) return;
+
+    const conversationId = targetConversation.id;
+    setSavingAssetContext(true);
+    setError("");
+    try {
+      const updated = await chatService.updateConversationContext(
+        conversationId,
+        { active_asset_id: nextAssetId },
+        token,
+      );
+      setConversations((current) =>
+        current.map((item) => item.id === conversationId ? updated : item),
+      );
+      setActiveConversation((current) => current?.id === conversationId ? updated : current);
+      if (activeConversationIdRef.current === conversationId) {
+        const savedId = updated.context_state?.active_asset_id;
+        setActiveAssetId(typeof savedId === "number" ? savedId : null);
+      }
+    } catch (caught) {
+      if (activeConversationIdRef.current === conversationId) {
+        setActiveAssetId(previousAssetId);
+      }
+      setError(
+        caught instanceof ApiError
+          ? caught.message
+          : "Unable to save the selected asset for this conversation.",
+      );
+    } finally {
+      setSavingAssetContext(false);
+    }
+  }
 
   async function handleNewConversation() {
     if (!token) return;
@@ -94,7 +180,11 @@ export function ChatPage() {
       const created = await chatService.createConversation(token);
       setConversations((current) => [created, ...current]);
       setActiveConversation(created);
+      activeConversationIdRef.current = created.id;
+      conversationLoadRef.current += 1;
+      setActiveAssetId(null);
       setMessages([]);
+      setLoadingMessages(false);
     } catch (caught) {
       setError(
         caught instanceof ApiError
@@ -118,6 +208,7 @@ export function ChatPage() {
         activeConversation.id,
         content,
         token,
+        { active_asset_id: activeAssetId },
       );
       setMessages((current) => [
         ...current,
@@ -156,8 +247,27 @@ export function ChatPage() {
 
   return (
     <div className="flex h-[calc(100vh-66px)] min-h-[560px] flex-col">
+      <div className="flex items-center justify-end border-b border-cyber-border bg-cyber-panel/40 px-4 py-3">
+        <label className="flex items-center gap-2 text-xs text-cyber-muted">
+          <span className="hidden sm:inline">Active asset</span>
+          <select
+            aria-label="Active investigation asset"
+            value={activeAssetId ?? ""}
+            onChange={(event) =>
+              void handleAssetChange(event.target.value ? Number(event.target.value) : null)
+            }
+            disabled={!activeConversation || savingAssetContext}
+            className="max-w-56 rounded-lg border border-cyber-border bg-cyber-panel px-3 py-2 text-xs text-slate-100 outline-none focus:border-cyber-cyan/60"
+          >
+            <option value="">No asset selected</option>
+            {assets.map((asset) => (
+              <option key={asset.id} value={asset.id}>{asset.name}</option>
+            ))}
+          </select>
+        </label>
+      </div>
       <div className="grid min-h-0 flex-1 md:grid-cols-[280px_minmax(0,1fr)]">
-        <aside className="flex max-h-56 flex-col border-b border-cyber-border bg-[#111523]/80 md:max-h-none md:border-b-0 md:border-r">
+        <aside className="flex max-h-56 flex-col border-b border-cyber-border bg-cyber-panel/60 md:max-h-none md:border-b-0 md:border-r">
           <div className="flex items-center justify-between px-4 py-4">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyber-muted">
               Conversations
@@ -165,7 +275,7 @@ export function ChatPage() {
             <button
               type="button"
               onClick={handleNewConversation}
-              className="rounded-lg bg-violet-400/10 px-3 py-2 text-xs font-semibold text-violet-200 transition hover:bg-cyan-400/20"
+              className="rounded-lg bg-cyan-400/10 px-3 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20"
             >
               + New chat
             </button>
@@ -184,7 +294,7 @@ export function ChatPage() {
                   type="button"
                   key={conversation.id}
                   onClick={() => void openConversation(conversation)}
-                  className={`w-full rounded-xl px-3 py-3 text-left transition ${activeConversation?.id === conversation.id ? "bg-violet-400/10 text-violet-100" : "text-slate-400 hover:bg-white/5 hover:text-slate-100"}`}
+                  className={`w-full rounded-xl px-3 py-3 text-left transition ${activeConversation?.id === conversation.id ? "bg-cyan-400/10 text-cyan-100" : "text-slate-400 hover:bg-white/5 hover:text-slate-100"}`}
                 >
                   <span className="block truncate text-sm font-medium">
                     {conversation.title}
@@ -208,7 +318,7 @@ export function ChatPage() {
           <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8">
             {!activeConversation ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
-                <div className="grid size-14 place-items-center rounded-2xl border border-cyber-border bg-[#111523] text-2xl text-violet-300">
+                <div className="grid size-14 place-items-center rounded-2xl border border-cyber-border bg-cyber-panel text-2xl text-cyber-cyan">
                   ✦
                 </div>
                 <h2 className="mt-5 text-lg font-semibold">Start a security investigation</h2>
@@ -219,7 +329,7 @@ export function ChatPage() {
                 <button
                   type="button"
                   onClick={handleNewConversation}
-                  className="mt-5 rounded-xl bg-violet-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-violet-300"
+                  className="mt-5 rounded-xl bg-cyber-cyan px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-cyan-200"
                 >
                   Create conversation
                 </button>
@@ -243,12 +353,12 @@ export function ChatPage() {
                     className={`flex gap-3 ${message.sender === "user" ? "flex-row-reverse" : "flex-row"}`}
                   >
                     <div
-                      className={`grid size-8 shrink-0 place-items-center rounded-xl text-xs font-bold ${message.sender === "user" ? "bg-slate-700 text-slate-100" : "bg-violet-400/10 text-violet-300"}`}
+                      className={`grid size-8 shrink-0 place-items-center rounded-xl text-xs font-bold ${message.sender === "user" ? "bg-slate-700 text-slate-100" : "bg-cyan-400/10 text-cyber-cyan"}`}
                     >
                       {message.sender === "user" ? "U" : "AI"}
                     </div>
                     <div
-                      className={`max-w-[85%] rounded-2xl px-4 py-3 ${message.sender === "user" ? "bg-violet-400/10 text-violet-50" : "border border-cyber-border bg-[#111523] text-slate-200"}`}
+                      className={`max-w-[85%] rounded-2xl px-4 py-3 ${message.sender === "user" ? "bg-cyan-400/10 text-cyan-50" : "border border-cyber-border bg-cyber-panel text-slate-200"}`}
                     >
                       <p className="whitespace-pre-wrap text-sm leading-6">
                         {message.content}
@@ -266,7 +376,7 @@ export function ChatPage() {
                     className="flex items-center gap-3 text-xs text-cyber-muted"
                     role="status"
                   >
-                    <span className="size-2 animate-pulse rounded-full bg-violet-500" />
+                    <span className="size-2 animate-pulse rounded-full bg-cyber-cyan" />
                     CyberPulse is analyzing your message...
                   </div>
                 )}
@@ -277,9 +387,9 @@ export function ChatPage() {
 
           <form
             onSubmit={handleSubmit}
-            className="border-t border-cyber-border bg-[#111523]/80 px-4 py-4 sm:px-8"
+            className="border-t border-cyber-border bg-cyber-panel/60 px-4 py-4 sm:px-8"
           >
-            <div className="mx-auto flex max-w-3xl items-end gap-3 rounded-2xl border border-cyber-border bg-[#080a11] p-2 focus-within:border-violet-400/60">
+            <div className="mx-auto flex max-w-3xl items-end gap-3 rounded-2xl border border-cyber-border bg-cyber-canvas p-2 focus-within:border-cyber-cyan/60">
               <textarea
                 rows={1}
                 value={draft}
@@ -301,7 +411,7 @@ export function ChatPage() {
               <button
                 type="submit"
                 disabled={!activeConversation || !draft.trim() || sending}
-                className="mb-1 rounded-xl bg-violet-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-violet-300 disabled:cursor-not-allowed disabled:opacity-40"
+                className="mb-1 rounded-xl bg-cyber-cyan px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {sending ? "..." : "Send"}
               </button>

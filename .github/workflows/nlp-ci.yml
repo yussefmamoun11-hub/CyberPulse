@@ -1,0 +1,69 @@
+name: NLP CI
+
+on:
+  push:
+    branches:
+      - main
+      - integration/cyberpulse-unified
+      - yussef/nlp-engineering
+      - yussef/day2-nlp
+      - yussef/day3-nlp
+      - basel/day3-platform
+    paths:
+      - "nlp_engine/**"
+      - "docs/**"
+      - ".github/workflows/nlp-ci.yml"
+  pull_request:
+    branches:
+      - main
+      - integration/cyberpulse-unified
+    paths:
+      - "nlp_engine/**"
+      - "docs/**"
+      - ".github/workflows/nlp-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nlp-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: NLP training, tests, and lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: nlp_engine/requirements.txt
+
+      - name: Install NLP dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r nlp_engine/requirements.txt
+
+      - name: Install spaCy English model
+        run: python -m spacy download en_core_web_sm
+
+      - name: Train reproducible project models
+        run: |
+          python -m nlp_engine.intent.train_domain_v4
+          python -m nlp_engine.intent.train_day2
+          python -m nlp_engine.ner.train_day2
+          python -m nlp_engine.relation_extraction.train_day2
+
+      - name: Compile NLP package
+        run: python -m compileall -q nlp_engine
+
+      - name: Ruff
+        run: ruff check nlp_engine
+
+      - name: Run NLP test suite
+        run: python -m pytest -q nlp_engine/tests

@@ -1,0 +1,68 @@
+{
+  "version": "DOMAIN_V2",
+  "dataset": "CyberPulse cybersecurity vs out-of-domain",
+  "examples": 540,
+  "class_distribution": {
+    "CYBERSECURITY": 270,
+    "OUT_OF_DOMAIN": 270
+  },
+  "split": {
+    "train": 324,
+    "validation": 108,
+    "test": 108
+  },
+  "accuracy": 1.0,
+  "precision_macro": 1.0,
+  "recall_macro": 1.0,
+  "macro_f1": 1.0,
+  "validation_accuracy": 1.0,
+  "per_class": {
+    "CYBERSECURITY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 54.0
+    },
+    "OUT_OF_DOMAIN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 54.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 108.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 108.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      54,
+      0
+    ],
+    [
+      0,
+      54
+    ]
+  ],
+  "class_order": [
+    "CYBERSECURITY",
+    "OUT_OF_DOMAIN"
+  ],
+  "test_set_frozen": true,
+  "test_split_sha256": "5a2219409f047890684d34002fbf0b24bd97a672f70485b5637e52b37a709596",
+  "limitations": [
+    "Project-authored examples; not an independent production benchmark.",
+    "Three phrasings per scenario are related and are not fully independent.",
+    "Class probabilities are not calibrated.",
+    "The frozen test set must not be used for tuning."
+  ]
+}

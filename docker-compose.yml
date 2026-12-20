@@ -29,6 +29,24 @@ services:
       timeout: 3s
       retries: 5
 
+  nlp:
+    build:
+      context: .
+      dockerfile: nlp_engine/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${NLP_PORT:-8001}:8001"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=5)"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
   api:
     build:
       context: ./backend
@@ -43,12 +61,15 @@ services:
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/1
+      RATE_LIMIT_REDIS_URL: redis://redis:6379/2
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
       NVD_API_KEY: ${NVD_API_KEY:-}
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
       THREAT_INTEL_TIMEOUT_SECONDS: ${THREAT_INTEL_TIMEOUT_SECONDS:-20}
-      NLP_SERVICE_URL: ${NLP_SERVICE_URL:-}
+      NLP_SERVICE_URL: http://nlp:8001
       NLP_SERVICE_TIMEOUT_SECONDS: ${NLP_SERVICE_TIMEOUT_SECONDS:-30}
       NLP_SERVICE_INFERENCE_PATH: ${NLP_SERVICE_INFERENCE_PATH:-/api/v1/infer}
+      PROACTIVE_MONITORING_INTERVAL_HOURS: ${PROACTIVE_MONITORING_INTERVAL_HOURS:-6}
     ports:
       - "${API_PORT:-8003}:8000"
     depends_on:
@@ -58,6 +79,7 @@ services:
         condition: service_healthy
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
   celery_worker:
     build:
       context: ./backend
@@ -86,6 +108,33 @@ services:
       CELERY_TASK_RETRY_BACKOFF_MAX_SECONDS: ${CELERY_TASK_RETRY_BACKOFF_MAX_SECONDS:-300}
       NVD_TASK_SOFT_TIME_LIMIT_SECONDS: ${NVD_TASK_SOFT_TIME_LIMIT_SECONDS:-1800}
       NVD_TASK_TIME_LIMIT_SECONDS: ${NVD_TASK_TIME_LIMIT_SECONDS:-1860}
+      PROACTIVE_MONITORING_INTERVAL_HOURS: ${PROACTIVE_MONITORING_INTERVAL_HOURS:-6}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  celery_beat:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    command:
+      - celery
+      - -A
+      - app.tasks.celery_app:celery_app
+      - beat
+      - --loglevel=INFO
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cyberpulse}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/${POSTGRES_DB:-cyberpulse_db}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set in .env}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      PROACTIVE_MONITORING_INTERVAL_HOURS: ${PROACTIVE_MONITORING_INTERVAL_HOURS:-6}
     depends_on:
       db:
         condition: service_healthy

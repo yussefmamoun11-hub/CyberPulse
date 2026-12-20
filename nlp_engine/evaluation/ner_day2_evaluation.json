@@ -1,0 +1,288 @@
+{
+  "model": "en_core_web_sm fine-tuned on project-authored cybersecurity annotations",
+  "base_model": "en_core_web_sm",
+  "examples": 1120,
+  "split": {
+    "train": 700,
+    "validation": 140,
+    "test": 280
+  },
+  "labels": [
+    "ADVISORY",
+    "ASSET",
+    "CVE",
+    "FINDING",
+    "MALWARE",
+    "OPERATING_SYSTEM",
+    "PRODUCT",
+    "SECURITY_CONCEPT",
+    "SOFTWARE",
+    "TECHNOLOGY",
+    "THREAT_ACTOR",
+    "VENDOR",
+    "VERSION",
+    "VULNERABILITY_TYPE"
+  ],
+  "validation_metrics": {
+    "precision_micro": 0.7,
+    "recall_micro": 0.6,
+    "f1_micro": 0.6461538461538462,
+    "per_entity_type": {
+      "ADVISORY": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0
+      },
+      "ASSET": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0
+      },
+      "CVE": {
+        "precision": 0.8571428571428571,
+        "recall": 0.6,
+        "f1": 0.7058823529411764,
+        "tp": 6,
+        "fp": 1,
+        "fn": 4
+      },
+      "FINDING": {
+        "precision": 0.6923076923076923,
+        "recall": 0.9,
+        "f1": 0.7826086956521738,
+        "tp": 9,
+        "fp": 4,
+        "fn": 1
+      },
+      "MALWARE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0
+      },
+      "OPERATING_SYSTEM": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 10,
+        "fn": 10
+      },
+      "PRODUCT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0
+      },
+      "SECURITY_CONCEPT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 10
+      },
+      "SOFTWARE": {
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "f1": 0.9523809523809523,
+        "tp": 10,
+        "fp": 1,
+        "fn": 0
+      },
+      "TECHNOLOGY": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 10,
+        "fn": 10
+      },
+      "THREAT_ACTOR": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 10,
+        "fn": 10
+      },
+      "VENDOR": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526316,
+        "tp": 9,
+        "fp": 0,
+        "fn": 1
+      },
+      "VERSION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0
+      },
+      "VULNERABILITY_TYPE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 10
+      }
+    },
+    "counts": {
+      "tp": 84,
+      "fp": 36,
+      "fn": 56
+    }
+  },
+  "test_metrics": {
+    "precision_micro": 0.5793991416309013,
+    "recall_micro": 0.48214285714285715,
+    "f1_micro": 0.5263157894736843,
+    "per_entity_type": {
+      "ADVISORY": {
+        "precision": 0.8666666666666667,
+        "recall": 0.65,
+        "f1": 0.7428571428571429,
+        "tp": 13,
+        "fp": 2,
+        "fn": 7
+      },
+      "ASSET": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "tp": 20,
+        "fp": 5,
+        "fn": 0
+      },
+      "CVE": {
+        "precision": 0.5,
+        "recall": 0.85,
+        "f1": 0.6296296296296295,
+        "tp": 17,
+        "fp": 17,
+        "fn": 3
+      },
+      "FINDING": {
+        "precision": 0.9090909090909091,
+        "recall": 0.5,
+        "f1": 0.6451612903225806,
+        "tp": 10,
+        "fp": 1,
+        "fn": 10
+      },
+      "MALWARE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 8,
+        "fn": 20
+      },
+      "OPERATING_SYSTEM": {
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.9743589743589743,
+        "tp": 19,
+        "fp": 0,
+        "fn": 1
+      },
+      "PRODUCT": {
+        "precision": 0.5652173913043478,
+        "recall": 0.65,
+        "f1": 0.6046511627906976,
+        "tp": 13,
+        "fp": 10,
+        "fn": 7
+      },
+      "SECURITY_CONCEPT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 20
+      },
+      "SOFTWARE": {
+        "precision": 0.14814814814814814,
+        "recall": 0.2,
+        "f1": 0.1702127659574468,
+        "tp": 4,
+        "fp": 23,
+        "fn": 16
+      },
+      "TECHNOLOGY": {
+        "precision": 0.9090909090909091,
+        "recall": 0.5,
+        "f1": 0.6451612903225806,
+        "tp": 10,
+        "fp": 1,
+        "fn": 10
+      },
+      "THREAT_ACTOR": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 1,
+        "fn": 20
+      },
+      "VENDOR": {
+        "precision": 0.23076923076923078,
+        "recall": 0.45,
+        "f1": 0.3050847457627119,
+        "tp": 9,
+        "fp": 30,
+        "fn": 11
+      },
+      "VERSION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "VULNERABILITY_TYPE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 20
+      }
+    },
+    "counts": {
+      "tp": 135,
+      "fp": 98,
+      "fn": 145
+    }
+  },
+  "limitations": [
+    "Project-authored annotation set is a small development dataset.",
+    "CyberNER was not used because upstream license clearance remains pending.",
+    "Entity confidence exposed to API is a fixed heuristic score, not a calibrated probability.",
+    "Independent external evaluation is required before production use."
+  ],
+  "training_version": "ner-quality-v4",
+  "best_epoch": 19,
+  "validation_best_f1_micro": 0.6461538461538462,
+  "test_set_frozen": true,
+  "test_split_sha256": "16557c9b7e6b729b42b622a1462e8736ff6753763749e4bf978996ab2819b0cb",
+  "test_manifest": "nlp_engine/evaluation/ner_day2_test_manifest.json",
+  "test_split_frozen_at_utc": "2026-12-15T01:33:50.474759+00:00",
+  "evaluation_scope": "held-out entity-value development set; not an external production benchmark"
+}

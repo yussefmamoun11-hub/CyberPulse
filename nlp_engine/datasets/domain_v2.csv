@@ -1,0 +1,541 @@
+text,label,source_intent
+Please investigate and determine: explain why weak session management creates account takeover risks.,CYBERSECURITY,SECURITY_EXPLANATION
+Please investigate and determine: which publicly disclosed flaw affects the installed software component.,CYBERSECURITY,VULNERABILITY_LOOKUP
+Can you help me: summarize the plot of Romeo and Juliet.,OUT_OF_DOMAIN,writing_entertainment
+I would like to know: convert 250 euros to US dollars with a practical example.,OUT_OF_DOMAIN,math_general
+Can you help me: how can I improve wireless coverage in my apartment.,OUT_OF_DOMAIN,general_networking
+"From a cybersecurity perspective, retrieve intelligence about newly observed phishing infrastructure for the affected environment.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+I would like to know: how do I prepare traditional Egyptian koshari with a practical example.,OUT_OF_DOMAIN,food_cooking
+"Within our environment, recommend a secure configuration for the exposed web server in our infrastructure.",CYBERSECURITY,REMEDIATION_REQUEST
+"From a cybersecurity perspective, assess the business impact of a compromised payment service for the affected environment.",CYBERSECURITY,RISK_ASSESSMENT
+Please explain: explain the difference between affect and effect in simple terms.,OUT_OF_DOMAIN,writing_entertainment
+Please investigate and determine: how many critical security events occurred today.,CYBERSECURITY,MONITORING_ALERT_QUERY
+Please explain: what should be included in a sales report in simple terms.,OUT_OF_DOMAIN,finance_business
+Please explain: suggest a simple walking routine in simple terms.,OUT_OF_DOMAIN,health_lifestyle
+Please explain: calculate the monthly payment on a personal loan in simple terms.,OUT_OF_DOMAIN,finance_business
+I would like to know: what foods contain dietary fiber with a practical example.,OUT_OF_DOMAIN,health_lifestyle
+Please investigate and determine: which security bulletin documents the privilege escalation flaw.,CYBERSECURITY,VULNERABILITY_LOOKUP
+I would like to know: how far is Tokyo from Osaka with a practical example.,OUT_OF_DOMAIN,travel_geography
+Can you help me: explain how to reverse a string in Python.,OUT_OF_DOMAIN,general_programming
+"Within our environment, describe why excessive privileges increase the impact of compromise in our infrastructure.",CYBERSECURITY,SECURITY_EXPLANATION
+Can you help me: why do metals expand when heated.,OUT_OF_DOMAIN,science_education
+"From a cybersecurity perspective, which endpoints generated suspicious activity notifications for the affected environment.",CYBERSECURITY,MONITORING_ALERT_QUERY
+Please explain: explain the difference between SSD and HDD storage in simple terms.,OUT_OF_DOMAIN,consumer_technology
+Please explain: explain how to calculate percentage increase in simple terms.,OUT_OF_DOMAIN,math_general
+Please investigate and determine: show the location and business owner of the application server.,CYBERSECURITY,ASSET_INFORMATION
+Please explain: how long is the flight from Cairo to London in simple terms.,OUT_OF_DOMAIN,travel_geography
+Can you help me: why is getting enough sleep important.,OUT_OF_DOMAIN,health_lifestyle
+Please investigate and determine: find recent campaigns associated with credential theft activity.,CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+I would like to know: how do I calculate the volume of a cylinder with a practical example.,OUT_OF_DOMAIN,math_general
+Please explain: how do earthquakes occur beneath the surface in simple terms.,OUT_OF_DOMAIN,science_education
+"From a cybersecurity perspective, show the servers assigned to the payments department for the affected environment.",CYBERSECURITY,ASSET_INFORMATION
+Please explain: how do recursive functions work in simple terms.,OUT_OF_DOMAIN,general_programming
+Please explain: how can I make my computer start faster in simple terms.,OUT_OF_DOMAIN,consumer_technology
+"Within our environment, find malicious domains associated with the reported campaign in our infrastructure.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please investigate and determine: which endpoints generated suspicious activity notifications.,CYBERSECURITY,MONITORING_ALERT_QUERY
+Can you help me: explain the difference between a stack and a queue.,OUT_OF_DOMAIN,general_programming
+"Within our environment, verify that the compromised endpoint has been isolated in our infrastructure.",CYBERSECURITY,VERIFICATION_REQUEST
+"From a cybersecurity perspective, find recent reports describing exploitation activity by this actor for the affected environment.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Can you help me: how can I build a consistent morning routine.,OUT_OF_DOMAIN,health_lifestyle
+Can you help me: suggest ways to organize a weekly team meeting.,OUT_OF_DOMAIN,finance_business
+Please explain: how do I prepare traditional Egyptian koshari in simple terms.,OUT_OF_DOMAIN,food_cooking
+"From a cybersecurity perspective, prepare a recovery procedure after detecting malicious activity for the affected environment.",CYBERSECURITY,REMEDIATION_REQUEST
+Please investigate and determine: find the advisory describing the authentication bypass in the product.,CYBERSECURITY,VULNERABILITY_LOOKUP
+I would like to know: explain how photosynthesis converts sunlight into energy with a practical example.,OUT_OF_DOMAIN,science_education
+"Within our environment, explain why weak session management creates account takeover risks in our infrastructure.",CYBERSECURITY,SECURITY_EXPLANATION
+"Within our environment, how should we safely patch the affected production component in our infrastructure.",CYBERSECURITY,REMEDIATION_REQUEST
+"Within our environment, identify which deployed instances require a version upgrade in our infrastructure.",CYBERSECURITY,VERSION_ANALYSIS
+Please investigate and determine: which machines belong to the customer services environment.,CYBERSECURITY,ASSET_INFORMATION
+I would like to know: how do I transfer photos to an external hard drive with a practical example.,OUT_OF_DOMAIN,consumer_technology
+I would like to know: explain how to reverse a string in Python with a practical example.,OUT_OF_DOMAIN,general_programming
+"Within our environment, list the cloud instances registered under the infrastructure inventory in our infrastructure.",CYBERSECURITY,ASSET_INFORMATION
+I would like to know: explain the basics of mortgage interest with a practical example.,OUT_OF_DOMAIN,finance_business
+Please explain: write a function that sorts a list of integers in simple terms.,OUT_OF_DOMAIN,general_programming
+"From a cybersecurity perspective, which exposed systems create the greatest operational risk for the affected environment.",CYBERSECURITY,RISK_ASSESSMENT
+"Within our environment, find the vulnerability record associated with the affected library in our infrastructure.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Please investigate and determine: describe the security risks of leaving unnecessary services enabled.,CYBERSECURITY,SECURITY_EXPLANATION
+Please investigate and determine: assess whether upgrading this package removes the known exposure.,CYBERSECURITY,VERSION_ANALYSIS
+Please investigate and determine: retrieve recent malware detection notifications.,CYBERSECURITY,MONITORING_ALERT_QUERY
+"From a cybersecurity perspective, find malicious domains associated with the reported campaign for the affected environment.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+"Within our environment, search threat intelligence for infrastructure used by this actor in our infrastructure.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please explain: plan a weekend trip to Alexandria in simple terms.,OUT_OF_DOMAIN,travel_geography
+Please investigate and determine: evaluate the likelihood and impact of unauthorized access.,CYBERSECURITY,RISK_ASSESSMENT
+"Within our environment, provide a safe procedure for rotating compromised credentials in our infrastructure.",CYBERSECURITY,REMEDIATION_REQUEST
+"From a cybersecurity perspective, list monitoring findings that have not been reviewed for the affected environment.",CYBERSECURITY,MONITORING_ALERT_QUERY
+I would like to know: what is the average of twelve eighteen and twenty five with a practical example.,OUT_OF_DOMAIN,math_general
+"Within our environment, confirm whether the security patch was applied successfully in our infrastructure.",CYBERSECURITY,VERIFICATION_REQUEST
+Please explain: recommend a tablet for reading electronic books in simple terms.,OUT_OF_DOMAIN,consumer_technology
+"Within our environment, assess the exposure created by unsupported server software in our infrastructure.",CYBERSECURITY,RISK_ASSESSMENT
+Can you help me: suggest topics for a school science project.,OUT_OF_DOMAIN,writing_entertainment
+Can you help me: write a short poem about the sea.,OUT_OF_DOMAIN,writing_entertainment
+Please explain: how far is Tokyo from Osaka in simple terms.,OUT_OF_DOMAIN,travel_geography
+Can you help me: which countries have the largest populations.,OUT_OF_DOMAIN,travel_geography
+Please investigate and determine: how can we isolate an infected workstation from the network.,CYBERSECURITY,REMEDIATION_REQUEST
+Please explain: show how to read a JSON file in JavaScript in simple terms.,OUT_OF_DOMAIN,general_programming
+Can you help me: create a monthly household budget.,OUT_OF_DOMAIN,finance_business
+Please investigate and determine: check if the current server release is older than the patched version.,CYBERSECURITY,VERSION_ANALYSIS
+Please explain: how can I share files between two home computers in simple terms.,OUT_OF_DOMAIN,general_networking
+Please explain: what causes the northern lights in simple terms.,OUT_OF_DOMAIN,science_education
+"From a cybersecurity perspective, check if the current server release is older than the patched version for the affected environment.",CYBERSECURITY,VERSION_ANALYSIS
+Can you help me: recommend a tablet for reading electronic books.,OUT_OF_DOMAIN,consumer_technology
+"From a cybersecurity perspective, who is responsible for maintaining the production database for the affected environment.",CYBERSECURITY,ASSET_INFORMATION
+Can you help me: how can I share files between two home computers.,OUT_OF_DOMAIN,general_networking
+I would like to know: convert 75 kilograms to pounds with a practical example.,OUT_OF_DOMAIN,math_general
+Can you help me: what causes the seasons to change.,OUT_OF_DOMAIN,science_education
+I would like to know: what spices go well with grilled fish with a practical example.,OUT_OF_DOMAIN,food_cooking
+Please explain: explain the benefits of regular swimming in simple terms.,OUT_OF_DOMAIN,health_lifestyle
+Please investigate and determine: compare the deployed package version with the fixed release.,CYBERSECURITY,VERSION_ANALYSIS
+Please investigate and determine: confirm that the incident containment actions are complete.,CYBERSECURITY,VERIFICATION_REQUEST
+I would like to know: write a SQL query that calculates average revenue with a practical example.,OUT_OF_DOMAIN,general_programming
+Please explain: explain how photosynthesis converts sunlight into energy in simple terms.,OUT_OF_DOMAIN,science_education
+"Within our environment, retrieve the operating system details for the application host in our infrastructure.",CYBERSECURITY,ASSET_INFORMATION
+I would like to know: calculate the monthly payment on a personal loan with a practical example.,OUT_OF_DOMAIN,finance_business
+Can you help me: plan a five day holiday in Rome.,OUT_OF_DOMAIN,travel_geography
+Can you help me: give me a recipe for homemade pizza.,OUT_OF_DOMAIN,food_cooking
+Please explain: what foods contain dietary fiber in simple terms.,OUT_OF_DOMAIN,health_lifestyle
+Please explain: what should I consider when buying wireless headphones in simple terms.,OUT_OF_DOMAIN,consumer_technology
+"From a cybersecurity perspective, recommend steps to contain a compromised application server for the affected environment.",CYBERSECURITY,REMEDIATION_REQUEST
+Please investigate and determine: estimate the risk associated with an externally accessible database.,CYBERSECURITY,RISK_ASSESSMENT
+"From a cybersecurity perspective, find the advisory describing the authentication bypass in the product for the affected environment.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Please explain: what is the average of twelve eighteen and twenty five in simple terms.,OUT_OF_DOMAIN,math_general
+"Within our environment, retrieve technical details about the remote code execution issue in our infrastructure.",CYBERSECURITY,VULNERABILITY_LOOKUP
+"Within our environment, evaluate the likelihood and impact of unauthorized access in our infrastructure.",CYBERSECURITY,RISK_ASSESSMENT
+Can you help me: how much water should an adult drink daily.,OUT_OF_DOMAIN,health_lifestyle
+"Within our environment, display the network addresses associated with the database cluster in our infrastructure.",CYBERSECURITY,ASSET_INFORMATION
+Can you help me: calculate the monthly payment on a personal loan.,OUT_OF_DOMAIN,finance_business
+I would like to know: recommend a tablet for reading electronic books with a practical example.,OUT_OF_DOMAIN,consumer_technology
+"Within our environment, retrieve indicators connected to the intrusion group targeting finance in our infrastructure.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please explain: suggest vegetarian meals for dinner in simple terms.,OUT_OF_DOMAIN,food_cooking
+"From a cybersecurity perspective, retrieve recent malware detection notifications for the affected environment.",CYBERSECURITY,MONITORING_ALERT_QUERY
+I would like to know: explain asynchronous programming with an example with a practical example.,OUT_OF_DOMAIN,general_programming
+I would like to know: what causes the seasons to change with a practical example.,OUT_OF_DOMAIN,science_education
+Please investigate and determine: prepare a recovery procedure after detecting malicious activity.,CYBERSECURITY,REMEDIATION_REQUEST
+I would like to know: convert 3.5 kilometers to meters with a practical example.,OUT_OF_DOMAIN,math_general
+"From a cybersecurity perspective, confirm that the remediation removed the reported weakness for the affected environment.",CYBERSECURITY,VERIFICATION_REQUEST
+"Within our environment, evaluate the consequences of a breach involving customer records in our infrastructure.",CYBERSECURITY,RISK_ASSESSMENT
+Please explain: convert 3.5 kilometers to meters in simple terms.,OUT_OF_DOMAIN,math_general
+"Within our environment, is the application running a release containing the security weakness in our infrastructure.",CYBERSECURITY,VERSION_ANALYSIS
+I would like to know: how do earthquakes occur beneath the surface with a practical example.,OUT_OF_DOMAIN,science_education
+Please investigate and determine: retrieve the operating system details for the application host.,CYBERSECURITY,ASSET_INFORMATION
+"Within our environment, check if the affected package is no longer installed in our infrastructure.",CYBERSECURITY,VERIFICATION_REQUEST
+I would like to know: recommend books about historical fiction with a practical example.,OUT_OF_DOMAIN,writing_entertainment
+Can you help me: explain the difference between SSD and HDD storage.,OUT_OF_DOMAIN,consumer_technology
+Please explain: explain the difference between mean and median in simple terms.,OUT_OF_DOMAIN,math_general
+Please explain: how can I build a consistent morning routine in simple terms.,OUT_OF_DOMAIN,health_lifestyle
+"Within our environment, provide steps to remove the vulnerable package from our systems in our infrastructure.",CYBERSECURITY,REMEDIATION_REQUEST
+"Within our environment, which exposed systems create the greatest operational risk in our infrastructure.",CYBERSECURITY,RISK_ASSESSMENT
+Please explain: recommend museums to visit in Paris in simple terms.,OUT_OF_DOMAIN,travel_geography
+Please explain: how much water should an adult drink daily in simple terms.,OUT_OF_DOMAIN,health_lifestyle
+"Within our environment, search for known weaknesses affecting the deployed database version in our infrastructure.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Can you help me: what is the best time to visit Switzerland.,OUT_OF_DOMAIN,travel_geography
+I would like to know: suggest vegetarian meals for dinner with a practical example.,OUT_OF_DOMAIN,food_cooking
+I would like to know: suggest topics for a school science project with a practical example.,OUT_OF_DOMAIN,writing_entertainment
+"From a cybersecurity perspective, how can an attacker exploit an insecure direct object reference for the affected environment.",CYBERSECURITY,SECURITY_EXPLANATION
+"From a cybersecurity perspective, explain how credential stuffing attacks affect online services for the affected environment.",CYBERSECURITY,SECURITY_EXPLANATION
+"Within our environment, describe how lateral movement occurs inside a compromised network in our infrastructure.",CYBERSECURITY,SECURITY_EXPLANATION
+"Within our environment, show alerts related to unusual outbound network traffic in our infrastructure.",CYBERSECURITY,MONITORING_ALERT_QUERY
+I would like to know: how can I build a consistent morning routine with a practical example.,OUT_OF_DOMAIN,health_lifestyle
+"From a cybersecurity perspective, list unresolved incidents detected by monitoring rules for the affected environment.",CYBERSECURITY,MONITORING_ALERT_QUERY
+Please explain: explain how sourdough bread is made in simple terms.,OUT_OF_DOMAIN,food_cooking
+"From a cybersecurity perspective, display security events grouped by severity for the affected environment.",CYBERSECURITY,MONITORING_ALERT_QUERY
+Please explain: suggest topics for a school science project in simple terms.,OUT_OF_DOMAIN,writing_entertainment
+Can you help me: explain the Pythagorean theorem.,OUT_OF_DOMAIN,math_general
+I would like to know: how can a small business improve customer retention with a practical example.,OUT_OF_DOMAIN,finance_business
+"From a cybersecurity perspective, retrieve technical details about the remote code execution issue for the affected environment.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Please explain: explain how compound interest is calculated in simple terms.,OUT_OF_DOMAIN,finance_business
+"From a cybersecurity perspective, compare the deployed package version with the fixed release for the affected environment.",CYBERSECURITY,VERSION_ANALYSIS
+I would like to know: what affects the speed of a home broadband connection with a practical example.,OUT_OF_DOMAIN,general_networking
+"Within our environment, retrieve the installed software inventory for the production server in our infrastructure.",CYBERSECURITY,ASSET_INFORMATION
+Can you help me: explain how sound travels through the atmosphere.,OUT_OF_DOMAIN,science_education
+Can you help me: which processor is better for video editing.,OUT_OF_DOMAIN,consumer_technology
+I would like to know: how should I store fresh strawberries with a practical example.,OUT_OF_DOMAIN,food_cooking
+"From a cybersecurity perspective, identify which deployed instances require a version upgrade for the affected environment.",CYBERSECURITY,VERSION_ANALYSIS
+"Within our environment, which machines belong to the customer services environment in our infrastructure.",CYBERSECURITY,ASSET_INFORMATION
+Please explain: how do I cook rice without making it sticky in simple terms.,OUT_OF_DOMAIN,food_cooking
+I would like to know: explain the difference between a router and a modem with a practical example.,OUT_OF_DOMAIN,general_networking
+Please explain: how do I transfer photos to an external hard drive in simple terms.,OUT_OF_DOMAIN,consumer_technology
+I would like to know: how can I improve wireless coverage in my apartment with a practical example.,OUT_OF_DOMAIN,general_networking
+I would like to know: how do I connect a printer to a wireless network with a practical example.,OUT_OF_DOMAIN,general_networking
+I would like to know: explain the difference between mass and weight with a practical example.,OUT_OF_DOMAIN,science_education
+Please explain: how does natural selection affect populations in simple terms.,OUT_OF_DOMAIN,science_education
+Please explain: explain the difference between a stack and a queue in simple terms.,OUT_OF_DOMAIN,general_programming
+Please explain: explain the difference between a router and a modem in simple terms.,OUT_OF_DOMAIN,general_networking
+I would like to know: what is the difference between fiber and cable internet with a practical example.,OUT_OF_DOMAIN,general_networking
+"Within our environment, identify the security weakness affecting the exposed web application in our infrastructure.",CYBERSECURITY,VULNERABILITY_LOOKUP
+"From a cybersecurity perspective, determine which published security issue matches this software behavior for the affected environment.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Please explain: how can I improve wireless coverage in my apartment in simple terms.,OUT_OF_DOMAIN,general_networking
+"From a cybersecurity perspective, describe why excessive privileges increase the impact of compromise for the affected environment.",CYBERSECURITY,SECURITY_EXPLANATION
+I would like to know: explain how Bluetooth pairing works with a practical example.,OUT_OF_DOMAIN,general_networking
+I would like to know: what should I consider when buying wireless headphones with a practical example.,OUT_OF_DOMAIN,consumer_technology
+I would like to know: describe the process of cellular respiration with a practical example.,OUT_OF_DOMAIN,science_education
+"From a cybersecurity perspective, verify that unauthorized access has been blocked for the affected environment.",CYBERSECURITY,VERIFICATION_REQUEST
+"From a cybersecurity perspective, which endpoints are assigned to the engineering department for the affected environment.",CYBERSECURITY,ASSET_INFORMATION
+Please explain: explain the difference between mass and weight in simple terms.,OUT_OF_DOMAIN,science_education
+I would like to know: what is the best time to visit Switzerland with a practical example.,OUT_OF_DOMAIN,travel_geography
+Can you help me: plan a weekend trip to Alexandria.,OUT_OF_DOMAIN,travel_geography
+"From a cybersecurity perspective, evaluate the consequences of a breach involving customer records for the affected environment.",CYBERSECURITY,RISK_ASSESSMENT
+"Within our environment, search for indicators associated with the malware family in our infrastructure.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+"From a cybersecurity perspective, verify that the compromised endpoint has been isolated for the affected environment.",CYBERSECURITY,VERIFICATION_REQUEST
+Please investigate and determine: display the network addresses associated with the database cluster.,CYBERSECURITY,ASSET_INFORMATION
+Please investigate and determine: retrieve references describing the information disclosure vulnerability.,CYBERSECURITY,VULNERABILITY_LOOKUP
+"From a cybersecurity perspective, retrieve references describing the information disclosure vulnerability for the affected environment.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Can you help me: describe the process of cellular respiration.,OUT_OF_DOMAIN,science_education
+Please investigate and determine: show newly generated alerts requiring analyst attention.,CYBERSECURITY,MONITORING_ALERT_QUERY
+"Within our environment, verify that unauthorized access has been blocked in our infrastructure.",CYBERSECURITY,VERIFICATION_REQUEST
+"Within our environment, determine which published security issue matches this software behavior in our infrastructure.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Please investigate and determine: has the application passed its post-remediation security checks.,CYBERSECURITY,VERIFICATION_REQUEST
+Please explain: plan a five day holiday in Rome in simple terms.,OUT_OF_DOMAIN,travel_geography
+"From a cybersecurity perspective, is the application running a release containing the security weakness for the affected environment.",CYBERSECURITY,VERSION_ANALYSIS
+Please investigate and determine: determine whether the installed release is affected by the reported flaw.,CYBERSECURITY,VERSION_ANALYSIS
+Please explain: explain how sound travels through the atmosphere in simple terms.,OUT_OF_DOMAIN,science_education
+Please investigate and determine: check whether malicious indicators remain on the workstation.,CYBERSECURITY,VERIFICATION_REQUEST
+I would like to know: write a function that sorts a list of integers with a practical example.,OUT_OF_DOMAIN,general_programming
+Please explain: how does inflation affect purchasing power in simple terms.,OUT_OF_DOMAIN,finance_business
+Please explain: how can I maintain good posture while sitting in simple terms.,OUT_OF_DOMAIN,health_lifestyle
+"From a cybersecurity perspective, which adversary techniques are linked to this espionage campaign for the affected environment.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please explain: write a SQL query that calculates average revenue in simple terms.,OUT_OF_DOMAIN,general_programming
+Please explain: how can a small business improve customer retention in simple terms.,OUT_OF_DOMAIN,finance_business
+Please investigate and determine: what makes an exposed service attractive to an attacker.,CYBERSECURITY,SECURITY_EXPLANATION
+"From a cybersecurity perspective, retrieve the installed software inventory for the production server for the affected environment.",CYBERSECURITY,ASSET_INFORMATION
+Can you help me: explain how Bluetooth pairing works.,OUT_OF_DOMAIN,general_networking
+Can you help me: what currency is used in South Korea.,OUT_OF_DOMAIN,travel_geography
+Can you help me: explain the benefits of regular swimming.,OUT_OF_DOMAIN,health_lifestyle
+Can you help me: write a function that sorts a list of integers.,OUT_OF_DOMAIN,general_programming
+Please investigate and determine: suggest controls to prevent unauthorized access to this service.,CYBERSECURITY,REMEDIATION_REQUEST
+"From a cybersecurity perspective, show the location and business owner of the application server for the affected environment.",CYBERSECURITY,ASSET_INFORMATION
+Can you help me: how does natural selection affect populations.,OUT_OF_DOMAIN,science_education
+"Within our environment, check whether the vulnerable release has been replaced in our infrastructure.",CYBERSECURITY,VERIFICATION_REQUEST
+Please explain: describe the process of cellular respiration in simple terms.,OUT_OF_DOMAIN,science_education
+Please explain: compare OLED and LCD television displays in simple terms.,OUT_OF_DOMAIN,consumer_technology
+"From a cybersecurity perspective, estimate the likelihood of exploitation for this internet facing host for the affected environment.",CYBERSECURITY,RISK_ASSESSMENT
+Please explain: summarize the plot of Romeo and Juliet in simple terms.,OUT_OF_DOMAIN,writing_entertainment
+Can you help me: write a SQL query that calculates average revenue.,OUT_OF_DOMAIN,general_programming
+"Within our environment, recommend steps to contain a compromised application server in our infrastructure.",CYBERSECURITY,REMEDIATION_REQUEST
+Can you help me: explain the difference between mass and weight.,OUT_OF_DOMAIN,science_education
+Please investigate and determine: how should we safely patch the affected production component.,CYBERSECURITY,REMEDIATION_REQUEST
+I would like to know: plan a five day holiday in Rome with a practical example.,OUT_OF_DOMAIN,travel_geography
+Please explain: why does my phone battery drain so quickly in simple terms.,OUT_OF_DOMAIN,consumer_technology
+"From a cybersecurity perspective, which machines belong to the customer services environment for the affected environment.",CYBERSECURITY,ASSET_INFORMATION
+I would like to know: explain how to calculate percentage increase with a practical example.,OUT_OF_DOMAIN,math_general
+"From a cybersecurity perspective, display the network addresses associated with the database cluster for the affected environment.",CYBERSECURITY,ASSET_INFORMATION
+I would like to know: write a polite email requesting a meeting change with a practical example.,OUT_OF_DOMAIN,writing_entertainment
+Please explain: convert 75 kilograms to pounds in simple terms.,OUT_OF_DOMAIN,math_general
+I would like to know: explain the difference between a stack and a queue with a practical example.,OUT_OF_DOMAIN,general_programming
+"Within our environment, which publicly disclosed flaw affects the installed software component in our infrastructure.",CYBERSECURITY,VULNERABILITY_LOOKUP
+"From a cybersecurity perspective, describe how lateral movement occurs inside a compromised network for the affected environment.",CYBERSECURITY,SECURITY_EXPLANATION
+Please investigate and determine: describe how lateral movement occurs inside a compromised network.,CYBERSECURITY,SECURITY_EXPLANATION
+Please investigate and determine: verify that the compromised endpoint has been isolated.,CYBERSECURITY,VERIFICATION_REQUEST
+Please investigate and determine: which exposed systems create the greatest operational risk.,CYBERSECURITY,RISK_ASSESSMENT
+"Within our environment, prioritize infrastructure weaknesses based on business criticality in our infrastructure.",CYBERSECURITY,RISK_ASSESSMENT
+Can you help me: recommend movies similar to Interstellar.,OUT_OF_DOMAIN,writing_entertainment
+Can you help me: how do I cook rice without making it sticky.,OUT_OF_DOMAIN,food_cooking
+"Within our environment, explain the security implications of trusting unsigned software in our infrastructure.",CYBERSECURITY,SECURITY_EXPLANATION
+"Within our environment, list unresolved incidents detected by monitoring rules in our infrastructure.",CYBERSECURITY,MONITORING_ALERT_QUERY
+"Within our environment, suggest controls to prevent unauthorized access to this service in our infrastructure.",CYBERSECURITY,REMEDIATION_REQUEST
+Please investigate and determine: determine the potential impact of compromise on production systems.,CYBERSECURITY,RISK_ASSESSMENT
+"Within our environment, look up the weakness reported in the application's dependencies in our infrastructure.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Please investigate and determine: display security events grouped by severity.,CYBERSECURITY,MONITORING_ALERT_QUERY
+"From a cybersecurity perspective, determine whether the installed release is affected by the reported flaw for the affected environment.",CYBERSECURITY,VERSION_ANALYSIS
+Please investigate and determine: prioritize infrastructure weaknesses based on business criticality.,CYBERSECURITY,RISK_ASSESSMENT
+"From a cybersecurity perspective, how many critical security events occurred today for the affected environment.",CYBERSECURITY,MONITORING_ALERT_QUERY
+Can you help me: suggest easy desserts for beginners.,OUT_OF_DOMAIN,food_cooking
+I would like to know: explain the difference between affect and effect with a practical example.,OUT_OF_DOMAIN,writing_entertainment
+Please explain: why is getting enough sleep important in simple terms.,OUT_OF_DOMAIN,health_lifestyle
+I would like to know: why does my home internet connection disconnect with a practical example.,OUT_OF_DOMAIN,general_networking
+Can you help me: how far is Tokyo from Osaka.,OUT_OF_DOMAIN,travel_geography
+I would like to know: suggest a simple walking routine with a practical example.,OUT_OF_DOMAIN,health_lifestyle
+"Within our environment, estimate the risk associated with an externally accessible database in our infrastructure.",CYBERSECURITY,RISK_ASSESSMENT
+I would like to know: how much water should an adult drink daily with a practical example.,OUT_OF_DOMAIN,health_lifestyle
+Please investigate and determine: search for known weaknesses affecting the deployed database version.,CYBERSECURITY,VULNERABILITY_LOOKUP
+Please explain: what affects the speed of a home broadband connection in simple terms.,OUT_OF_DOMAIN,general_networking
+Can you help me: how do I calculate the volume of a cylinder.,OUT_OF_DOMAIN,math_general
+Can you help me: show how to read a JSON file in JavaScript.,OUT_OF_DOMAIN,general_programming
+Can you help me: explain how photosynthesis converts sunlight into energy.,OUT_OF_DOMAIN,science_education
+Please investigate and determine: explain how attackers abuse exposed administrative interfaces.,CYBERSECURITY,SECURITY_EXPLANATION
+"Within our environment, compare the installed runtime against the security advisory requirements in our infrastructure.",CYBERSECURITY,VERSION_ANALYSIS
+Can you help me: what foods contain dietary fiber.,OUT_OF_DOMAIN,health_lifestyle
+"Within our environment, which production systems generated new security alerts in our infrastructure.",CYBERSECURITY,MONITORING_ALERT_QUERY
+Please investigate and determine: determine whether the installed library includes the vendor fix.,CYBERSECURITY,VERSION_ANALYSIS
+Please explain: how do I calculate the volume of a cylinder in simple terms.,OUT_OF_DOMAIN,math_general
+"Within our environment, display security events grouped by severity in our infrastructure.",CYBERSECURITY,MONITORING_ALERT_QUERY
+Can you help me: suggest vegetarian meals for dinner.,OUT_OF_DOMAIN,food_cooking
+"From a cybersecurity perspective, search for known weaknesses affecting the deployed database version for the affected environment.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Please investigate and determine: list monitoring findings that have not been reviewed.,CYBERSECURITY,MONITORING_ALERT_QUERY
+"Within our environment, determine whether the installed library includes the vendor fix in our infrastructure.",CYBERSECURITY,VERSION_ANALYSIS
+"From a cybersecurity perspective, retrieve the operating system details for the application host for the affected environment.",CYBERSECURITY,ASSET_INFORMATION
+I would like to know: create a monthly household budget with a practical example.,OUT_OF_DOMAIN,finance_business
+Please investigate and determine: find the vulnerability record associated with the affected library.,CYBERSECURITY,VULNERABILITY_LOOKUP
+I would like to know: how long should I boil an egg with a practical example.,OUT_OF_DOMAIN,food_cooking
+Please investigate and determine: assess the exposure created by unsupported server software.,CYBERSECURITY,RISK_ASSESSMENT
+I would like to know: what are common causes of seasonal allergies with a practical example.,OUT_OF_DOMAIN,health_lifestyle
+Please investigate and determine: verify that unauthorized access has been blocked.,CYBERSECURITY,VERIFICATION_REQUEST
+Can you help me: explain the difference between mean and median.,OUT_OF_DOMAIN,math_general
+Please investigate and determine: determine whether the exposed service is now secured.,CYBERSECURITY,VERIFICATION_REQUEST
+Please explain: explain how Bluetooth pairing works in simple terms.,OUT_OF_DOMAIN,general_networking
+I would like to know: which laptop is suitable for university coursework with a practical example.,OUT_OF_DOMAIN,consumer_technology
+Can you help me: what should I consider when buying wireless headphones.,OUT_OF_DOMAIN,consumer_technology
+"From a cybersecurity perspective, look up the weakness reported in the application's dependencies for the affected environment.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Can you help me: explain the difference between a router and a modem.,OUT_OF_DOMAIN,general_networking
+"From a cybersecurity perspective, list the cloud instances registered under the infrastructure inventory for the affected environment.",CYBERSECURITY,ASSET_INFORMATION
+"From a cybersecurity perspective, check if the affected package is no longer installed for the affected environment.",CYBERSECURITY,VERIFICATION_REQUEST
+Can you help me: calculate the area of a circle with radius five.,OUT_OF_DOMAIN,math_general
+"Within our environment, who is responsible for maintaining the production database in our infrastructure.",CYBERSECURITY,ASSET_INFORMATION
+I would like to know: show how to read a JSON file in JavaScript with a practical example.,OUT_OF_DOMAIN,general_programming
+"Within our environment, which adversary techniques are linked to this espionage campaign in our infrastructure.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+I would like to know: suggest beaches to visit in Greece with a practical example.,OUT_OF_DOMAIN,travel_geography
+Please investigate and determine: find recent reports describing exploitation activity by this actor.,CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please investigate and determine: recommend a secure configuration for the exposed web server.,CYBERSECURITY,REMEDIATION_REQUEST
+I would like to know: how does inflation affect purchasing power with a practical example.,OUT_OF_DOMAIN,finance_business
+Please investigate and determine: check whether this software build falls within the vulnerable range.,CYBERSECURITY,VERSION_ANALYSIS
+Can you help me: how do recursive functions work.,OUT_OF_DOMAIN,general_programming
+Can you help me: convert 75 kilograms to pounds.,OUT_OF_DOMAIN,math_general
+Please explain: how long should I boil an egg in simple terms.,OUT_OF_DOMAIN,food_cooking
+Please investigate and determine: provide a safe procedure for rotating compromised credentials.,CYBERSECURITY,REMEDIATION_REQUEST
+Please explain: explain the rules of basketball in simple terms.,OUT_OF_DOMAIN,writing_entertainment
+Please investigate and determine: determine which published security issue matches this software behavior.,CYBERSECURITY,VULNERABILITY_LOOKUP
+Please explain: what are common causes of seasonal allergies in simple terms.,OUT_OF_DOMAIN,health_lifestyle
+"From a cybersecurity perspective, evaluate the likelihood and impact of unauthorized access for the affected environment.",CYBERSECURITY,RISK_ASSESSMENT
+Please explain: write a polite email requesting a meeting change in simple terms.,OUT_OF_DOMAIN,writing_entertainment
+Can you help me: compare OLED and LCD television displays.,OUT_OF_DOMAIN,consumer_technology
+"From a cybersecurity perspective, compare the installed runtime against the security advisory requirements for the affected environment.",CYBERSECURITY,VERSION_ANALYSIS
+Please explain: create a basic calculator in C sharp in simple terms.,OUT_OF_DOMAIN,general_programming
+"Within our environment, retrieve recent authentication failure alerts in our infrastructure.",CYBERSECURITY,MONITORING_ALERT_QUERY
+"From a cybersecurity perspective, find the owner of the workstation used by the finance team for the affected environment.",CYBERSECURITY,ASSET_INFORMATION
+Please explain: why do metals expand when heated in simple terms.,OUT_OF_DOMAIN,science_education
+Please investigate and determine: identify the security weakness affecting the exposed web application.,CYBERSECURITY,VULNERABILITY_LOOKUP
+"From a cybersecurity perspective, provide a safe procedure for rotating compromised credentials for the affected environment.",CYBERSECURITY,REMEDIATION_REQUEST
+I would like to know: why is getting enough sleep important with a practical example.,OUT_OF_DOMAIN,health_lifestyle
+Please explain: suggest ways to organize a weekly team meeting in simple terms.,OUT_OF_DOMAIN,finance_business
+Please explain: convert 250 euros to US dollars in simple terms.,OUT_OF_DOMAIN,math_general
+I would like to know: what causes the northern lights with a practical example.,OUT_OF_DOMAIN,science_education
+Please explain: recommend books about historical fiction in simple terms.,OUT_OF_DOMAIN,writing_entertainment
+"Within our environment, check whether this software build falls within the vulnerable range in our infrastructure.",CYBERSECURITY,VERSION_ANALYSIS
+"Within our environment, find recent reports describing exploitation activity by this actor in our infrastructure.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please investigate and determine: show the servers assigned to the payments department.,CYBERSECURITY,ASSET_INFORMATION
+"Within our environment, assess whether upgrading this package removes the known exposure in our infrastructure.",CYBERSECURITY,VERSION_ANALYSIS
+I would like to know: explain how compound interest is calculated with a practical example.,OUT_OF_DOMAIN,finance_business
+I would like to know: compare OLED and LCD television displays with a practical example.,OUT_OF_DOMAIN,consumer_technology
+"From a cybersecurity perspective, explain how attackers abuse exposed administrative interfaces for the affected environment.",CYBERSECURITY,SECURITY_EXPLANATION
+Please explain: give me a recipe for homemade pizza in simple terms.,OUT_OF_DOMAIN,food_cooking
+Can you help me: why does my phone battery drain so quickly.,OUT_OF_DOMAIN,consumer_technology
+Can you help me: how does inflation affect purchasing power.,OUT_OF_DOMAIN,finance_business
+Can you help me: how can I center an element using CSS.,OUT_OF_DOMAIN,general_programming
+"From a cybersecurity perspective, assess the exposure created by unsupported server software for the affected environment.",CYBERSECURITY,RISK_ASSESSMENT
+Please explain: calculate the area of a circle with radius five in simple terms.,OUT_OF_DOMAIN,math_general
+Can you help me: what is the difference between revenue and profit.,OUT_OF_DOMAIN,finance_business
+"Within our environment, which findings pose the highest risk to sensitive business data in our infrastructure.",CYBERSECURITY,RISK_ASSESSMENT
+Please investigate and determine: explain how credential stuffing attacks affect online services.,CYBERSECURITY,SECURITY_EXPLANATION
+Please investigate and determine: check whether the vulnerable release has been replaced.,CYBERSECURITY,VERIFICATION_REQUEST
+Please investigate and determine: recommend steps to contain a compromised application server.,CYBERSECURITY,REMEDIATION_REQUEST
+Please investigate and determine: list unresolved incidents detected by monitoring rules.,CYBERSECURITY,MONITORING_ALERT_QUERY
+"Within our environment, summarize recent activity attributed to the ransomware operation in our infrastructure.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+"From a cybersecurity perspective, check whether malicious indicators remain on the workstation for the affected environment.",CYBERSECURITY,VERIFICATION_REQUEST
+"Within our environment, describe the security risks of leaving unnecessary services enabled in our infrastructure.",CYBERSECURITY,SECURITY_EXPLANATION
+Please investigate and determine: explain the security implications of trusting unsigned software.,CYBERSECURITY,SECURITY_EXPLANATION
+I would like to know: recommend museums to visit in Paris with a practical example.,OUT_OF_DOMAIN,travel_geography
+"From a cybersecurity perspective, estimate the risk associated with an externally accessible database for the affected environment.",CYBERSECURITY,RISK_ASSESSMENT
+"From a cybersecurity perspective, determine whether the exposed service is now secured for the affected environment.",CYBERSECURITY,VERIFICATION_REQUEST
+I would like to know: suggest a beginner stretching routine with a practical example.,OUT_OF_DOMAIN,health_lifestyle
+I would like to know: how can I maintain good posture while sitting with a practical example.,OUT_OF_DOMAIN,health_lifestyle
+"From a cybersecurity perspective, which publicly disclosed flaw affects the installed software component for the affected environment.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Can you help me: what affects the speed of a home broadband connection.,OUT_OF_DOMAIN,general_networking
+Please investigate and determine: identify which deployed instances require a version upgrade.,CYBERSECURITY,VERSION_ANALYSIS
+Please explain: explain asynchronous programming with an example in simple terms.,OUT_OF_DOMAIN,general_programming
+I would like to know: recommend movies similar to Interstellar with a practical example.,OUT_OF_DOMAIN,writing_entertainment
+"Within our environment, has the application passed its post-remediation security checks in our infrastructure.",CYBERSECURITY,VERIFICATION_REQUEST
+"Within our environment, which hosts are running an affected version of the component in our infrastructure.",CYBERSECURITY,VERSION_ANALYSIS
+Please investigate and determine: confirm whether the security patch was applied successfully.,CYBERSECURITY,VERIFICATION_REQUEST
+Please explain: how can I center an element using CSS in simple terms.,OUT_OF_DOMAIN,general_programming
+Can you help me: write a polite email requesting a meeting change.,OUT_OF_DOMAIN,writing_entertainment
+"From a cybersecurity perspective, assess whether upgrading this package removes the known exposure for the affected environment.",CYBERSECURITY,VERSION_ANALYSIS
+Please investigate and determine: who is responsible for maintaining the production database.,CYBERSECURITY,ASSET_INFORMATION
+Can you help me: explain the basics of mortgage interest.,OUT_OF_DOMAIN,finance_business
+"Within our environment, what makes an exposed service attractive to an attacker in our infrastructure.",CYBERSECURITY,SECURITY_EXPLANATION
+I would like to know: why does my phone battery drain so quickly with a practical example.,OUT_OF_DOMAIN,consumer_technology
+Can you help me: explain how sourdough bread is made.,OUT_OF_DOMAIN,food_cooking
+Please investigate and determine: assess the business impact of a compromised payment service.,CYBERSECURITY,RISK_ASSESSMENT
+Please explain: write a short poem about the sea in simple terms.,OUT_OF_DOMAIN,writing_entertainment
+Please investigate and determine: check if the affected package is no longer installed.,CYBERSECURITY,VERIFICATION_REQUEST
+Can you help me: what is the average of twelve eighteen and twenty five.,OUT_OF_DOMAIN,math_general
+"Within our environment, prepare a recovery procedure after detecting malicious activity in our infrastructure.",CYBERSECURITY,REMEDIATION_REQUEST
+"From a cybersecurity perspective, how can we isolate an infected workstation from the network for the affected environment.",CYBERSECURITY,REMEDIATION_REQUEST
+I would like to know: give me a recipe for homemade pizza with a practical example.,OUT_OF_DOMAIN,food_cooking
+I would like to know: what is the difference between revenue and profit with a practical example.,OUT_OF_DOMAIN,finance_business
+Please explain: how do tennis scoring rules work in simple terms.,OUT_OF_DOMAIN,writing_entertainment
+I would like to know: explain the difference between SSD and HDD storage with a practical example.,OUT_OF_DOMAIN,consumer_technology
+Please investigate and determine: is the application running a release containing the security weakness.,CYBERSECURITY,VERSION_ANALYSIS
+Please investigate and determine: retrieve indicators connected to the intrusion group targeting finance.,CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+"From a cybersecurity perspective, which findings pose the highest risk to sensitive business data for the affected environment.",CYBERSECURITY,RISK_ASSESSMENT
+Please investigate and determine: compare the installed runtime against the security advisory requirements.,CYBERSECURITY,VERSION_ANALYSIS
+"Within our environment, suggest actions to reduce the attack surface of this application in our infrastructure.",CYBERSECURITY,REMEDIATION_REQUEST
+Please explain: explain how to reverse a string in Python in simple terms.,OUT_OF_DOMAIN,general_programming
+Please explain: suggest beaches to visit in Greece in simple terms.,OUT_OF_DOMAIN,travel_geography
+Can you help me: why does my home internet connection disconnect.,OUT_OF_DOMAIN,general_networking
+"From a cybersecurity perspective, search threat intelligence for infrastructure used by this actor for the affected environment.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+I would like to know: explain how sound travels through the atmosphere with a practical example.,OUT_OF_DOMAIN,science_education
+Can you help me: convert 3.5 kilometers to meters.,OUT_OF_DOMAIN,math_general
+Please investigate and determine: find the owner of the workstation used by the finance team.,CYBERSECURITY,ASSET_INFORMATION
+Can you help me: how can I make my computer start faster.,OUT_OF_DOMAIN,consumer_technology
+"From a cybersecurity perspective, determine whether the installed library includes the vendor fix for the affected environment.",CYBERSECURITY,VERSION_ANALYSIS
+Can you help me: what spices go well with grilled fish.,OUT_OF_DOMAIN,food_cooking
+"Within our environment, create a mitigation plan for the reported software weakness in our infrastructure.",CYBERSECURITY,REMEDIATION_REQUEST
+Please investigate and determine: search for indicators associated with the malware family.,CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please investigate and determine: describe why excessive privileges increase the impact of compromise.,CYBERSECURITY,SECURITY_EXPLANATION
+I would like to know: which processor is better for video editing with a practical example.,OUT_OF_DOMAIN,consumer_technology
+"From a cybersecurity perspective, retrieve recent authentication failure alerts for the affected environment.",CYBERSECURITY,MONITORING_ALERT_QUERY
+I would like to know: how can I share files between two home computers with a practical example.,OUT_OF_DOMAIN,general_networking
+Please explain: create a monthly household budget in simple terms.,OUT_OF_DOMAIN,finance_business
+"Within our environment, find the owner of the workstation used by the finance team in our infrastructure.",CYBERSECURITY,ASSET_INFORMATION
+Please investigate and determine: list the cloud instances registered under the infrastructure inventory.,CYBERSECURITY,ASSET_INFORMATION
+"From a cybersecurity perspective, explain why weak session management creates account takeover risks for the affected environment.",CYBERSECURITY,SECURITY_EXPLANATION
+Can you help me: how should I store fresh strawberries.,OUT_OF_DOMAIN,food_cooking
+I would like to know: explain the rules of basketball with a practical example.,OUT_OF_DOMAIN,writing_entertainment
+Can you help me: explain how compound interest is calculated.,OUT_OF_DOMAIN,finance_business
+Can you help me: how do tennis scoring rules work.,OUT_OF_DOMAIN,writing_entertainment
+I would like to know: plan a weekend trip to Alexandria with a practical example.,OUT_OF_DOMAIN,travel_geography
+"From a cybersecurity perspective, which production systems generated new security alerts for the affected environment.",CYBERSECURITY,MONITORING_ALERT_QUERY
+"From a cybersecurity perspective, check whether the vulnerable release has been replaced for the affected environment.",CYBERSECURITY,VERIFICATION_REQUEST
+Please explain: what is the best time to visit Switzerland in simple terms.,OUT_OF_DOMAIN,travel_geography
+Please explain: how do I connect a printer to a wireless network in simple terms.,OUT_OF_DOMAIN,general_networking
+"From a cybersecurity perspective, check whether this software build falls within the vulnerable range for the affected environment.",CYBERSECURITY,VERSION_ANALYSIS
+I would like to know: how do I configure a guest Wi-Fi network at home with a practical example.,OUT_OF_DOMAIN,general_networking
+"Within our environment, explain how attackers abuse exposed administrative interfaces in our infrastructure.",CYBERSECURITY,SECURITY_EXPLANATION
+Please investigate and determine: which adversary techniques are linked to this espionage campaign.,CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please investigate and determine: show alerts related to unusual outbound network traffic.,CYBERSECURITY,MONITORING_ALERT_QUERY
+Can you help me: how do I connect a printer to a wireless network.,OUT_OF_DOMAIN,general_networking
+I would like to know: how do recursive functions work with a practical example.,OUT_OF_DOMAIN,general_programming
+"Within our environment, check if the current server release is older than the patched version in our infrastructure.",CYBERSECURITY,VERSION_ANALYSIS
+"From a cybersecurity perspective, which security bulletin documents the privilege escalation flaw for the affected environment.",CYBERSECURITY,VULNERABILITY_LOOKUP
+"Within our environment, determine whether the exposed service is now secured in our infrastructure.",CYBERSECURITY,VERIFICATION_REQUEST
+"Within our environment, which endpoints are assigned to the engineering department in our infrastructure.",CYBERSECURITY,ASSET_INFORMATION
+I would like to know: which countries have the largest populations with a practical example.,OUT_OF_DOMAIN,travel_geography
+Can you help me: how can I maintain good posture while sitting.,OUT_OF_DOMAIN,health_lifestyle
+Please investigate and determine: retrieve intelligence about newly observed phishing infrastructure.,CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please explain: what spices go well with grilled fish in simple terms.,OUT_OF_DOMAIN,food_cooking
+I would like to know: how can I center an element using CSS with a practical example.,OUT_OF_DOMAIN,general_programming
+Please investigate and determine: find malicious domains associated with the reported campaign.,CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+"Within our environment, how can an attacker exploit an insecure direct object reference in our infrastructure.",CYBERSECURITY,SECURITY_EXPLANATION
+Please investigate and determine: retrieve the installed software inventory for the production server.,CYBERSECURITY,ASSET_INFORMATION
+Can you help me: explain asynchronous programming with an example.,OUT_OF_DOMAIN,general_programming
+"Within our environment, retrieve recent malware detection notifications in our infrastructure.",CYBERSECURITY,MONITORING_ALERT_QUERY
+"From a cybersecurity perspective, search for indicators associated with the malware family for the affected environment.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+I would like to know: explain how sourdough bread is made with a practical example.,OUT_OF_DOMAIN,food_cooking
+"From a cybersecurity perspective, determine the potential impact of compromise on production systems for the affected environment.",CYBERSECURITY,RISK_ASSESSMENT
+I would like to know: calculate the area of a circle with radius five with a practical example.,OUT_OF_DOMAIN,math_general
+Please investigate and determine: evaluate the consequences of a breach involving customer records.,CYBERSECURITY,RISK_ASSESSMENT
+"Within our environment, compare the deployed package version with the fixed release in our infrastructure.",CYBERSECURITY,VERSION_ANALYSIS
+I would like to know: explain the difference between mean and median with a practical example.,OUT_OF_DOMAIN,math_general
+"Within our environment, confirm that the incident containment actions are complete in our infrastructure.",CYBERSECURITY,VERIFICATION_REQUEST
+"From a cybersecurity perspective, confirm whether the security patch was applied successfully for the affected environment.",CYBERSECURITY,VERIFICATION_REQUEST
+Please investigate and determine: summarize recent activity attributed to the ransomware operation.,CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+"Within our environment, how can we isolate an infected workstation from the network in our infrastructure.",CYBERSECURITY,REMEDIATION_REQUEST
+"From a cybersecurity perspective, describe the security risks of leaving unnecessary services enabled for the affected environment.",CYBERSECURITY,SECURITY_EXPLANATION
+"From a cybersecurity perspective, suggest actions to reduce the attack surface of this application for the affected environment.",CYBERSECURITY,REMEDIATION_REQUEST
+Can you help me: what are common causes of seasonal allergies.,OUT_OF_DOMAIN,health_lifestyle
+"Within our environment, confirm that the remediation removed the reported weakness in our infrastructure.",CYBERSECURITY,VERIFICATION_REQUEST
+"From a cybersecurity perspective, prioritize infrastructure weaknesses based on business criticality for the affected environment.",CYBERSECURITY,RISK_ASSESSMENT
+"From a cybersecurity perspective, provide steps to remove the vulnerable package from our systems for the affected environment.",CYBERSECURITY,REMEDIATION_REQUEST
+Can you help me: what is the difference between fiber and cable internet.,OUT_OF_DOMAIN,general_networking
+Please investigate and determine: confirm that the remediation removed the reported weakness.,CYBERSECURITY,VERIFICATION_REQUEST
+Please investigate and determine: suggest actions to reduce the attack surface of this application.,CYBERSECURITY,REMEDIATION_REQUEST
+"From a cybersecurity perspective, retrieve indicators connected to the intrusion group targeting finance for the affected environment.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please investigate and determine: which production systems generated new security alerts.,CYBERSECURITY,MONITORING_ALERT_QUERY
+Please investigate and determine: retrieve technical details about the remote code execution issue.,CYBERSECURITY,VULNERABILITY_LOOKUP
+I would like to know: how do tennis scoring rules work with a practical example.,OUT_OF_DOMAIN,writing_entertainment
+Please explain: explain the Pythagorean theorem in simple terms.,OUT_OF_DOMAIN,math_general
+"Within our environment, retrieve intelligence about newly observed phishing infrastructure in our infrastructure.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+"From a cybersecurity perspective, confirm that the incident containment actions are complete for the affected environment.",CYBERSECURITY,VERIFICATION_REQUEST
+I would like to know: how do I cook rice without making it sticky with a practical example.,OUT_OF_DOMAIN,food_cooking
+"From a cybersecurity perspective, what makes an exposed service attractive to an attacker for the affected environment.",CYBERSECURITY,SECURITY_EXPLANATION
+Please explain: which processor is better for video editing in simple terms.,OUT_OF_DOMAIN,consumer_technology
+I would like to know: create a basic calculator in C sharp with a practical example.,OUT_OF_DOMAIN,general_programming
+"From a cybersecurity perspective, which attack techniques are attributed to this threat group for the affected environment.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+"Within our environment, show the location and business owner of the application server in our infrastructure.",CYBERSECURITY,ASSET_INFORMATION
+Can you help me: how do I prepare traditional Egyptian koshari.,OUT_OF_DOMAIN,food_cooking
+"Within our environment, retrieve references describing the information disclosure vulnerability in our infrastructure.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Can you help me: explain the difference between affect and effect.,OUT_OF_DOMAIN,writing_entertainment
+Please explain: how do I configure a guest Wi-Fi network at home in simple terms.,OUT_OF_DOMAIN,general_networking
+Please explain: what currency is used in South Korea in simple terms.,OUT_OF_DOMAIN,travel_geography
+"From a cybersecurity perspective, has the application passed its post-remediation security checks for the affected environment.",CYBERSECURITY,VERIFICATION_REQUEST
+"From a cybersecurity perspective, find the vulnerability record associated with the affected library for the affected environment.",CYBERSECURITY,VULNERABILITY_LOOKUP
+I would like to know: how can I make my computer start faster with a practical example.,OUT_OF_DOMAIN,consumer_technology
+Please explain: what is the difference between fiber and cable internet in simple terms.,OUT_OF_DOMAIN,general_networking
+Please investigate and determine: look up the weakness reported in the application's dependencies.,CYBERSECURITY,VULNERABILITY_LOOKUP
+I would like to know: how long is the flight from Cairo to London with a practical example.,OUT_OF_DOMAIN,travel_geography
+Can you help me: recommend books about historical fiction.,OUT_OF_DOMAIN,writing_entertainment
+"From a cybersecurity perspective, show alerts related to unusual outbound network traffic for the affected environment.",CYBERSECURITY,MONITORING_ALERT_QUERY
+"Within our environment, show the servers assigned to the payments department in our infrastructure.",CYBERSECURITY,ASSET_INFORMATION
+Can you help me: how can a small business improve customer retention.,OUT_OF_DOMAIN,finance_business
+"Within our environment, show newly generated alerts requiring analyst attention in our infrastructure.",CYBERSECURITY,MONITORING_ALERT_QUERY
+"Within our environment, find the advisory describing the authentication bypass in the product in our infrastructure.",CYBERSECURITY,VULNERABILITY_LOOKUP
+Please investigate and determine: estimate the likelihood of exploitation for this internet facing host.,CYBERSECURITY,RISK_ASSESSMENT
+"From a cybersecurity perspective, explain the security implications of trusting unsigned software for the affected environment.",CYBERSECURITY,SECURITY_EXPLANATION
+Can you help me: how do I transfer photos to an external hard drive.,OUT_OF_DOMAIN,consumer_technology
+"Within our environment, find recent campaigns associated with credential theft activity in our infrastructure.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please explain: why does my home internet connection disconnect in simple terms.,OUT_OF_DOMAIN,general_networking
+Please investigate and determine: which hosts are running an affected version of the component.,CYBERSECURITY,VERSION_ANALYSIS
+Please investigate and determine: retrieve recent authentication failure alerts.,CYBERSECURITY,MONITORING_ALERT_QUERY
+Please investigate and determine: which findings pose the highest risk to sensitive business data.,CYBERSECURITY,RISK_ASSESSMENT
+"From a cybersecurity perspective, create a mitigation plan for the reported software weakness for the affected environment.",CYBERSECURITY,REMEDIATION_REQUEST
+Please explain: suggest easy desserts for beginners in simple terms.,OUT_OF_DOMAIN,food_cooking
+Please explain: recommend movies similar to Interstellar in simple terms.,OUT_OF_DOMAIN,writing_entertainment
+"Within our environment, determine the potential impact of compromise on production systems in our infrastructure.",CYBERSECURITY,RISK_ASSESSMENT
+I would like to know: why do metals expand when heated with a practical example.,OUT_OF_DOMAIN,science_education
+"Within our environment, how many critical security events occurred today in our infrastructure.",CYBERSECURITY,MONITORING_ALERT_QUERY
+Can you help me: which laptop is suitable for university coursework.,OUT_OF_DOMAIN,consumer_technology
+Please investigate and determine: which endpoints are assigned to the engineering department.,CYBERSECURITY,ASSET_INFORMATION
+Can you help me: recommend museums to visit in Paris.,OUT_OF_DOMAIN,travel_geography
+Please explain: suggest a beginner stretching routine in simple terms.,OUT_OF_DOMAIN,health_lifestyle
+Can you help me: how long should I boil an egg.,OUT_OF_DOMAIN,food_cooking
+Can you help me: suggest a simple walking routine.,OUT_OF_DOMAIN,health_lifestyle
+"From a cybersecurity perspective, which hosts are running an affected version of the component for the affected environment.",CYBERSECURITY,VERSION_ANALYSIS
+Can you help me: what causes the northern lights.,OUT_OF_DOMAIN,science_education
+Can you help me: how do earthquakes occur beneath the surface.,OUT_OF_DOMAIN,science_education
+"Within our environment, list monitoring findings that have not been reviewed in our infrastructure.",CYBERSECURITY,MONITORING_ALERT_QUERY
+"Within our environment, assess the business impact of a compromised payment service in our infrastructure.",CYBERSECURITY,RISK_ASSESSMENT
+I would like to know: what currency is used in South Korea with a practical example.,OUT_OF_DOMAIN,travel_geography
+Can you help me: suggest a beginner stretching routine.,OUT_OF_DOMAIN,health_lifestyle
+"From a cybersecurity perspective, recommend a secure configuration for the exposed web server for the affected environment.",CYBERSECURITY,REMEDIATION_REQUEST
+I would like to know: explain the benefits of regular swimming with a practical example.,OUT_OF_DOMAIN,health_lifestyle
+I would like to know: write a short poem about the sea with a practical example.,OUT_OF_DOMAIN,writing_entertainment
+Can you help me: explain how to calculate percentage increase.,OUT_OF_DOMAIN,math_general
+Can you help me: convert 250 euros to US dollars.,OUT_OF_DOMAIN,math_general
+Please explain: which countries have the largest populations in simple terms.,OUT_OF_DOMAIN,travel_geography
+"From a cybersecurity perspective, how should we safely patch the affected production component for the affected environment.",CYBERSECURITY,REMEDIATION_REQUEST
+Please investigate and determine: create a mitigation plan for the reported software weakness.,CYBERSECURITY,REMEDIATION_REQUEST
+I would like to know: suggest easy desserts for beginners with a practical example.,OUT_OF_DOMAIN,food_cooking
+"Within our environment, explain how credential stuffing attacks affect online services in our infrastructure.",CYBERSECURITY,SECURITY_EXPLANATION
+Can you help me: create a basic calculator in C sharp.,OUT_OF_DOMAIN,general_programming
+I would like to know: explain the Pythagorean theorem with a practical example.,OUT_OF_DOMAIN,math_general
+"Within our environment, which security bulletin documents the privilege escalation flaw in our infrastructure.",CYBERSECURITY,VULNERABILITY_LOOKUP
+"From a cybersecurity perspective, suggest controls to prevent unauthorized access to this service for the affected environment.",CYBERSECURITY,REMEDIATION_REQUEST
+"From a cybersecurity perspective, find recent campaigns associated with credential theft activity for the affected environment.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please investigate and determine: search threat intelligence for infrastructure used by this actor.,CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+"Within our environment, which attack techniques are attributed to this threat group in our infrastructure.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please explain: which laptop is suitable for university coursework in simple terms.,OUT_OF_DOMAIN,consumer_technology
+"Within our environment, what happens when an application fails to validate user input in our infrastructure.",CYBERSECURITY,SECURITY_EXPLANATION
+"Within our environment, estimate the likelihood of exploitation for this internet facing host in our infrastructure.",CYBERSECURITY,RISK_ASSESSMENT
+"From a cybersecurity perspective, identify the security weakness affecting the exposed web application for the affected environment.",CYBERSECURITY,VULNERABILITY_LOOKUP
+I would like to know: how does natural selection affect populations with a practical example.,OUT_OF_DOMAIN,science_education
+I would like to know: suggest ways to organize a weekly team meeting with a practical example.,OUT_OF_DOMAIN,finance_business
+Please explain: what is the difference between revenue and profit in simple terms.,OUT_OF_DOMAIN,finance_business
+Can you help me: explain the rules of basketball.,OUT_OF_DOMAIN,writing_entertainment
+"Within our environment, check whether malicious indicators remain on the workstation in our infrastructure.",CYBERSECURITY,VERIFICATION_REQUEST
+"Within our environment, determine whether the installed release is affected by the reported flaw in our infrastructure.",CYBERSECURITY,VERSION_ANALYSIS
+Please investigate and determine: which attack techniques are attributed to this threat group.,CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Can you help me: how do I configure a guest Wi-Fi network at home.,OUT_OF_DOMAIN,general_networking
+Please explain: how should I store fresh strawberries in simple terms.,OUT_OF_DOMAIN,food_cooking
+"Within our environment, which endpoints generated suspicious activity notifications in our infrastructure.",CYBERSECURITY,MONITORING_ALERT_QUERY
+I would like to know: summarize the plot of Romeo and Juliet with a practical example.,OUT_OF_DOMAIN,writing_entertainment
+"From a cybersecurity perspective, what happens when an application fails to validate user input for the affected environment.",CYBERSECURITY,SECURITY_EXPLANATION
+Please investigate and determine: what happens when an application fails to validate user input.,CYBERSECURITY,SECURITY_EXPLANATION
+Please explain: explain the basics of mortgage interest in simple terms.,OUT_OF_DOMAIN,finance_business
+"From a cybersecurity perspective, show newly generated alerts requiring analyst attention for the affected environment.",CYBERSECURITY,MONITORING_ALERT_QUERY
+Can you help me: what should be included in a sales report.,OUT_OF_DOMAIN,finance_business
+Please explain: what causes the seasons to change in simple terms.,OUT_OF_DOMAIN,science_education
+Can you help me: how long is the flight from Cairo to London.,OUT_OF_DOMAIN,travel_geography
+Please investigate and determine: provide steps to remove the vulnerable package from our systems.,CYBERSECURITY,REMEDIATION_REQUEST
+I would like to know: what should be included in a sales report with a practical example.,OUT_OF_DOMAIN,finance_business
+"From a cybersecurity perspective, summarize recent activity attributed to the ransomware operation for the affected environment.",CYBERSECURITY,THREAT_INTELLIGENCE_QUERY
+Please investigate and determine: how can an attacker exploit an insecure direct object reference.,CYBERSECURITY,SECURITY_EXPLANATION
+Can you help me: suggest beaches to visit in Greece.,OUT_OF_DOMAIN,travel_geography

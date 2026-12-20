@@ -1,6 +1,8 @@
 """Persistent, user-scoped chat API backed by the external NLP service."""
 from __future__ import annotations
 
+import logging
+import re
 import uuid
 from datetime import datetime, timezone
 from typing import Any
@@ -12,7 +14,9 @@ from sqlalchemy.orm import Session
 from app.api.auth import get_current_user
 from app.database.session import get_db
 from app.models.conversations_and_actions import Conversation, Message
-from app.models.identity_and_assets import User
+from app.models.identity_and_assets import Asset, User
+from app.models.vulnerabilities_and_findings import Finding
+from app.services.day3_nlp_bridge import run_day3_nlp_workflow
 from app.schemas.chat_and_nlp import (
     ChatMessageCreate,
     ChatMessageRead,
@@ -25,6 +29,7 @@ from app.schemas.chat_and_nlp import (
     ExtractedRelation,
     NLPInferenceRequest,
     NLPInferenceResponse,
+    ConversationContextUpdate,
 )
 from app.services.nlp_adapter import (
     map_conversation_context,
@@ -41,6 +46,7 @@ from app.services.nlp_client import (
 
 router = APIRouter(prefix="/api/v1/chat", tags=["Chat"])
 
+logger = logging.getLogger(__name__)
 MAX_CONTEXT_MESSAGES = 20
 
 
@@ -271,6 +277,78 @@ def get_conversation_messages(
     )
 
 
+@router.patch(
+    "/conversations/{conversation_id}/context",
+    response_model=ConversationRead,
+)
+def update_conversation_context(
+    conversation_id: int,
+    request: ConversationContextUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Persist backend-owned investigation selectors without requiring a chat message."""
+    conversation = get_owned_conversation(conversation_id, db, current_user)
+    state = dict(conversation.context_state or {})
+    provided = request.model_fields_set
+
+    if "active_asset_id" in provided:
+        new_asset_id = request.active_asset_id
+        if new_asset_id is not None:
+            owned_asset = db.query(Asset).filter(
+                Asset.id == new_asset_id,
+                Asset.owner_id == current_user.id,
+            ).first()
+            if owned_asset is None:
+                raise HTTPException(status_code=404, detail="Selected asset not found for this user.")
+        if new_asset_id != state.get("active_asset_id"):
+            state["active_finding_id"] = None
+            state["active_cve_id"] = None
+        state["active_asset_id"] = new_asset_id
+
+    if "active_finding_id" in provided:
+        new_finding_id = request.active_finding_id
+        if new_finding_id is None:
+            state["active_finding_id"] = None
+        else:
+            owned_finding = (
+                db.query(Finding).join(Asset)
+                .filter(
+                    Finding.id == new_finding_id,
+                    Asset.owner_id == current_user.id,
+                )
+                .first()
+            )
+            if owned_finding is None:
+                raise HTTPException(status_code=404, detail="Selected finding not found for this user.")
+            selected_asset_id = state.get("active_asset_id")
+            if selected_asset_id is not None and owned_finding.asset_id != selected_asset_id:
+                raise HTTPException(status_code=422, detail="Selected finding does not belong to the selected asset.")
+            state["active_asset_id"] = owned_finding.asset_id
+            state["active_finding_id"] = owned_finding.id
+            state["active_cve_id"] = owned_finding.vulnerability.cve_id
+
+    if "active_cve_id" in provided:
+        new_cve_id = request.active_cve_id
+        if new_cve_id is not None and not re.fullmatch(r"CVE-\d{4}-\d{4,}", str(new_cve_id), re.IGNORECASE):
+            raise HTTPException(status_code=422, detail="active_cve_id must be a valid CVE identifier.")
+        if state.get("active_finding_id") is not None and new_cve_id is not None:
+            selected_finding = db.query(Finding).filter(
+                Finding.id == state["active_finding_id"]
+            ).first()
+            if selected_finding is not None and selected_finding.vulnerability.cve_id.casefold() != new_cve_id.casefold():
+                raise HTTPException(status_code=422, detail="active_cve_id does not match the selected finding.")
+        state["active_cve_id"] = new_cve_id
+
+    conversation.context_state = state
+    conversation.updated_at = utcnow()
+    db.commit()
+    db.refresh(conversation)
+    return conversation
+
+
+# DAY3_IMMEDIATE_ASSET_CONTEXT_ENDPOINT
+
 @router.post(
     "/conversations/{conversation_id}/messages",
     response_model=ChatTurnRead,
@@ -305,6 +383,50 @@ def send_message(
         current_user,
     )
 
+    # Keep the selected Asset/Finding inside this user's persisted conversation.
+    if request.context is not None:
+        provided = request.context.model_fields_set
+        state = dict(conversation.context_state or {})
+        if "active_asset_id" in provided:
+            new_asset_id = request.context.active_asset_id
+            if new_asset_id != state.get("active_asset_id"):
+                state["active_finding_id"] = None
+                state["active_cve_id"] = None
+            state["active_asset_id"] = new_asset_id
+        if "active_cve_id" in provided:
+            state["active_cve_id"] = request.context.active_cve_id
+        if "active_finding_id" in provided:
+            state["active_finding_id"] = request.context.active_finding_id
+
+        selected_asset_id = state.get("active_asset_id")
+        selected_finding_id = state.get("active_finding_id")
+        if selected_finding_id is not None:
+            selected_finding = (
+                db.query(Finding).join(Asset)
+                .filter(Finding.id == selected_finding_id, Asset.owner_id == current_user.id)
+                .first()
+            )
+            if selected_finding is None:
+                raise HTTPException(status_code=404, detail="Selected finding not found for this user.")
+            if selected_asset_id is not None and selected_finding.asset_id != selected_asset_id:
+                raise HTTPException(status_code=422, detail="Selected finding does not belong to the selected asset.")
+            selected_asset_id = selected_finding.asset_id
+            state["active_asset_id"] = selected_asset_id
+            state["active_cve_id"] = selected_finding.vulnerability.cve_id
+
+        if selected_asset_id is not None:
+            selected_asset = db.query(Asset).filter(
+                Asset.id == selected_asset_id, Asset.owner_id == current_user.id
+            ).first()
+            if selected_asset is None:
+                raise HTTPException(status_code=404, detail="Selected asset not found for this user.")
+
+        selected_cve = state.get("active_cve_id")
+        if selected_cve is not None and not re.fullmatch(r"CVE-\d{4}-\d{4,}", str(selected_cve), re.IGNORECASE):
+            raise HTTPException(status_code=422, detail="active_cve_id must be a valid CVE identifier.")
+        conversation.context_state = state
+        db.commit()
+
     user_message = Message(
         conversation_id=conversation.id,
         sender="user",
@@ -334,10 +456,40 @@ def send_message(
         context,
         nlp_conversation_id=context.nlp_conversation_id,
     )
+    payload["context"]["metadata"]["cyberpulse_active_context"] = {
+        "active_asset_id": context.active_asset_id,
+        "active_cve_id": context.active_cve_id,
+        "active_finding_id": context.active_finding_id,
+    }
 
+    day3_workflow = None
     try:
         raw_result = nlp_client.infer(payload)
         inference = _validate_nlp_result(content, raw_result, context)
+
+        # Only run the Day 3 asset workflow when a real, user-selected context exists.
+        # Ordinary chat remains byte-for-byte compatible with the existing response.
+        if context.active_asset_id is not None or context.active_finding_id is not None:
+            try:
+                day3_workflow = run_day3_nlp_workflow(
+                    db,
+                    user_id=current_user.id,
+                    asset_id=context.active_asset_id,
+                    active_finding_id=context.active_finding_id,
+                    active_cve_id=context.active_cve_id,
+                    text=content,
+                    intent=inference.intent,
+                )
+            except Exception:
+                logger.exception("Day 3 workflow failed for conversation %s", conversation_id)
+                db.rollback()
+                conversation = get_owned_conversation(conversation_id, db, current_user)
+                day3_workflow = {
+                    "status": "integration_unavailable",
+                    "summary": "Asset-aware intelligence could not complete this turn. Your chat message remains saved; retry after services recover.",
+                }
+            if day3_workflow and day3_workflow.get("summary"):
+                inference.reply_text = f"{inference.reply_text}\n\n{day3_workflow['summary']}"
     except NLPServiceTimeout as exc:
         raise HTTPException(
             status_code=status.HTTP_504_GATEWAY_TIMEOUT,
@@ -370,6 +522,18 @@ def send_message(
 
     context_state = updated_context.model_dump(mode="json")
     context_state["nlp_conversation_id"] = updated_context.nlp_conversation_id
+    # Preserve Backend-owned selectors; the NLP service owns only its own context state.
+    previous_state = dict(conversation.context_state or {})
+    for key in ("active_asset_id", "active_cve_id", "active_finding_id"):
+        if previous_state.get(key) is not None:
+            context_state[key] = previous_state[key]
+    if day3_workflow:
+        if day3_workflow.get("asset_id") is not None:
+            context_state["active_asset_id"] = day3_workflow["asset_id"]
+        if day3_workflow.get("cve_ids"):
+            context_state["active_cve_id"] = day3_workflow["cve_ids"][0]
+        if day3_workflow.get("findings"):
+            context_state["active_finding_id"] = day3_workflow["findings"][-1]["finding_id"]
     conversation.context_state = context_state
     if (
         conversation.title == "New Security Session"
@@ -400,6 +564,8 @@ def send_message(
         "model_id": raw_result.get("model_id"),
         "processing_status": raw_result.get("processing_status"),
     }
+    if day3_workflow is not None:
+        nlp_metadata["day3_workflow"] = day3_workflow
 
     assistant_message = Message(
         conversation_id=conversation.id,

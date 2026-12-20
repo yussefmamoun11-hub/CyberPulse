@@ -1,0 +1,437 @@
+{
+  "version": "DOMAIN_V4_HARD_CHALLENGE",
+  "model_artifact": "nlp_engine/models/domain_v4.joblib",
+  "config_artifact": "nlp_engine/models/domain_v4_config.json",
+  "examples": 40,
+  "dataset": "nlp_engine/datasets/domain_v4_hard_challenge.csv",
+  "dataset_sha256": "f177319749142c0f95dffa746d8cd593ee42eb884453253af799f0d71879aa18",
+  "class_distribution": {
+    "CYBERSECURITY": 20,
+    "OUT_OF_DOMAIN": 20
+  },
+  "training_overlap_count": 0,
+  "threshold": 0.5,
+  "accuracy": 0.975,
+  "precision_macro": 0.9761904761904762,
+  "recall_macro": 0.975,
+  "macro_f1": 0.9749843652282677,
+  "classification_report": {
+    "CYBERSECURITY": {
+      "precision": 1.0,
+      "recall": 0.95,
+      "f1-score": 0.9743589743589743,
+      "support": 20.0
+    },
+    "OUT_OF_DOMAIN": {
+      "precision": 0.9523809523809523,
+      "recall": 1.0,
+      "f1-score": 0.975609756097561,
+      "support": 20.0
+    },
+    "accuracy": 0.975,
+    "macro avg": {
+      "precision": 0.9761904761904762,
+      "recall": 0.975,
+      "f1-score": 0.9749843652282677,
+      "support": 40.0
+    },
+    "weighted avg": {
+      "precision": 0.9761904761904763,
+      "recall": 0.975,
+      "f1-score": 0.9749843652282676,
+      "support": 40.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      19,
+      1
+    ],
+    [
+      0,
+      20
+    ]
+  ],
+  "class_order": [
+    "CYBERSECURITY",
+    "OUT_OF_DOMAIN"
+  ],
+  "decision_sources": {
+    "model": 40
+  },
+  "errors_count": 1,
+  "errors": [
+    {
+      "text": "Multiple departments can no longer access shared folders because their files have been encrypted.",
+      "scenario_id": "cyber_ransomware",
+      "expected": "CYBERSECURITY",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": false,
+      "cybersecurity_probability": 0.491756,
+      "decision_source": "model"
+    }
+  ],
+  "predictions": [
+    {
+      "text": "A workstation began renaming documents and encrypting files after a suspicious email was opened.",
+      "scenario_id": "cyber_ransomware",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.64731,
+      "decision_source": "model"
+    },
+    {
+      "text": "Multiple departments can no longer access shared folders because their files have been encrypted.",
+      "scenario_id": "cyber_ransomware",
+      "expected": "CYBERSECURITY",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": false,
+      "cybersecurity_probability": 0.491756,
+      "decision_source": "model"
+    },
+    {
+      "text": "What containment steps should an incident team take when encryption activity spreads between endpoints?",
+      "scenario_id": "cyber_ransomware",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.620041,
+      "decision_source": "model"
+    },
+    {
+      "text": "An employee reports a ransom note appearing on the desktop after downloading an unexpected attachment.",
+      "scenario_id": "cyber_ransomware",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.62551,
+      "decision_source": "model"
+    },
+    {
+      "text": "How can responders investigate whether a file-encrypting malware infection has reached network storage?",
+      "scenario_id": "cyber_ransomware",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.51353,
+      "decision_source": "model"
+    },
+    {
+      "text": "An application accidentally writes authentication tokens and passwords into production logs.",
+      "scenario_id": "cyber_credentials",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.578035,
+      "decision_source": "model"
+    },
+    {
+      "text": "We discovered session cookies and API secrets exposed in publicly accessible diagnostic output.",
+      "scenario_id": "cyber_credentials",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.672427,
+      "decision_source": "model"
+    },
+    {
+      "text": "What should a security team do after credentials are found in centralized application logs?",
+      "scenario_id": "cyber_credentials",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.582676,
+      "decision_source": "model"
+    },
+    {
+      "text": "A developer's debug endpoint returns confidential access tokens to unauthenticated callers.",
+      "scenario_id": "cyber_credentials",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.584671,
+      "decision_source": "model"
+    },
+    {
+      "text": "How can leaked service credentials in log files be abused by an attacker?",
+      "scenario_id": "cyber_credentials",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.554685,
+      "decision_source": "model"
+    },
+    {
+      "text": "Our server is making unexplained outbound connections to unfamiliar destinations. How should we investigate?",
+      "scenario_id": "cyber_incident",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.736691,
+      "decision_source": "model"
+    },
+    {
+      "text": "Several endpoints are exhibiting suspicious processes and unexpected network communication.",
+      "scenario_id": "cyber_incident",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.665177,
+      "decision_source": "model"
+    },
+    {
+      "text": "What evidence should be preserved when investigating a suspected malware infection on a workstation?",
+      "scenario_id": "cyber_incident",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.599691,
+      "decision_source": "model"
+    },
+    {
+      "text": "An employee account is generating repeated login attempts from unfamiliar locations.",
+      "scenario_id": "cyber_incident",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.689909,
+      "decision_source": "model"
+    },
+    {
+      "text": "How do we determine whether unusual server activity indicates an active security compromise?",
+      "scenario_id": "cyber_incident",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.639285,
+      "decision_source": "model"
+    },
+    {
+      "text": "A publicly exposed service is running a version affected by a known remote code execution vulnerability.",
+      "scenario_id": "cyber_vulnerability",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.662849,
+      "decision_source": "model"
+    },
+    {
+      "text": "How can I assess whether our installed software version is affected by a published security advisory?",
+      "scenario_id": "cyber_vulnerability",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.636726,
+      "decision_source": "model"
+    },
+    {
+      "text": "The web server permits access to administrative functionality without checking authorization.",
+      "scenario_id": "cyber_vulnerability",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.650502,
+      "decision_source": "model"
+    },
+    {
+      "text": "Could an attacker exploit an outdated library to execute commands on our application server?",
+      "scenario_id": "cyber_vulnerability",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.690155,
+      "decision_source": "model"
+    },
+    {
+      "text": "We need to investigate a suspected privilege escalation weakness in our Linux environment.",
+      "scenario_id": "cyber_vulnerability",
+      "expected": "CYBERSECURITY",
+      "predicted": "CYBERSECURITY",
+      "correct": true,
+      "cybersecurity_probability": 0.653038,
+      "decision_source": "model"
+    },
+    {
+      "text": "How do I restrict editing of selected cells in a shared spreadsheet?",
+      "scenario_id": "ood_spreadsheets",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.31599,
+      "decision_source": "model"
+    },
+    {
+      "text": "Can a spreadsheet automatically calculate totals when new rows are added?",
+      "scenario_id": "ood_spreadsheets",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.392994,
+      "decision_source": "model"
+    },
+    {
+      "text": "What is the easiest way to share a workbook with read-only access?",
+      "scenario_id": "ood_spreadsheets",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.336766,
+      "decision_source": "model"
+    },
+    {
+      "text": "How can I create a dropdown list in a spreadsheet column?",
+      "scenario_id": "ood_spreadsheets",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.304539,
+      "decision_source": "model"
+    },
+    {
+      "text": "Why does my spreadsheet formula return a reference error?",
+      "scenario_id": "ood_spreadsheets",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.232968,
+      "decision_source": "model"
+    },
+    {
+      "text": "How can a user change the profile picture in a project management application?",
+      "scenario_id": "ood_account_features",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.387835,
+      "decision_source": "model"
+    },
+    {
+      "text": "I need to reset my password for an ordinary online shopping account.",
+      "scenario_id": "ood_account_features",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.356442,
+      "decision_source": "model"
+    },
+    {
+      "text": "How do I configure email notifications for new comments in a document editor?",
+      "scenario_id": "ood_account_features",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.328882,
+      "decision_source": "model"
+    },
+    {
+      "text": "Can I export my personal calendar events to a CSV file?",
+      "scenario_id": "ood_account_features",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.287105,
+      "decision_source": "model"
+    },
+    {
+      "text": "How do I change the display language in a mobile application?",
+      "scenario_id": "ood_account_features",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.374301,
+      "decision_source": "model"
+    },
+    {
+      "text": "My personal photo archive contains duplicate files. How can I organize it?",
+      "scenario_id": "ood_file_management",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.230863,
+      "decision_source": "model"
+    },
+    {
+      "text": "What is a good way to compress large video files before uploading them?",
+      "scenario_id": "ood_file_management",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.369979,
+      "decision_source": "model"
+    },
+    {
+      "text": "How can I recover a document that I accidentally deleted from my desktop?",
+      "scenario_id": "ood_file_management",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.321432,
+      "decision_source": "model"
+    },
+    {
+      "text": "I want to encrypt my personal backup archive before storing it on an external drive.",
+      "scenario_id": "ood_file_management",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.260622,
+      "decision_source": "model"
+    },
+    {
+      "text": "How can I rename several family photos according to their creation dates?",
+      "scenario_id": "ood_file_management",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.385889,
+      "decision_source": "model"
+    },
+    {
+      "text": "How do I enable autosave in a desktop word processing application?",
+      "scenario_id": "ood_application",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.31164,
+      "decision_source": "model"
+    },
+    {
+      "text": "Why does my music player stop responding when I open a large playlist?",
+      "scenario_id": "ood_application",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.260807,
+      "decision_source": "model"
+    },
+    {
+      "text": "Can I configure an application to save downloaded reports in a different folder?",
+      "scenario_id": "ood_application",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.463762,
+      "decision_source": "model"
+    },
+    {
+      "text": "How do I add page numbers to a document before printing it?",
+      "scenario_id": "ood_application",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.317794,
+      "decision_source": "model"
+    },
+    {
+      "text": "What settings can improve battery life while using a note-taking application?",
+      "scenario_id": "ood_application",
+      "expected": "OUT_OF_DOMAIN",
+      "predicted": "OUT_OF_DOMAIN",
+      "correct": true,
+      "cybersecurity_probability": 0.396072,
+      "decision_source": "model"
+    }
+  ],
+  "note": "Independent authored challenge evaluated directly against the V4 model artifact. Not used for training, threshold tuning, or modification of the frozen V4 test set."
+}

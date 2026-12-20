@@ -1,0 +1,41 @@
+text,label,scenario_id
+A workstation began renaming documents and encrypting files after a suspicious email was opened.,CYBERSECURITY,cyber_ransomware
+Multiple departments can no longer access shared folders because their files have been encrypted.,CYBERSECURITY,cyber_ransomware
+What containment steps should an incident team take when encryption activity spreads between endpoints?,CYBERSECURITY,cyber_ransomware
+An employee reports a ransom note appearing on the desktop after downloading an unexpected attachment.,CYBERSECURITY,cyber_ransomware
+How can responders investigate whether a file-encrypting malware infection has reached network storage?,CYBERSECURITY,cyber_ransomware
+An application accidentally writes authentication tokens and passwords into production logs.,CYBERSECURITY,cyber_credentials
+We discovered session cookies and API secrets exposed in publicly accessible diagnostic output.,CYBERSECURITY,cyber_credentials
+What should a security team do after credentials are found in centralized application logs?,CYBERSECURITY,cyber_credentials
+A developer's debug endpoint returns confidential access tokens to unauthenticated callers.,CYBERSECURITY,cyber_credentials
+How can leaked service credentials in log files be abused by an attacker?,CYBERSECURITY,cyber_credentials
+Our server is making unexplained outbound connections to unfamiliar destinations. How should we investigate?,CYBERSECURITY,cyber_incident
+Several endpoints are exhibiting suspicious processes and unexpected network communication.,CYBERSECURITY,cyber_incident
+What evidence should be preserved when investigating a suspected malware infection on a workstation?,CYBERSECURITY,cyber_incident
+An employee account is generating repeated login attempts from unfamiliar locations.,CYBERSECURITY,cyber_incident
+How do we determine whether unusual server activity indicates an active security compromise?,CYBERSECURITY,cyber_incident
+A publicly exposed service is running a version affected by a known remote code execution vulnerability.,CYBERSECURITY,cyber_vulnerability
+How can I assess whether our installed software version is affected by a published security advisory?,CYBERSECURITY,cyber_vulnerability
+The web server permits access to administrative functionality without checking authorization.,CYBERSECURITY,cyber_vulnerability
+Could an attacker exploit an outdated library to execute commands on our application server?,CYBERSECURITY,cyber_vulnerability
+We need to investigate a suspected privilege escalation weakness in our Linux environment.,CYBERSECURITY,cyber_vulnerability
+How do I restrict editing of selected cells in a shared spreadsheet?,OUT_OF_DOMAIN,ood_spreadsheets
+Can a spreadsheet automatically calculate totals when new rows are added?,OUT_OF_DOMAIN,ood_spreadsheets
+What is the easiest way to share a workbook with read-only access?,OUT_OF_DOMAIN,ood_spreadsheets
+How can I create a dropdown list in a spreadsheet column?,OUT_OF_DOMAIN,ood_spreadsheets
+Why does my spreadsheet formula return a reference error?,OUT_OF_DOMAIN,ood_spreadsheets
+How can a user change the profile picture in a project management application?,OUT_OF_DOMAIN,ood_account_features
+I need to reset my password for an ordinary online shopping account.,OUT_OF_DOMAIN,ood_account_features
+How do I configure email notifications for new comments in a document editor?,OUT_OF_DOMAIN,ood_account_features
+Can I export my personal calendar events to a CSV file?,OUT_OF_DOMAIN,ood_account_features
+How do I change the display language in a mobile application?,OUT_OF_DOMAIN,ood_account_features
+My personal photo archive contains duplicate files. How can I organize it?,OUT_OF_DOMAIN,ood_file_management
+What is a good way to compress large video files before uploading them?,OUT_OF_DOMAIN,ood_file_management
+How can I recover a document that I accidentally deleted from my desktop?,OUT_OF_DOMAIN,ood_file_management
+I want to encrypt my personal backup archive before storing it on an external drive.,OUT_OF_DOMAIN,ood_file_management
+How can I rename several family photos according to their creation dates?,OUT_OF_DOMAIN,ood_file_management
+How do I enable autosave in a desktop word processing application?,OUT_OF_DOMAIN,ood_application
+Why does my music player stop responding when I open a large playlist?,OUT_OF_DOMAIN,ood_application
+Can I configure an application to save downloaded reports in a different folder?,OUT_OF_DOMAIN,ood_application
+How do I add page numbers to a document before printing it?,OUT_OF_DOMAIN,ood_application
+What settings can improve battery life while using a note-taking application?,OUT_OF_DOMAIN,ood_application

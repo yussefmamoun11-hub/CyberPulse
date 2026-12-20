@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - integration/cyberpulse-unified
       - basel/platform-engineering
       - yussef/primary-dashboard
       - yussef/platform-completion
@@ -15,6 +16,7 @@ on:
   pull_request:
     branches:
       - main
+      - integration/cyberpulse-unified
       - basel/platform-engineering
       - yussef/primary-dashboard
       - yussef/platform-completion

@@ -1,0 +1,705 @@
+{
+  "schema": "cyberpulse-context-templates-v1",
+  "rules": [
+    {
+      "label": "ADVISORY",
+      "prefix": "Security advisory identifier: ",
+      "suffix": ";"
+    },
+    {
+      "label": "ADVISORY",
+      "prefix": "Review advisory ",
+      "suffix": " for affected releases;"
+    },
+    {
+      "label": "ADVISORY",
+      "prefix": "The provider bulletin is tracked as ",
+      "suffix": ";"
+    },
+    {
+      "label": "ADVISORY",
+      "prefix": "Advisory reference stored in the database: ",
+      "suffix": ";"
+    },
+    {
+      "label": "ADVISORY",
+      "prefix": "The vendor notice ID is ",
+      "suffix": ";"
+    },
+    {
+      "label": "ADVISORY",
+      "prefix": "Threat feed imported advisory ",
+      "suffix": ";"
+    },
+    {
+      "label": "ADVISORY",
+      "prefix": "Retrieve the advisory document ",
+      "suffix": ";"
+    },
+    {
+      "label": "ADVISORY",
+      "prefix": "The security bulletin reference equals ",
+      "suffix": ";"
+    },
+    {
+      "label": "ADVISORY",
+      "prefix": "Correlate this record with advisory ",
+      "suffix": ";"
+    },
+    {
+      "label": "ADVISORY",
+      "prefix": "External advisory key: ",
+      "suffix": ";"
+    },
+    {
+      "label": "ASSET",
+      "prefix": "Asset identifier: ",
+      "suffix": ";"
+    },
+    {
+      "label": "ASSET",
+      "prefix": "The affected server is named ",
+      "suffix": ";"
+    },
+    {
+      "label": "ASSET",
+      "prefix": "Inventory record for host ",
+      "suffix": " was updated;"
+    },
+    {
+      "label": "ASSET",
+      "prefix": "Run the assessment against asset ",
+      "suffix": ";"
+    },
+    {
+      "label": "ASSET",
+      "prefix": "The monitored endpoint ID is ",
+      "suffix": ";"
+    },
+    {
+      "label": "ASSET",
+      "prefix": "Production asset registered as ",
+      "suffix": ";"
+    },
+    {
+      "label": "ASSET",
+      "prefix": "The scanner discovered machine ",
+      "suffix": ";"
+    },
+    {
+      "label": "ASSET",
+      "prefix": "Assign finding ownership to asset ",
+      "suffix": ";"
+    },
+    {
+      "label": "ASSET",
+      "prefix": "The asset tag in the CMDB is ",
+      "suffix": ";"
+    },
+    {
+      "label": "ASSET",
+      "prefix": "Host identifier reported by the agent: ",
+      "suffix": ";"
+    },
+    {
+      "label": "CVE",
+      "prefix": "CVE identifier: ",
+      "suffix": ";"
+    },
+    {
+      "label": "CVE",
+      "prefix": "Investigate vulnerability ",
+      "suffix": " in the advisory database;"
+    },
+    {
+      "label": "CVE",
+      "prefix": "The security ticket references ",
+      "suffix": ";"
+    },
+    {
+      "label": "CVE",
+      "prefix": "A vulnerability record was created for ",
+      "suffix": ";"
+    },
+    {
+      "label": "CVE",
+      "prefix": "Check the CVE entry ",
+      "suffix": " for severity details;"
+    },
+    {
+      "label": "CVE",
+      "prefix": "The scanner reported identifier ",
+      "suffix": ";"
+    },
+    {
+      "label": "CVE",
+      "prefix": "The vulnerability ID is ",
+      "suffix": ";"
+    },
+    {
+      "label": "CVE",
+      "prefix": "Search the CVE catalog for ",
+      "suffix": ";"
+    },
+    {
+      "label": "CVE",
+      "prefix": "The remediation request concerns ",
+      "suffix": ";"
+    },
+    {
+      "label": "CVE",
+      "prefix": "Correlate finding data with CVE ",
+      "suffix": ";"
+    },
+    {
+      "label": "FINDING",
+      "prefix": "Security finding ID: ",
+      "suffix": ";"
+    },
+    {
+      "label": "FINDING",
+      "prefix": "The assessment created finding ",
+      "suffix": ";"
+    },
+    {
+      "label": "FINDING",
+      "prefix": "Track remediation for record ",
+      "suffix": ";"
+    },
+    {
+      "label": "FINDING",
+      "prefix": "Finding identifier recorded by the SOC: ",
+      "suffix": ";"
+    },
+    {
+      "label": "FINDING",
+      "prefix": "The open finding is ",
+      "suffix": ";"
+    },
+    {
+      "label": "FINDING",
+      "prefix": "Analyst reviewed finding ",
+      "suffix": ";"
+    },
+    {
+      "label": "FINDING",
+      "prefix": "Close the verified security finding ",
+      "suffix": ";"
+    },
+    {
+      "label": "FINDING",
+      "prefix": "The dashboard lists finding number ",
+      "suffix": ";"
+    },
+    {
+      "label": "FINDING",
+      "prefix": "Evidence was attached to finding ",
+      "suffix": ";"
+    },
+    {
+      "label": "FINDING",
+      "prefix": "The incident record references finding ",
+      "suffix": ";"
+    },
+    {
+      "label": "MALWARE",
+      "prefix": "Malware family: ",
+      "suffix": ";"
+    },
+    {
+      "label": "MALWARE",
+      "prefix": "The endpoint detected malware named ",
+      "suffix": ";"
+    },
+    {
+      "label": "MALWARE",
+      "prefix": "The payload belongs to the ",
+      "suffix": " family;"
+    },
+    {
+      "label": "MALWARE",
+      "prefix": "Threat report describes ",
+      "suffix": " malware activity;"
+    },
+    {
+      "label": "MALWARE",
+      "prefix": "Quarantine the malicious program ",
+      "suffix": ";"
+    },
+    {
+      "label": "MALWARE",
+      "prefix": "The sample was classified as ",
+      "suffix": ";"
+    },
+    {
+      "label": "MALWARE",
+      "prefix": "Malware signature matched ",
+      "suffix": ";"
+    },
+    {
+      "label": "MALWARE",
+      "prefix": "Incident response investigated the ",
+      "suffix": " infection;"
+    },
+    {
+      "label": "MALWARE",
+      "prefix": "The ransomware or trojan family is ",
+      "suffix": ";"
+    },
+    {
+      "label": "MALWARE",
+      "prefix": "The malicious software indicator identifies ",
+      "suffix": ";"
+    },
+    {
+      "label": "OPERATING_SYSTEM",
+      "prefix": "Operating system: ",
+      "suffix": ";"
+    },
+    {
+      "label": "OPERATING_SYSTEM",
+      "prefix": "The host is running OS ",
+      "suffix": ";"
+    },
+    {
+      "label": "OPERATING_SYSTEM",
+      "prefix": "Server operating-system inventory reports ",
+      "suffix": ";"
+    },
+    {
+      "label": "OPERATING_SYSTEM",
+      "prefix": "The endpoint platform is ",
+      "suffix": ";"
+    },
+    {
+      "label": "OPERATING_SYSTEM",
+      "prefix": "Operating system detected during discovery: ",
+      "suffix": ";"
+    },
+    {
+      "label": "OPERATING_SYSTEM",
+      "prefix": "The machine boots into ",
+      "suffix": ";"
+    },
+    {
+      "label": "OPERATING_SYSTEM",
+      "prefix": "Patch the ",
+      "suffix": " operating-system image;"
+    },
+    {
+      "label": "OPERATING_SYSTEM",
+      "prefix": "The asset's OS release is ",
+      "suffix": ";"
+    },
+    {
+      "label": "OPERATING_SYSTEM",
+      "prefix": "System platform identified as ",
+      "suffix": ";"
+    },
+    {
+      "label": "OPERATING_SYSTEM",
+      "prefix": "The virtual machine uses operating system ",
+      "suffix": ";"
+    },
+    {
+      "label": "PRODUCT",
+      "prefix": "Enterprise product name: ",
+      "suffix": ";"
+    },
+    {
+      "label": "PRODUCT",
+      "prefix": "The product inventory includes ",
+      "suffix": ";"
+    },
+    {
+      "label": "PRODUCT",
+      "prefix": "Deploy the product ",
+      "suffix": " on the application server;"
+    },
+    {
+      "label": "PRODUCT",
+      "prefix": "Security coverage is enabled for product ",
+      "suffix": ";"
+    },
+    {
+      "label": "PRODUCT",
+      "prefix": "The licensed product is ",
+      "suffix": ";"
+    },
+    {
+      "label": "PRODUCT",
+      "prefix": "Product selected for assessment: ",
+      "suffix": ";"
+    },
+    {
+      "label": "PRODUCT",
+      "prefix": "The appliance or application product is ",
+      "suffix": ";"
+    },
+    {
+      "label": "PRODUCT",
+      "prefix": "Add product ",
+      "suffix": " to the technology catalog;"
+    },
+    {
+      "label": "PRODUCT",
+      "prefix": "The affected commercial product is ",
+      "suffix": ";"
+    },
+    {
+      "label": "PRODUCT",
+      "prefix": "Product record resolved to ",
+      "suffix": ";"
+    },
+    {
+      "label": "SECURITY_CONCEPT",
+      "prefix": "Security principle: ",
+      "suffix": ";"
+    },
+    {
+      "label": "SECURITY_CONCEPT",
+      "prefix": "The control strategy uses ",
+      "suffix": ";"
+    },
+    {
+      "label": "SECURITY_CONCEPT",
+      "prefix": "Implement ",
+      "suffix": " across the environment;"
+    },
+    {
+      "label": "SECURITY_CONCEPT",
+      "prefix": "The security architecture requires ",
+      "suffix": ";"
+    },
+    {
+      "label": "SECURITY_CONCEPT",
+      "prefix": "The analyst recommended ",
+      "suffix": " as a control;"
+    },
+    {
+      "label": "SECURITY_CONCEPT",
+      "prefix": "This defense practice is known as ",
+      "suffix": ";"
+    },
+    {
+      "label": "SECURITY_CONCEPT",
+      "prefix": "The security program prioritizes ",
+      "suffix": ";"
+    },
+    {
+      "label": "SECURITY_CONCEPT",
+      "prefix": "The control objective is ",
+      "suffix": ";"
+    },
+    {
+      "label": "SECURITY_CONCEPT",
+      "prefix": "Improve the environment by applying ",
+      "suffix": ";"
+    },
+    {
+      "label": "SECURITY_CONCEPT",
+      "prefix": "The policy is based on ",
+      "suffix": ";"
+    },
+    {
+      "label": "SOFTWARE",
+      "prefix": "Installed software component: ",
+      "suffix": ";"
+    },
+    {
+      "label": "SOFTWARE",
+      "prefix": "The software inventory reports ",
+      "suffix": ";"
+    },
+    {
+      "label": "SOFTWARE",
+      "prefix": "Patch the software package ",
+      "suffix": " before deployment;"
+    },
+    {
+      "label": "SOFTWARE",
+      "prefix": "The server runs the software named ",
+      "suffix": ";"
+    },
+    {
+      "label": "SOFTWARE",
+      "prefix": "Review the installed application ",
+      "suffix": " for security updates;"
+    },
+    {
+      "label": "SOFTWARE",
+      "prefix": "The affected software product is ",
+      "suffix": ";"
+    },
+    {
+      "label": "SOFTWARE",
+      "prefix": "Package manager detected ",
+      "suffix": " on the host;"
+    },
+    {
+      "label": "SOFTWARE",
+      "prefix": "The security scan identified software ",
+      "suffix": ";"
+    },
+    {
+      "label": "SOFTWARE",
+      "prefix": "Upgrade the component ",
+      "suffix": " to a supported release;"
+    },
+    {
+      "label": "SOFTWARE",
+      "prefix": "Software name recorded in inventory: ",
+      "suffix": ";"
+    },
+    {
+      "label": "TECHNOLOGY",
+      "prefix": "Protocol or technology in use: ",
+      "suffix": ";"
+    },
+    {
+      "label": "TECHNOLOGY",
+      "prefix": "The network stack uses ",
+      "suffix": ";"
+    },
+    {
+      "label": "TECHNOLOGY",
+      "prefix": "Enable support for technology ",
+      "suffix": ";"
+    },
+    {
+      "label": "TECHNOLOGY",
+      "prefix": "The infrastructure standard includes ",
+      "suffix": ";"
+    },
+    {
+      "label": "TECHNOLOGY",
+      "prefix": "Traffic is protected using ",
+      "suffix": ";"
+    },
+    {
+      "label": "TECHNOLOGY",
+      "prefix": "The system integrates with technology ",
+      "suffix": ";"
+    },
+    {
+      "label": "TECHNOLOGY",
+      "prefix": "Technology observed during network discovery: ",
+      "suffix": ";"
+    },
+    {
+      "label": "TECHNOLOGY",
+      "prefix": "The service exposes the ",
+      "suffix": " protocol;"
+    },
+    {
+      "label": "TECHNOLOGY",
+      "prefix": "Review configuration for ",
+      "suffix": ";"
+    },
+    {
+      "label": "TECHNOLOGY",
+      "prefix": "The platform component is based on ",
+      "suffix": ";"
+    },
+    {
+      "label": "THREAT_ACTOR",
+      "prefix": "Threat actor: ",
+      "suffix": ";"
+    },
+    {
+      "label": "THREAT_ACTOR",
+      "prefix": "The campaign is attributed to ",
+      "suffix": ";"
+    },
+    {
+      "label": "THREAT_ACTOR",
+      "prefix": "Threat intelligence tracks activity by ",
+      "suffix": ";"
+    },
+    {
+      "label": "THREAT_ACTOR",
+      "prefix": "The intrusion set associated with this report is ",
+      "suffix": ";"
+    },
+    {
+      "label": "THREAT_ACTOR",
+      "prefix": "Analysts linked the operation to ",
+      "suffix": ";"
+    },
+    {
+      "label": "THREAT_ACTOR",
+      "prefix": "The suspected adversary group is ",
+      "suffix": ";"
+    },
+    {
+      "label": "THREAT_ACTOR",
+      "prefix": "Attribution report names ",
+      "suffix": ";"
+    },
+    {
+      "label": "THREAT_ACTOR",
+      "prefix": "The actor profile for ",
+      "suffix": " was updated;"
+    },
+    {
+      "label": "THREAT_ACTOR",
+      "prefix": "Campaign operators identified as ",
+      "suffix": ";"
+    },
+    {
+      "label": "THREAT_ACTOR",
+      "prefix": "Threat group mentioned in the intelligence feed: ",
+      "suffix": ";"
+    },
+    {
+      "label": "VENDOR",
+      "prefix": "Software vendor: ",
+      "suffix": ";"
+    },
+    {
+      "label": "VENDOR",
+      "prefix": "The vendor ",
+      "suffix": " published a security notice;"
+    },
+    {
+      "label": "VENDOR",
+      "prefix": "The product is maintained by ",
+      "suffix": ";"
+    },
+    {
+      "label": "VENDOR",
+      "prefix": "Vendor advisory issued by ",
+      "suffix": ";"
+    },
+    {
+      "label": "VENDOR",
+      "prefix": "Contact ",
+      "suffix": " for the official security bulletin;"
+    },
+    {
+      "label": "VENDOR",
+      "prefix": "The manufacturer listed in the record is ",
+      "suffix": ";"
+    },
+    {
+      "label": "VENDOR",
+      "prefix": "Security support is provided by vendor ",
+      "suffix": ";"
+    },
+    {
+      "label": "VENDOR",
+      "prefix": "Vendor name in the asset catalog: ",
+      "suffix": ";"
+    },
+    {
+      "label": "VENDOR",
+      "prefix": "The package publisher is ",
+      "suffix": ";"
+    },
+    {
+      "label": "VENDOR",
+      "prefix": "A patch was released by ",
+      "suffix": ";"
+    },
+    {
+      "label": "VERSION",
+      "prefix": "Installed release number: ",
+      "suffix": ";"
+    },
+    {
+      "label": "VERSION",
+      "prefix": "The version currently deployed is ",
+      "suffix": ";"
+    },
+    {
+      "label": "VERSION",
+      "prefix": "Compare version ",
+      "suffix": " with the vendor's fixed release;"
+    },
+    {
+      "label": "VERSION",
+      "prefix": "Software version recorded by inventory: ",
+      "suffix": ";"
+    },
+    {
+      "label": "VERSION",
+      "prefix": "The package release is ",
+      "suffix": ";"
+    },
+    {
+      "label": "VERSION",
+      "prefix": "Version detected on the host equals ",
+      "suffix": ";"
+    },
+    {
+      "label": "VERSION",
+      "prefix": "Upgrade from release ",
+      "suffix": " to a patched version;"
+    },
+    {
+      "label": "VERSION",
+      "prefix": "The vulnerable version string is ",
+      "suffix": ";"
+    },
+    {
+      "label": "VERSION",
+      "prefix": "Current version: ",
+      "suffix": ";"
+    },
+    {
+      "label": "VERSION",
+      "prefix": "The installed build identifier is ",
+      "suffix": ";"
+    },
+    {
+      "label": "VULNERABILITY_TYPE",
+      "prefix": "Vulnerability class: ",
+      "suffix": ";"
+    },
+    {
+      "label": "VULNERABILITY_TYPE",
+      "prefix": "The detected weakness is ",
+      "suffix": ";"
+    },
+    {
+      "label": "VULNERABILITY_TYPE",
+      "prefix": "The security issue is categorized as ",
+      "suffix": ";"
+    },
+    {
+      "label": "VULNERABILITY_TYPE",
+      "prefix": "This finding describes ",
+      "suffix": ";"
+    },
+    {
+      "label": "VULNERABILITY_TYPE",
+      "prefix": "The exploit technique abuses ",
+      "suffix": ";"
+    },
+    {
+      "label": "VULNERABILITY_TYPE",
+      "prefix": "Classify the flaw as ",
+      "suffix": ";"
+    },
+    {
+      "label": "VULNERABILITY_TYPE",
+      "prefix": "The assessment identified a ",
+      "suffix": " weakness;"
+    },
+    {
+      "label": "VULNERABILITY_TYPE",
+      "prefix": "The vulnerability category recorded is ",
+      "suffix": ";"
+    },
+    {
+      "label": "VULNERABILITY_TYPE",
+      "prefix": "A security defect caused by ",
+      "suffix": " was reported;"
+    },
+    {
+      "label": "VULNERABILITY_TYPE",
+      "prefix": "The weakness taxonomy maps this issue to ",
+      "suffix": ";"
+    }
+  ]
+}

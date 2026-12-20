@@ -41,6 +41,16 @@ class ConversationRead(BaseModel):
     is_active: bool
     created_at: datetime
     updated_at: datetime
+    context_state: dict[str, object] | None = None
+
+
+
+class ConversationContextUpdate(BaseModel):
+    """Partial update for a conversation's backend-owned investigation context."""
+
+    active_asset_id: int | None = None
+    active_cve_id: str | None = None
+    active_finding_id: int | None = None
 
 
 class ChatMessageRead(BaseModel):

@@ -188,16 +188,27 @@ A passing unit/CI suite does not prove live provider synchronization, asset corr
 | Background work uses Celery/Redis | Keeps provider calls and scheduled scans away from interactive request latency |
 | Remediation recommendations do not execute automatically | Prevents an NLP recommendation from being mistaken for a performed or verified change |
 
-## 12. Known integration acceptance items
+## 12. Integration and release acceptance
 
-The current project evidence records successful Backend and Frontend CI for the dashboard implementation after its NVD tests were aligned to the bounded first-sync behavior. The following are still separate acceptance items and must not be inferred from a successful build:
+The Basel Day 3 platform work and Yussef Day 2/Day 3 NLP work are now present together on the integration branch, alongside the newer main Dashboard implementation. The integration commit is `76d2fe59ec10404eb707f13d836cede55a8410e1`.
 
-- Confirm all Basel Day 3 and Yussef Day 3 NLP code is integrated into the unified `main` tree and run the combined CI after the merge.
-- Validate the combined Compose graph, including NLP, API, PostgreSQL, Redis, Celery worker, and Celery Beat.
-- Verify authenticated Chat end-to-end against the live NLP service.
-- Verify that asset-aware applicability assessment uses an owned finding, its linked software version, validated evidence, and the intended CPE/version semantics.
-- Improve software inventory identity coverage before claiming comprehensive CVE-to-asset correlation. Unmapped packages must remain unmapped rather than receiving guessed CPE values.
+The following GitHub Actions checks passed on that exact commit:
+
+- Backend CI: Alembic migrations, Backend test suite, and Docker Compose configuration.
+- Frontend CI: deterministic dependency install, TypeScript validation, frontend tests, and production build.
+- NLP CI: dependency install, spaCy base model setup, reproducible model training, package compilation, Ruff, and the NLP test suite.
+
+These checks establish that the integrated source tree builds and passes its automated test suites. They do **not** by themselves establish a production deployment, independent model generalization, complete provider synchronization, or complete asset-correlation coverage.
+
+Remaining operational acceptance items:
+
+- Perform an authenticated browser-level Chat investigation through the Backend to the containerized NLP service, then verify the persisted assistant turn and conversation context.
+- Verify asset-aware applicability using a user-owned asset, a linked software version, provider-backed evidence, and exact product/version identity. Ambiguous or unmapped inventory must remain unresolved or require analyst review.
+- Improve software inventory CPE/package identity coverage before claiming comprehensive CVE-to-asset correlation. Never assign guessed CPE values.
 - Perform a clean test-data reset/seed process for demo runs; do not publish synthetic test rows as live vulnerability findings.
-- Complete a final browser-level smoke test on the integrated branch and record the exact commit tested.
+- Verify the integrated Compose stack in a fresh isolated environment, including API, PostgreSQL, Redis, NLP, Celery worker, and Celery Beat.
+- Complete production hardening separately: secure token/session handling, TLS and CORS policy, secret management and rotation, backup/restore, observability, dependency/image scanning, and authorization for platform-global operations.
 
-This architecture deliberately separates what the repository implements, what CI has verified, and what still requires a live integration or operational acceptance test.
+The current NVD initial sync is intentionally limited to a rolling 365-day window and split into API-compatible windows; it is not a full historical NVD catalog import. Provider data present in the catalog must not be described as proof that every installed package has been assessed.
+
+This architecture deliberately distinguishes implemented code, automated verification, live operational acceptance, and production-readiness work.

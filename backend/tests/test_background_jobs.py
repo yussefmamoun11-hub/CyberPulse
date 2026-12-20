@@ -480,6 +480,8 @@ def test_provider_sync_updates_job_status(
 ):
     updates = []
     provider_closed = []
+    provider_calls = []
+    current_time = task_module.datetime(2026, 12, 20, tzinfo=task_module.timezone.utc)
 
     class FakeDB:
         def close(self):
@@ -487,11 +489,13 @@ def test_provider_sync_updates_job_status(
 
     class FakeProvider:
         def fetch(self, **kwargs):
-            assert kwargs == {"sort_by": "publishDate"}
-            return [
-                {"native_id": "NVD-1"},
-                {"native_id": "NVD-2"},
-            ]
+            provider_calls.append(kwargs)
+            if len(provider_calls) == 1:
+                return [
+                    {"native_id": "NVD-1"},
+                    {"native_id": "NVD-2"},
+                ]
+            return []
 
         def close(self):
             provider_closed.append(True)
@@ -512,6 +516,7 @@ def test_provider_sync_updates_job_status(
         "_get_provider_last_synced_at",
         lambda provider_name: None,
     )
+    monkeypatch.setattr(task_module, "utcnow", lambda: current_time)
 
     monkeypatch.setattr(
         task_module,
@@ -526,6 +531,7 @@ def test_provider_sync_updates_job_status(
             "total": 2,
             "inserted": 2,
             "updated": 0,
+            "failed": 0,
         },
     )
 
@@ -537,6 +543,11 @@ def test_provider_sync_updates_job_status(
     assert result["status"] == "success"
     assert result["processed_records"] == 2
     assert result["failed_records"] == 0
+    assert len(provider_calls) == 4
+    assert all(
+        set(call) == {"last_mod_start_date", "last_mod_end_date"}
+        for call in provider_calls
+    )
 
     assert updates[0]["status"] == "running"
     assert updates[-1]["status"] == "success"
@@ -549,23 +560,27 @@ def test_provider_sync_updates_job_status(
 def test_provider_sync_reports_partial_success(
     monkeypatch,
 ):
+    provider_calls = []
+    updates = []
+    current_time = task_module.datetime(2026, 12, 20, tzinfo=task_module.timezone.utc)
+
     class FakeDB:
         def close(self):
             pass
 
     class FakeProvider:
         def fetch(self, **kwargs):
-            assert kwargs == {"sort_by": "publishDate"}
-            return [
-                {"native_id": "NVD-1"},
-                {"native_id": "NVD-2"},
-                {"native_id": "NVD-3"},
-            ]
+            provider_calls.append(kwargs)
+            if len(provider_calls) == 1:
+                return [
+                    {"native_id": "NVD-1"},
+                    {"native_id": "NVD-2"},
+                    {"native_id": "NVD-3"},
+                ]
+            return []
 
         def close(self):
             pass
-
-    updates = []
 
     monkeypatch.setitem(
         task_module.PROVIDERS,
@@ -583,6 +598,7 @@ def test_provider_sync_reports_partial_success(
         "_get_provider_last_synced_at",
         lambda provider_name: None,
     )
+    monkeypatch.setattr(task_module, "utcnow", lambda: current_time)
 
     monkeypatch.setattr(
         task_module,
@@ -608,6 +624,7 @@ def test_provider_sync_reports_partial_success(
     assert result["status"] == "partial_success"
     assert result["processed_records"] == 2
     assert result["failed_records"] == 1
+    assert len(provider_calls) == 4
 
     assert updates[-1]["status"] == "partial_success"
     assert updates[-1]["error_summary"] == (

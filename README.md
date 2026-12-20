@@ -1,132 +1,174 @@
 # CyberPulse
 
-CyberPulse is a cybersecurity intelligence platform for asset inventory, threat intelligence, vulnerability findings, applicability workflows and analyst conversations.
+**CyberPulse** is a cybersecurity intelligence and SOC workflow platform for asset inventory, threat intelligence, vulnerability triage, assessment evidence, and analyst operations.
 
-This branch, `yussef/platform-completion`, continues the verified Backend/platform work from `basel/platform-engineering` and adds the remaining platform APIs, Chat integration contract, frontend foundation and Dashboard data APIs. The NLP engine remains independently owned on `yussef/nlp-engineering`; the Dashboard UI feature is intended for `yussef/dashboard`.
+This repository contains the integrated academic/demo application: a FastAPI backend, PostgreSQL and Redis services, a React dashboard, threat-intelligence catalog and review workflows, and a local Red Team assessment-event pipeline.
+
+> **Project status:** Academic / portfolio demo release. The platform is suitable for demonstrations and further development, but it is not represented as a production-certified security product or a replacement for a full vulnerability scanner.
+
+## What is included
+
+- **Asset and software inventory** — register assets, technologies, and installed software versions.
+- **Threat intelligence** — provider integrations and an advisory catalog for sources such as CISA KEV, NVD, OSV, and GitHub Security Advisories, depending on provider sync configuration and availability.
+- **Vulnerability workflow** — vulnerability records, asset findings, evidence, alerts, remediation records, and verification workflows.
+- **SOC dashboard** — operational overview, recent activity, threat-intelligence status, and dashboard aggregations.
+- **Assessment evidence** — persisted Red Team assessment events, assessment activity, and a review queue for checks that need analyst attention.
+- **Verification center** — records used to track evidence-backed remediation verification.
+- **Analyst workspace and Chat integration** — authenticated application routes and persistent conversation APIs. Full NLP responses require the separate NLP inference service described below.
+
+## Important interpretation of security results
+
+Threat-intelligence advisories are **not automatically asset findings**. CyberPulse only promotes an advisory to an asset finding when the installed software identity and affected version can be matched using supported package/version-range or CPE evidence. Correlation coverage therefore depends on the quality and completeness of the asset inventory. An empty findings view does not prove that an asset has no vulnerabilities.
+
+Assessment events are evidence of checks performed by the authorized demo workflow. A PASS, REVIEW, SKIPPED, or ERROR assessment status must not be presented as a confirmed vulnerability finding by itself.
+
+Run Red Team demonstrations only against systems and assets you own or are explicitly authorized to test.
+
+## Architecture and technology
+
+- **Backend:** Python 3.11+, FastAPI, SQLAlchemy, Pydantic, Alembic, pytest.
+- **Data and jobs:** PostgreSQL 16, Redis 7, Celery.
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, and Recharts.
+- **Runtime:** Docker Compose.
+- **CI:** GitHub Actions for backend migration/tests/Compose validation and frontend typecheck/tests/production build.
 
 ## Repository structure
 
-- `backend/` — FastAPI, SQLAlchemy models, Pydantic schemas, Alembic migrations, background tasks and pytest suite.
-- `frontend/` — React, TypeScript, Vite and Tailwind CSS application, with protected routing, login and persistent Chat UI.
-- `docs/` — Backend/NLP and Dashboard contracts, dataset-rights documentation and platform handoff.
-- `.github/workflows/backend-ci.yml` — migrations, Backend tests and Docker Compose validation.
-- `.github/workflows/frontend-ci.yml` — TypeScript validation and frontend production build.
+```text
+backend/                 FastAPI application, models, schemas, migrations, jobs, tests
+frontend/                React application, dashboard, workspace and platform pages
+docs/                    API contracts and engineering documentation
+reports/                 Selected Red Team demo evidence and closeout reports
+.github/workflows/       Backend and frontend CI workflows
+docker-compose.yml       PostgreSQL, Redis, API and Celery worker
+.env.example             Environment-variable template (no real credentials)
+```
 
 ## Requirements
 
-- Docker Desktop with Docker Compose.
-- Python 3.11+ for local Backend development.
+- Docker Desktop with Docker Compose, or Docker Engine with the Compose plugin.
+- Python 3.11+ for local backend development.
 - Node.js 20.19+ or 22.12+ for frontend development.
-- PostgreSQL 16 and Redis 7 (provided by Docker Compose).
+- Git.
 
-## Environment setup
+## Configure the environment
 
-Create your local environment file:
+Create a local environment file:
 
-```powershell
-Copy-Item .env.example .env
+```bash
+cp .env.example .env
 ```
 
-Update `.env` as needed. Set a unique strong `SECRET_KEY`. Never commit `.env`, real API credentials or access tokens.
+Before starting the stack, set unique values for at least:
 
-Optional integration settings:
+- `POSTGRES_PASSWORD`
+- `SECRET_KEY`
 
-- `NVD_API_KEY` — NVD API key.
-- `GITHUB_TOKEN` — GitHub API token for higher/authorized rate limits.
-- `NLP_SERVICE_URL` — base URL of the separate NLP inference service.
-- `NLP_SERVICE_TIMEOUT_SECONDS` — inference timeout.
-- `NLP_SERVICE_INFERENCE_PATH` — defaults to `/api/v1/infer`.
+Do not commit `.env`, real API keys, access tokens, passwords, or private keys. The committed `.env.example` contains placeholders only.
 
-## Start the Backend
+Optional integrations:
 
-```powershell
+- `NVD_API_KEY` — NVD API access.
+- `GITHUB_TOKEN` — GitHub API access for advisory ingestion.
+- `NLP_SERVICE_URL` — base URL of the separately operated NLP inference service.
+- `NLP_SERVICE_TIMEOUT_SECONDS` and `NLP_SERVICE_INFERENCE_PATH` — NLP request settings.
+
+## Run the backend stack
+
+From the repository root:
+
+```bash
 docker compose up --build -d
 docker compose ps
 docker compose exec api alembic upgrade head
 ```
 
-The Backend API is available at `http://localhost:8000`.
+With the committed Compose defaults, the host endpoints are:
 
-Useful endpoints:
+| Service | Host address |
+|---|---|
+| Backend API | `http://localhost:8003` |
+| Swagger / OpenAPI UI | `http://localhost:8003/docs` |
+| Health check | `http://localhost:8003/health` |
+| PostgreSQL | `localhost:5436` |
+| Redis | `localhost:6381` |
 
-- Root: `http://localhost:8000/`
-- Health: `http://localhost:8000/health`
-- Swagger UI: `http://localhost:8000/docs`
-- OpenAPI: `http://localhost:8000/openapi.json`
+The API listens on port 8000 inside the container. Host ports can be changed through `API_PORT`, `POSTGRES_PORT`, and `REDIS_PORT` in `.env`.
 
-Stop services without deleting data:
+To stop containers without deleting the persistent database volume:
 
-```powershell
-docker compose down
+```bash
+docker compose stop
 ```
 
-**Warning:** `docker compose down -v` removes the PostgreSQL volume and permanently deletes the local database contents. Do not use it unless that data is intentionally disposable.
+`docker compose down` also removes the containers and network but preserves the named PostgreSQL volume. **Do not use `docker compose down -v` unless you intentionally want to delete the database volume and its contents.**
 
-For a custom local port, set `POSTGRES_PORT` in `.env` before starting Compose.
+## Run the frontend
+
+```bash
+cd frontend
+npm ci
+npm run typecheck
+npm test
+npm run build
+npm run dev
+```
+
+Vite serves the application at `http://localhost:5173`.
+
+The Vite proxy target is configurable with `VITE_API_PROXY_TARGET`. When Vite runs directly in WSL/on the host while the Compose API publishes port 8003, set this in `frontend/.env.local`:
+
+```dotenv
+VITE_API_PROXY_TARGET=http://127.0.0.1:8003
+```
+
+When Vite runs inside the same Docker network as the API, use the API container/service address and internal port instead.
+
+## Main application areas
+
+The authenticated frontend includes:
+
+- Dashboard — `/dashboard`
+- Chat — `/chat`
+- Asset and software inventory — `/assets`, `/software`
+- Vulnerabilities, findings, and evidence — `/vulnerabilities`, `/findings`, `/evidence`
+- Threat-intelligence workspace and catalog — `/threat-intelligence`, `/threat-intelligence/catalog`
+- Assessment activity and review queue — `/evidence/assessment-activity`, `/alerts/review-queue`
+- Verification center — `/verification-center`
+- Alerts, jobs, remediations, reports, and settings — their corresponding workspace routes.
 
 ## Backend development and tests
 
-```powershell
-Set-Location backend
+For local Python development:
+
+```bash
+cd backend
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+# Activate the virtual environment, then:
 python -m pip install -r requirements.txt
 alembic upgrade head
 pytest -q
 ```
 
-For Docker-based test execution:
+For a running Compose API container:
 
-```powershell
+```bash
 docker compose exec -T api pytest -q
 ```
 
-Current Backend platform includes authentication/user profile, asset management, technology/software-version management, vulnerability/finding/evidence APIs, four threat-intelligence provider adapters, Celery/Redis background jobs, alerts, remediation records, persistent Chat endpoints and Dashboard aggregations.
-
-## Frontend development
-
-```powershell
-Set-Location frontend
-Copy-Item .env.example .env
-npm install
-npm run typecheck
-npm run build
-npm run dev
-```
-
-The Vite application runs at `http://localhost:5173`. During development, `/api` requests are proxied to `http://127.0.0.1:8000`.
-
-The frontend currently provides login, protected routes, shared navigation, conversation list/history, message sending, loading/error states and a reserved Dashboard route. The detailed Dashboard panels are owned by Yussef on `yussef/dashboard`.
-
 ## NLP and Chat integration
 
-The Chat API persists the user's message before invoking NLP. It preserves the integer Backend conversation ID separately from the opaque NLP conversation ID and validates entity offsets/relation references. If NLP is unavailable or returns invalid data, the Backend reports an error and does not create a fabricated assistant response.
+The Chat backend supports a separately hosted NLP inference service using the configured `NLP_SERVICE_URL` and the `POST /api/v1/infer` contract. The NLP engine is maintained on its own development branch and is not bundled as a running inference service by the default Compose stack. Chat behavior that depends on NLP therefore requires that service to be configured and available.
 
-The separate NLP service must expose the agreed `POST /api/v1/infer` contract and be configured through `NLP_SERVICE_URL` before full assistant responses work.
+## CI workflows
 
-See [Chat API Contract](docs/CHAT_API_CONTRACT.md).
+GitHub Actions validate backend migrations, tests, and Compose configuration, and validate the frontend through TypeScript checks, tests, and a production build. The workflows are configured for the integration and active development branches.
 
-## Dashboard API
+## Branch strategy
 
-All Dashboard data endpoints require authentication and use real database records. Findings and alert data are scoped to the current user's assets. Provider sync health is platform-global because the current BackgroundJob model represents shared catalog synchronization.
+- `main` — integrated academic/demo release line.
+- `basel/platform-engineering` — original shared backend/platform development line.
+- `yussef/primary-dashboard` — dashboard and platform-completion implementation branch.
+- `yussef/nlp-engineering` — separately developed NLP engine.
 
-See [Dashboard API Contract](docs/DASHBOARD_API_CONTRACT.md).
-
-## Database migrations
-
-```powershell
-Set-Location backend
-alembic upgrade head
-alembic check
-```
-
-The finding applicability migration adds the fourth state without overloading the Finding workflow `status` field. Existing three-state meanings are preserved.
-
-## Branch ownership
-
-- `basel/platform-engineering` — original Backend/platform ownership.
-- `yussef/platform-completion` — verified continuation branch for completing the Backend/platform handoff.
-- `yussef/nlp-engineering` — NLP Engine.
-- `yussef/dashboard` — Dashboard UI feature module, created from the handed-off frontend foundation.
-
-Do not merge the NLP branch into the Backend completion branch blindly; the branches have distinct ownership and history. Integrate through reviewed pull requests after contract checks.
+Changes should move between branches through reviewed pull requests. Avoid force-pushing shared branches or merging the independent NLP branch without checking its integration contract.

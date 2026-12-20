@@ -760,7 +760,11 @@ def test_persist_advisory_with_missing_severity_and_summary(db_session):
 # NVD WORKER CHECKPOINT TESTS
 # =========================
 
-def test_nvd_initial_sync_uses_full_paginated_fetch(monkeypatch):
+def test_nvd_initial_sync_backfills_last_365_days_in_api_compatible_windows(
+    monkeypatch,
+):
+    current_time = datetime(2026, 12, 20, tzinfo=timezone.utc)
+
     class FakeQuery:
         def filter(self, *args):
             return self
@@ -780,6 +784,7 @@ def test_nvd_initial_sync_uses_full_paginated_fetch(monkeypatch):
 
     fake_db = FakeDB()
     monkeypatch.setattr(task_module, "SessionLocal", lambda: fake_db)
+    monkeypatch.setattr(task_module, "utcnow", lambda: current_time)
 
     class FakeProvider:
         def __init__(self):
@@ -787,14 +792,37 @@ def test_nvd_initial_sync_uses_full_paginated_fetch(monkeypatch):
 
         def fetch(self, **kwargs):
             self.calls.append(kwargs)
-            return [{"native_id": "CVE-2026-00001"}]
+            return [{"native_id": f"CVE-2026-{len(self.calls):05d}"}]
 
     provider = FakeProvider()
     records = task_module._fetch_records("nvd", provider)
 
-    assert records == [{"native_id": "CVE-2026-00001"}]
-    assert provider.calls == [{"sort_by": "publishDate"}]
+    assert len(records) == 4
+    assert len(provider.calls) == 4
     assert fake_db.closed is True
+
+    parsed_windows = [
+        (
+            datetime.fromisoformat(
+                call["last_mod_start_date"].replace("Z", "+00:00")
+            ),
+            datetime.fromisoformat(
+                call["last_mod_end_date"].replace("Z", "+00:00")
+            ),
+        )
+        for call in provider.calls
+    ]
+
+    expected_start = current_time - timedelta(days=365)
+    assert parsed_windows[0][0] == expected_start
+    assert parsed_windows[-1][1] == current_time
+
+    for start, end in parsed_windows:
+        assert end > start
+        assert end - start <= timedelta(days=120)
+
+    for previous, current in zip(parsed_windows, parsed_windows[1:]):
+        assert previous[1] == current[0]
 
 
 def test_nvd_incremental_sync_splits_windows_to_api_limit(monkeypatch):

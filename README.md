@@ -92,6 +92,7 @@ With the committed Compose defaults, the host endpoints are:
 | Health check | `http://localhost:8003/health` |
 | PostgreSQL | `localhost:5436` |
 | Redis | `localhost:6381` |
+| NLP inference service | `http://localhost:8001` |
 
 The API listens on port 8000 inside the container. Host ports can be changed through `API_PORT`, `POSTGRES_PORT`, and `REDIS_PORT` in `.env`.
 
@@ -158,7 +159,13 @@ docker compose exec -T api pytest -q
 
 ## NLP and Chat integration
 
-The Chat backend supports a separately hosted NLP inference service using the configured `NLP_SERVICE_URL` and the `POST /api/v1/infer` contract. The NLP engine is maintained on its own development branch and is not bundled as a running inference service by the default Compose stack. Chat behavior that depends on NLP therefore requires that service to be configured and available.
+The repository includes a separately containerized **CyberPulse NLP service** under `nlp_engine/`. Docker Compose builds the NLP image, trains its reproducible project-authored model artifacts, exposes its health endpoint on `http://localhost:8001/health`, and connects the Backend to it over the internal Compose network at `http://nlp:8001`.
+
+The primary inference contract is `POST /api/v1/infer`. Day 3 intelligence contracts also support evidence-backed applicability assessment, remediation recommendations, and verification assessment. The Backend remains the authority for identity, asset ownership, persisted findings, evidence, remediation records, and verification outcomes. NLP does not write directly to PostgreSQL.
+
+For standalone development, configure `NLP_SERVICE_URL` to the NLP service URL reachable from the Backend process. In Compose, the service URL is supplied internally and should not be changed to a host-published address.
+
+NLP training and evaluation assets are development baselines. The project-authored annotation set is used for reproducible builds; CyberNER and its upstream source corpora remain blocked by the dataset redistribution gate. Generated model binaries and unapproved dataset artifacts are not committed.
 
 ## CI workflows
 

@@ -1,10 +1,11 @@
-
 name: Backend CI
 
 on:
   push:
     branches:
+      - main
       - basel/platform-engineering
+      - yussef/primary-dashboard
       - yussef/platform-completion
     paths:
       - "backend/**"
@@ -13,7 +14,9 @@ on:
       - ".github/workflows/backend-ci.yml"
   pull_request:
     branches:
+      - main
       - basel/platform-engineering
+      - yussef/primary-dashboard
       - yussef/platform-completion
     paths:
       - "backend/**"
@@ -50,7 +53,7 @@ jobs:
     env:
       DATABASE_URL: postgresql+psycopg://cyberpulse:cyberpulse_password@localhost:5432/cyberpulse_db
       SECRET_KEY: ci-only-test-secret-key-not-for-production
-      RATE_LIMIT_ENABLED: "false" # CI integration tests are isolated; limiter policies have dedicated unit tests
+      RATE_LIMIT_ENABLED: "false"
       POSTGRES_USER: cyberpulse
       POSTGRES_PASSWORD: cyberpulse_password
       POSTGRES_DB: cyberpulse_db

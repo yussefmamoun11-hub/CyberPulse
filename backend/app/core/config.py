@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     THREAT_INTEL_TIMEOUT_SECONDS: float = 20.0
 
     CELERY_BROKER_URL: str = "redis://localhost:6379/0"
+    RATE_LIMIT_REDIS_URL: str | None = None
+    RATE_LIMIT_ENABLED: bool = True
     CELERY_RESULT_BACKEND: str = "redis://localhost:6379/1"
 
     CELERY_TASK_MAX_RETRIES: int = 3

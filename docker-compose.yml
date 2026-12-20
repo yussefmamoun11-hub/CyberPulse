@@ -4,10 +4,10 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-cyberpulse}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cyberpulse_password}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
       POSTGRES_DB: ${POSTGRES_DB:-cyberpulse_db}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "${POSTGRES_PORT:-5436}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -22,7 +22,7 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "${REDIS_PORT:-6381}:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -33,8 +33,12 @@ services:
     build:
       context: ./backend
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     environment:
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cyberpulse}:${POSTGRES_PASSWORD:-cyberpulse_password}@db:5432/${POSTGRES_DB:-cyberpulse_db}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cyberpulse}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/${POSTGRES_DB:-cyberpulse_db}
       SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set in .env}
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
       CELERY_BROKER_URL: redis://redis:6379/0
@@ -46,17 +50,22 @@ services:
       NLP_SERVICE_TIMEOUT_SECONDS: ${NLP_SERVICE_TIMEOUT_SECONDS:-30}
       NLP_SERVICE_INFERENCE_PATH: ${NLP_SERVICE_INFERENCE_PATH:-/api/v1/infer}
     ports:
-      - "8000:8000"
+      - "${API_PORT:-8003}:8000"
     depends_on:
       db:
         condition: service_healthy
       redis:
         condition: service_healthy
-
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
   celery_worker:
     build:
       context: ./backend
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     command:
       - celery
       - -A
@@ -64,7 +73,7 @@ services:
       - worker
       - --loglevel=INFO
     environment:
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cyberpulse}:${POSTGRES_PASSWORD:-cyberpulse_password}@db:5432/${POSTGRES_DB:-cyberpulse_db}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cyberpulse}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/${POSTGRES_DB:-cyberpulse_db}
       SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set in .env}
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/1

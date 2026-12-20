@@ -1,0 +1,125 @@
+.cp-shell {
+  --cp-shell-bg: #050608;
+  --cp-shell-side: #0b0d19;
+  --cp-shell-panel: #111523;
+  --cp-shell-border: #252a40;
+  --cp-shell-text: #e8eaf3;
+  --cp-shell-muted: #858ba4;
+  --cp-shell-purple: #8b5cf6;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  background: var(--cp-shell-bg);
+  color: var(--cp-shell-text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.cp-shell * { box-sizing: border-box; }
+.cp-shell button, .cp-shell input { font: inherit; }
+.cp-shell__sidebar {
+  height: 100vh;
+  min-height: 0;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0d1020, #090b15);
+  border-right: 1px solid var(--cp-shell-border);
+  overflow: hidden;
+  z-index: 30;
+}
+.cp-shell__brand {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 17px 18px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cp-shell__logo {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #9b6aff, #4b45c6);
+  box-shadow: 0 0 24px #8b5cf655;
+}
+.cp-shell__brand-copy, .cp-shell__account-copy { min-width: 0; display: flex; flex-direction: column; }
+.cp-shell__brand-copy strong { font-size: 18px; line-height: 1.2; }
+.cp-shell__brand-copy small { color: var(--cp-shell-muted); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; margin-top: 5px; }
+.cp-shell__nav { flex: 1; min-height: 0; overflow: auto; padding: 8px 12px 18px; scrollbar-width: thin; scrollbar-color: #41435c transparent; }
+.cp-shell__nav-group { margin: 4px 0 14px; }
+.cp-shell__group-title { margin: 0 0 7px; padding: 6px 11px 3px; color: #777d95; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.cp-shell__nav-link {
+  min-height: 42px;
+  margin: 3px 0;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #a5aac0;
+  font-size: 13px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.cp-shell__nav-link:hover { background: #ffffff0a; color: #fff; }
+.cp-shell__nav-link.is-active {
+  color: #fff;
+  background: linear-gradient(110deg, #5332ac99, #251a5666);
+  border-color: #7952db88;
+  box-shadow: 0 0 18px #7043d42b, inset 0 0 14px #8b5cf611;
+}
+.cp-shell__nav-icon { width: 18px; flex: none; text-align: center; font-size: 15px; color: #b19aff; }
+.cp-shell__account { display: flex; align-items: center; gap: 9px; padding: 13px 12px; border-top: 1px solid var(--cp-shell-border); background: #090b15; }
+.cp-shell__account-avatar, .cp-shell__avatar-button { display: grid; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #7b5cf6, #23b8d8); font-weight: 700; }
+.cp-shell__account-avatar { width: 34px; height: 34px; flex: none; font-size: 13px; }
+.cp-shell__account-copy { flex: 1; }
+.cp-shell__account-copy strong { max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.cp-shell__account-copy small { max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cp-shell-muted); font-size: 10px; margin-top: 3px; }
+.cp-shell__account > button { width: 30px; height: 30px; border: 1px solid var(--cp-shell-border); background: #ffffff08; color: #aab0c6; border-radius: 8px; cursor: pointer; }
+.cp-shell__main { min-width: 0; min-height: 100vh; display: flex; flex-direction: column; }
+.cp-shell__topbar { min-height: 66px; position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 15px; padding: 10px 24px; background: #08090df2; border-bottom: 1px solid #202334; backdrop-filter: blur(14px); }
+.cp-shell__topbar h1 { margin: 0; flex: 1; min-width: 140px; font-size: 19px; font-weight: 650; }
+.cp-shell__search { width: min(42vw, 520px); height: 42px; display: flex; align-items: center; gap: 9px; padding: 0 11px; border: 1px solid #323653; border-radius: 13px; background: #14182a; color: #aeb4cb; }
+.cp-shell__search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font-size: 12px; }
+.cp-shell__search input::placeholder { color: #777f9c; }
+.cp-shell__search button { border: 0; padding: 5px 8px; border-radius: 8px; background: #6e4bd0; color: #fff; font-size: 11px; cursor: pointer; }
+.cp-shell__icon-button, .cp-shell__avatar-button, .cp-shell__mobile-toggle { width: 42px; height: 42px; flex: none; border-radius: 13px; border: 1px solid #292e44; background: #111525; color: #c8cce0; cursor: pointer; }
+.cp-shell__icon-button { font-size: 18px; }
+.cp-shell__avatar-button { border: 0; border-radius: 50%; background: linear-gradient(135deg, #a16dff, #26c1df); color: #fff; font-weight: 700; }
+.cp-shell__mobile-toggle { display: none; }
+.cp-shell__content { min-width: 0; flex: 1; }
+.cp-shell__backdrop { display: none; }
+@media (max-width: 1050px) {
+  .cp-shell { grid-template-columns: 230px minmax(0, 1fr); }
+  .cp-shell__topbar { padding-inline: 16px; }
+  .cp-shell__topbar h1 { font-size: 17px; }
+  .cp-shell__search { width: min(36vw, 420px); }
+}
+@media (max-width: 760px) {
+  .cp-shell { display: block; }
+  .cp-shell__sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: min(290px, 86vw); height: 100dvh; transform: translateX(-105%); transition: transform .2s ease; box-shadow: 16px 0 50px #0008; }
+  .cp-shell__sidebar.is-open { transform: translateX(0); }
+  .cp-shell__backdrop { display: block; position: fixed; inset: 0; z-index: 25; border: 0; background: #0009; }
+  .cp-shell__mobile-toggle { display: block; }
+  .cp-shell__topbar { gap: 9px; padding: 9px 12px; }
+  .cp-shell__topbar h1 { min-width: 0; font-size: 15px; }
+  .cp-shell__search { width: auto; flex: 1; }
+  .cp-shell__search button { display: none; }
+  .cp-shell__icon-button { display: none; }
+  .cp-shell__avatar-button { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-shell *, .cp-shell *::before, .cp-shell *::after { transition: none !important; }
+}

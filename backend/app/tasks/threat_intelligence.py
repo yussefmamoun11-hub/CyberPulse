@@ -215,11 +215,19 @@ def _fetch_nvd_records(provider):
 
     # First run: perform the provider's paginated full catalog fetch.
     if last_synced_at is None:
-        # The NVD recommends publish-date sorting for initial offset
-        # pagination so newly published CVEs are less likely to shift
-        # between pages while the initial catalog is being populated.
-        return provider.fetch(sort_by="publishDate")
-
+        # Initial backfill is deliberately bounded to the last 365 days.
+        # NVD API 2.0 is already ordered; do not send the legacy sortBy parameter.
+        end = utcnow()
+        start = end - timedelta(days=365)
+        records = []
+        for window_start, window_end in _nvd_sync_windows(start, end):
+            records.extend(
+                provider.fetch(
+                    last_mod_start_date=_format_nvd_timestamp(window_start),
+                    last_mod_end_date=_format_nvd_timestamp(window_end),
+                )
+            )
+        return records
     end = utcnow()
     if last_synced_at.tzinfo is None:
         last_synced_at = last_synced_at.replace(tzinfo=timezone.utc)

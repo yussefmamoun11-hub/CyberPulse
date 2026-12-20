@@ -1,0 +1,12 @@
+{
+  "cve_ids_requested": 1861,
+  "nvd_records_returned": 1861,
+  "records_inserted": 1861,
+  "records_updated": 0,
+  "database_failures": 0,
+  "cves_without_nvd_record": 0,
+  "job_id": "16eeda64-44d7-4355-bcc9-e54092a78173",
+  "api_requests": 19,
+  "api_key_configured": false,
+  "status": "success"
+}

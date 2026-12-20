@@ -1,0 +1,14 @@
+{
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2025-12345",
+        "descriptions": [{"lang": "en", "value": "CyberPulse integrity test fixture"}],
+        "metrics": {},
+        "references": [],
+        "published": "2025-01-01T00:00:00.000Z",
+        "lastModified": "2025-01-02T00:00:00.000Z"
+      }
+    }
+  ]
+}

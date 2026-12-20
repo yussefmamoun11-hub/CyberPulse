@@ -155,21 +155,9 @@ export function ChatPage() {
   }
 
   return (
-    <div className="flex h-screen min-h-[620px] flex-col">
-      <header className="flex items-center justify-between border-b border-cyber-border px-6 py-5">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyber-cyan">
-            Intelligence workspace
-          </p>
-          <h1 className="mt-1 text-xl font-semibold">AI Security Assistant</h1>
-        </div>
-        <span className="hidden rounded-full border border-cyber-border px-3 py-1.5 text-xs text-cyber-muted sm:inline-flex">
-          Connected to CyberPulse API
-        </span>
-      </header>
-
+    <div className="flex h-[calc(100vh-66px)] min-h-[560px] flex-col">
       <div className="grid min-h-0 flex-1 md:grid-cols-[280px_minmax(0,1fr)]">
-        <aside className="flex max-h-56 flex-col border-b border-cyber-border bg-cyber-panel/60 md:max-h-none md:border-b-0 md:border-r">
+        <aside className="flex max-h-56 flex-col border-b border-cyber-border bg-[#111523]/80 md:max-h-none md:border-b-0 md:border-r">
           <div className="flex items-center justify-between px-4 py-4">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyber-muted">
               Conversations
@@ -177,7 +165,7 @@ export function ChatPage() {
             <button
               type="button"
               onClick={handleNewConversation}
-              className="rounded-lg bg-cyan-400/10 px-3 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20"
+              className="rounded-lg bg-violet-400/10 px-3 py-2 text-xs font-semibold text-violet-200 transition hover:bg-cyan-400/20"
             >
               + New chat
             </button>
@@ -196,7 +184,7 @@ export function ChatPage() {
                   type="button"
                   key={conversation.id}
                   onClick={() => void openConversation(conversation)}
-                  className={`w-full rounded-xl px-3 py-3 text-left transition ${activeConversation?.id === conversation.id ? "bg-cyan-400/10 text-cyan-100" : "text-slate-400 hover:bg-white/5 hover:text-slate-100"}`}
+                  className={`w-full rounded-xl px-3 py-3 text-left transition ${activeConversation?.id === conversation.id ? "bg-violet-400/10 text-violet-100" : "text-slate-400 hover:bg-white/5 hover:text-slate-100"}`}
                 >
                   <span className="block truncate text-sm font-medium">
                     {conversation.title}
@@ -220,7 +208,7 @@ export function ChatPage() {
           <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8">
             {!activeConversation ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
-                <div className="grid size-14 place-items-center rounded-2xl border border-cyber-border bg-cyber-panel text-2xl text-cyber-cyan">
+                <div className="grid size-14 place-items-center rounded-2xl border border-cyber-border bg-[#111523] text-2xl text-violet-300">
                   ✦
                 </div>
                 <h2 className="mt-5 text-lg font-semibold">Start a security investigation</h2>
@@ -231,7 +219,7 @@ export function ChatPage() {
                 <button
                   type="button"
                   onClick={handleNewConversation}
-                  className="mt-5 rounded-xl bg-cyber-cyan px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-cyan-200"
+                  className="mt-5 rounded-xl bg-violet-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-violet-300"
                 >
                   Create conversation
                 </button>
@@ -255,12 +243,12 @@ export function ChatPage() {
                     className={`flex gap-3 ${message.sender === "user" ? "flex-row-reverse" : "flex-row"}`}
                   >
                     <div
-                      className={`grid size-8 shrink-0 place-items-center rounded-xl text-xs font-bold ${message.sender === "user" ? "bg-slate-700 text-slate-100" : "bg-cyan-400/10 text-cyber-cyan"}`}
+                      className={`grid size-8 shrink-0 place-items-center rounded-xl text-xs font-bold ${message.sender === "user" ? "bg-slate-700 text-slate-100" : "bg-violet-400/10 text-violet-300"}`}
                     >
                       {message.sender === "user" ? "U" : "AI"}
                     </div>
                     <div
-                      className={`max-w-[85%] rounded-2xl px-4 py-3 ${message.sender === "user" ? "bg-cyan-400/10 text-cyan-50" : "border border-cyber-border bg-cyber-panel text-slate-200"}`}
+                      className={`max-w-[85%] rounded-2xl px-4 py-3 ${message.sender === "user" ? "bg-violet-400/10 text-violet-50" : "border border-cyber-border bg-[#111523] text-slate-200"}`}
                     >
                       <p className="whitespace-pre-wrap text-sm leading-6">
                         {message.content}
@@ -278,7 +266,7 @@ export function ChatPage() {
                     className="flex items-center gap-3 text-xs text-cyber-muted"
                     role="status"
                   >
-                    <span className="size-2 animate-pulse rounded-full bg-cyber-cyan" />
+                    <span className="size-2 animate-pulse rounded-full bg-violet-500" />
                     CyberPulse is analyzing your message...
                   </div>
                 )}
@@ -289,9 +277,9 @@ export function ChatPage() {
 
           <form
             onSubmit={handleSubmit}
-            className="border-t border-cyber-border bg-cyber-panel/60 px-4 py-4 sm:px-8"
+            className="border-t border-cyber-border bg-[#111523]/80 px-4 py-4 sm:px-8"
           >
-            <div className="mx-auto flex max-w-3xl items-end gap-3 rounded-2xl border border-cyber-border bg-cyber-canvas p-2 focus-within:border-cyber-cyan/60">
+            <div className="mx-auto flex max-w-3xl items-end gap-3 rounded-2xl border border-cyber-border bg-[#080a11] p-2 focus-within:border-violet-400/60">
               <textarea
                 rows={1}
                 value={draft}
@@ -313,7 +301,7 @@ export function ChatPage() {
               <button
                 type="submit"
                 disabled={!activeConversation || !draft.trim() || sending}
-                className="mb-1 rounded-xl bg-cyber-cyan px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200 disabled:cursor-not-allowed disabled:opacity-40"
+                className="mb-1 rounded-xl bg-violet-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-violet-300 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {sending ? "..." : "Send"}
               </button>

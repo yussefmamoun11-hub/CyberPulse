@@ -13,3 +13,4 @@ pwdlib[argon2]
 PyJWT
 email-validator
 celery[redis]>=5.4,<6
+redis>=5,<7

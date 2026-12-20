@@ -7,6 +7,7 @@ from app.models.vulnerabilities_and_findings import (
     ThreatIntelligenceSource,
     Vulnerability,
 )
+from app.models.security_events import SecurityEvent
 from app.models.conversations_and_actions import (
     Alert,
     Conversation,
@@ -31,4 +32,5 @@ __all__ = [
     "Alert",
     "RemediationRecord",
     "VerificationRecord",
+    "SecurityEvent",
 ]

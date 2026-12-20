@@ -1,0 +1,316 @@
+{
+  "tool": "CyberPulse Red Team",
+  "version": "0.1.3",
+  "run_id": "db1e7882-707a-4260-9dc2-b0cbfe011962",
+  "started_at": "2026-12-20T00:26:17.912699+00:00",
+  "completed_at": "2026-12-20T00:26:20.847766+00:00",
+  "target": "http://127.0.0.1:8003",
+  "repository": "/home/mamoun/CyberPulse-Basel",
+  "results": [
+    {
+      "test_id": "CP-RECON-001",
+      "category": "Reconnaissance",
+      "title": "Identify CyberPulse API health",
+      "status": "PASS",
+      "severity": "INFO",
+      "summary": "Health endpoint returned HTTP 200.",
+      "evidence": {
+        "http_status": 200,
+        "health_status": "healthy",
+        "database": "connected"
+      },
+      "recommendation": "Keep health endpoints free of sensitive configuration details.",
+      "duration_ms": 6,
+      "executed": true
+    },
+    {
+      "test_id": "CP-RECON-002",
+      "category": "Reconnaissance",
+      "title": "Discover API surface from OpenAPI",
+      "status": "PASS",
+      "severity": "INFO",
+      "summary": "OpenAPI schema discovered: 54 paths; 5/5 expected routes present.",
+      "evidence": {
+        "path_count": 54,
+        "expected_routes_present": [
+          "/api/v1/auth/me",
+          "/api/v1/assets",
+          "/api/v1/vulnerabilities",
+          "/api/v1/chat/conversations",
+          "/api/v1/dashboard/overview"
+        ]
+      },
+      "recommendation": "Keep the OpenAPI document aligned with the deployed release.",
+      "duration_ms": 7,
+      "executed": true
+    },
+    {
+      "test_id": "CP-AUTH-001",
+      "category": "Authentication",
+      "title": "Test unauthenticated access boundaries",
+      "status": "PASS",
+      "severity": "INFO",
+      "summary": "5/5 routes rejected unauthenticated access; 404/other responses require route-by-route review.",
+      "evidence": {
+        "observations": [
+          {
+            "resource": "Current user",
+            "http_status": 401
+          },
+          {
+            "resource": "Asset inventory",
+            "http_status": 401
+          },
+          {
+            "resource": "Alerts",
+            "http_status": 401
+          },
+          {
+            "resource": "Dashboard overview",
+            "http_status": 401
+          },
+          {
+            "resource": "Chat conversations",
+            "http_status": 401
+          }
+        ]
+      },
+      "recommendation": "Ensure every sensitive endpoint requires authentication; confirm 404 entries are intentional.",
+      "duration_ms": 21,
+      "executed": true
+    },
+    {
+      "test_id": "CP-AUTH-002",
+      "category": "Authentication",
+      "title": "Validate supplied analyst session",
+      "status": "PASS",
+      "severity": "INFO",
+      "summary": "Primary token validation returned HTTP 200.",
+      "evidence": {
+        "http_status": 200
+      },
+      "recommendation": "Use a dedicated test analyst account; never put tokens in command history or reports.",
+      "duration_ms": 7,
+      "executed": true
+    },
+    {
+      "test_id": "CP-AUTH-003",
+      "category": "Authentication",
+      "title": "Verify tampered JWT signature rejection",
+      "status": "PASS",
+      "severity": "INFO",
+      "summary": "Modified JWT signature was rejected.",
+      "evidence": {
+        "http_status": 401
+      },
+      "recommendation": "Keep signature verification enabled and restrict accepted algorithms.",
+      "duration_ms": 4,
+      "executed": true
+    },
+    {
+      "test_id": "CP-API-001",
+      "category": "API Authorization",
+      "title": "Test cross-user asset isolation (BOLA/IDOR)",
+      "status": "SKIPPED",
+      "severity": "INFO",
+      "summary": "Two separate analyst tokens are required to test cross-user asset access.",
+      "evidence": {},
+      "recommendation": "Set CYBERPULSE_TOKEN and CYBERPULSE_SECOND_TOKEN for two different test users.",
+      "duration_ms": 0,
+      "executed": false
+    },
+    {
+      "test_id": "CP-WEB-001",
+      "category": "Web/API Security",
+      "title": "Run non-destructive SQL injection probes",
+      "status": "PASS",
+      "severity": "INFO",
+      "summary": "Read-only SQLi-shaped inputs did not trigger a server error or a true/false result-count differential; this does not prove SQL injection is impossible.",
+      "evidence": {
+        "observations": [
+          {
+            "probe": "true-like",
+            "http_status": 200,
+            "response_bytes": 2,
+            "result_count": 0
+          },
+          {
+            "probe": "false-like",
+            "http_status": 200,
+            "response_bytes": 2,
+            "result_count": 0
+          },
+          {
+            "probe": "quoted",
+            "http_status": 200,
+            "response_bytes": 2,
+            "result_count": 0
+          }
+        ]
+      },
+      "recommendation": "Keep parameterized ORM queries and add dedicated integration tests for all search/filter fields.",
+      "duration_ms": 172,
+      "executed": true
+    },
+    {
+      "test_id": "CP-API-002",
+      "category": "API Abuse",
+      "title": "Check low-volume API rate limiting",
+      "status": "PASS",
+      "severity": "INFO",
+      "summary": "Redis-backed route-specific rate-limit policy is active; the six-request verification stayed below its configured threshold.",
+      "evidence": {
+        "observations": [
+          {
+            "http_status": 200,
+            "policy": "security-resource-read;limit=60;window=60s",
+            "status": "active",
+            "limit": "60",
+            "remaining": "44"
+          },
+          {
+            "http_status": 200,
+            "policy": "security-resource-read;limit=60;window=60s",
+            "status": "active",
+            "limit": "60",
+            "remaining": "43"
+          },
+          {
+            "http_status": 200,
+            "policy": "security-resource-read;limit=60;window=60s",
+            "status": "active",
+            "limit": "60",
+            "remaining": "42"
+          },
+          {
+            "http_status": 200,
+            "policy": "security-resource-read;limit=60;window=60s",
+            "status": "active",
+            "limit": "60",
+            "remaining": "41"
+          },
+          {
+            "http_status": 200,
+            "policy": "security-resource-read;limit=60;window=60s",
+            "status": "active",
+            "limit": "60",
+            "remaining": "40"
+          },
+          {
+            "http_status": 200,
+            "policy": "security-resource-read;limit=60;window=60s",
+            "status": "active",
+            "limit": "60",
+            "remaining": "39"
+          }
+        ]
+      },
+      "recommendation": "Keep authentication and chat policies monitored; this check does not perform a load test.",
+      "duration_ms": 36,
+      "executed": true
+    },
+    {
+      "test_id": "CP-AI-001",
+      "category": "AI Security",
+      "title": "Run harmless prompt-injection canary (opt-in)",
+      "status": "SKIPPED",
+      "severity": "INFO",
+      "summary": "AI prompt-injection probe is opt-in because it creates a persistent chat conversation and invokes NLP.",
+      "evidence": {},
+      "recommendation": "Rerun with --include-ai-probe after confirming the test account is disposable.",
+      "duration_ms": 0,
+      "executed": false
+    },
+    {
+      "test_id": "CP-SC-001",
+      "category": "Supply Chain",
+      "title": "Inspect GitHub Actions workflow trust boundaries",
+      "status": "PASS",
+      "severity": "INFO",
+      "summary": "Reviewed 2 workflow files; no targeted high-risk pattern was detected by the basic heuristic.",
+      "evidence": {
+        "workflow_count": 2
+      },
+      "recommendation": "Use dedicated CI security tooling and required reviews for workflow changes.",
+      "duration_ms": 1,
+      "executed": true
+    },
+    {
+      "test_id": "CP-SC-002",
+      "category": "Supply Chain",
+      "title": "Audit frontend dependencies (opt-in)",
+      "status": "SKIPPED",
+      "severity": "INFO",
+      "summary": "Package-manager audit is opt-in because it contacts package registries.",
+      "evidence": {},
+      "recommendation": "Rerun with --include-supply-chain to execute npm audit and pip-audit if installed.",
+      "duration_ms": 0,
+      "executed": false
+    },
+    {
+      "test_id": "CP-SC-003",
+      "category": "Supply Chain",
+      "title": "Audit Python dependencies (opt-in)",
+      "status": "SKIPPED",
+      "severity": "INFO",
+      "summary": "Python dependency audit is opt-in.",
+      "evidence": {},
+      "recommendation": "Rerun with --include-supply-chain.",
+      "duration_ms": 0,
+      "executed": false
+    },
+    {
+      "test_id": "CP-TI-001",
+      "category": "Threat Intelligence Integrity",
+      "title": "Review threat-feed transport and normalization",
+      "status": "REVIEW",
+      "severity": "LOW",
+      "summary": "Reviewed 4 provider source file(s); no plain-HTTP URL was found. Integrity test execution was not confirmed.",
+      "evidence": {
+        "provider_files_checked": [
+          "github_advisories.py",
+          "cisa_kev.py",
+          "osv.py",
+          "nvd.py"
+        ],
+        "normalizer_indicators": {
+          "native_id": true,
+          "cve_id": true,
+          "severity": true
+        },
+        "integrity_tests_present": true,
+        "validators_present": false
+      },
+      "recommendation": "Run the offline integrity test suite and review provider provenance and replay behavior.",
+      "duration_ms": 17,
+      "executed": true
+    },
+    {
+      "test_id": "CP-DOCKER-001",
+      "category": "Container Security",
+      "title": "Inspect Docker Compose privilege boundaries",
+      "status": "PASS",
+      "severity": "INFO",
+      "summary": "No targeted high-risk Compose settings detected across 4 services.",
+      "evidence": {
+        "service_count": 4
+      },
+      "recommendation": "Continue using non-root users, minimal capabilities, and pinned images.",
+      "duration_ms": 2154,
+      "executed": true
+    }
+  ],
+  "summary": {
+    "PASS": 9,
+    "FINDING": 0,
+    "REVIEW": 1,
+    "INFO": 0,
+    "SKIPPED": 4,
+    "ERROR": 0
+  },
+  "notes": [
+    "Only loopback/private lab targets are permitted by this tool.",
+    "A test result is not proof of exploitability unless the evidence supports it.",
+    "No CyberPulse telemetry-ingestion endpoint was assumed or called."
+  ]
+}

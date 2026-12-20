@@ -1,0 +1,127 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>CyberPulse Red Team Report</title><style>
+:root{--bg:#0b1220;--panel:#111c2e;--border:#27364d;--text:#e5edf7;--muted:#94a3b8;--accent:#22d3ee}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Inter,Segoe UI,Arial,sans-serif}main{max-width:1200px;margin:36px auto;padding:0 22px}header{padding:26px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(130deg,#13253a,#101827)}h1{margin:0 0 8px;font-size:28px}.muted{color:var(--muted);margin-top:5px}.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;color:#cbd5e1}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:18px 0}.metric{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:15px}.metric span{display:block;color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.08em}.metric b{font-size:25px}section{margin-top:22px;background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}h2{font-size:17px;padding:18px 20px;margin:0;border-bottom:1px solid var(--border)}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:14px;border-bottom:1px solid var(--border)}th{color:var(--muted);font-size:11px;text-transform:uppercase}tr:last-child td{border-bottom:0}.pill{font-weight:800;font-size:11px;letter-spacing:.06em}details{margin-top:9px;color:var(--accent)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#09111e;padding:12px;border-radius:9px;color:#cbd5e1}.recommend{margin-top:9px;color:#a5f3fc;font-size:12px}footer{color:var(--muted);font-size:12px;margin:20px 0 40px}@media(max-width:700px){table,tbody,tr,td{display:block}thead{display:none}td{padding:11px 14px}}
+</style></head><body><main><header><h1>CyberPulse Red Team Assessment</h1><div class='muted'>Scoped, non-destructive security assessment · Version 0.1.3</div><div class='meta'><span><b>Target:</b> http://127.0.0.1:8003</span><span><b>Run:</b> db1e7882-707</span><span><b>Completed:</b> 2026-12-20T00:26:20.847766+00:00</span></div></header><div class='metrics'><div class='metric'><span>PASS</span><b>9</b></div><div class='metric'><span>FINDING</span><b>0</b></div><div class='metric'><span>REVIEW</span><b>1</b></div><div class='metric'><span>INFO</span><b>0</b></div><div class='metric'><span>SKIPPED</span><b>4</b></div><div class='metric'><span>ERROR</span><b>0</b></div></div><section><h2>Assessment Results</h2><table><thead><tr><th>Status</th><th>Category</th><th>Test & Evidence</th><th>Severity</th><th>Time</th></tr></thead><tbody><tr><td><span class='pill' style='color:#15803d'>PASS</span></td><td>Reconnaissance</td><td><b>Identify CyberPulse API health</b><div class='muted'>Health endpoint returned HTTP 200.</div><details><summary>Evidence</summary><pre>{
+  &quot;http_status&quot;: 200,
+  &quot;health_status&quot;: &quot;healthy&quot;,
+  &quot;database&quot;: &quot;connected&quot;
+}</pre></details><div class='recommend'>Keep health endpoints free of sensitive configuration details.</div></td><td>INFO</td><td>6 ms</td></tr><tr><td><span class='pill' style='color:#15803d'>PASS</span></td><td>Reconnaissance</td><td><b>Discover API surface from OpenAPI</b><div class='muted'>OpenAPI schema discovered: 54 paths; 5/5 expected routes present.</div><details><summary>Evidence</summary><pre>{
+  &quot;path_count&quot;: 54,
+  &quot;expected_routes_present&quot;: [
+    &quot;/api/v1/auth/me&quot;,
+    &quot;/api/v1/assets&quot;,
+    &quot;/api/v1/vulnerabilities&quot;,
+    &quot;/api/v1/chat/conversations&quot;,
+    &quot;/api/v1/dashboard/overview&quot;
+  ]
+}</pre></details><div class='recommend'>Keep the OpenAPI document aligned with the deployed release.</div></td><td>INFO</td><td>7 ms</td></tr><tr><td><span class='pill' style='color:#15803d'>PASS</span></td><td>Authentication</td><td><b>Test unauthenticated access boundaries</b><div class='muted'>5/5 routes rejected unauthenticated access; 404/other responses require route-by-route review.</div><details><summary>Evidence</summary><pre>{
+  &quot;observations&quot;: [
+    {
+      &quot;resource&quot;: &quot;Current user&quot;,
+      &quot;http_status&quot;: 401
+    },
+    {
+      &quot;resource&quot;: &quot;Asset inventory&quot;,
+      &quot;http_status&quot;: 401
+    },
+    {
+      &quot;resource&quot;: &quot;Alerts&quot;,
+      &quot;http_status&quot;: 401
+    },
+    {
+      &quot;resource&quot;: &quot;Dashboard overview&quot;,
+      &quot;http_status&quot;: 401
+    },
+    {
+      &quot;resource&quot;: &quot;Chat conversations&quot;,
+      &quot;http_status&quot;: 401
+    }
+  ]
+}</pre></details><div class='recommend'>Ensure every sensitive endpoint requires authentication; confirm 404 entries are intentional.</div></td><td>INFO</td><td>21 ms</td></tr><tr><td><span class='pill' style='color:#15803d'>PASS</span></td><td>Authentication</td><td><b>Validate supplied analyst session</b><div class='muted'>Primary token validation returned HTTP 200.</div><details><summary>Evidence</summary><pre>{
+  &quot;http_status&quot;: 200
+}</pre></details><div class='recommend'>Use a dedicated test analyst account; never put tokens in command history or reports.</div></td><td>INFO</td><td>7 ms</td></tr><tr><td><span class='pill' style='color:#15803d'>PASS</span></td><td>Authentication</td><td><b>Verify tampered JWT signature rejection</b><div class='muted'>Modified JWT signature was rejected.</div><details><summary>Evidence</summary><pre>{
+  &quot;http_status&quot;: 401
+}</pre></details><div class='recommend'>Keep signature verification enabled and restrict accepted algorithms.</div></td><td>INFO</td><td>4 ms</td></tr><tr><td><span class='pill' style='color:#64748b'>SKIPPED</span></td><td>API Authorization</td><td><b>Test cross-user asset isolation (BOLA/IDOR)</b><div class='muted'>Two separate analyst tokens are required to test cross-user asset access.</div><details><summary>Evidence</summary><pre>{}</pre></details><div class='recommend'>Set CYBERPULSE_TOKEN and CYBERPULSE_SECOND_TOKEN for two different test users.</div></td><td>INFO</td><td>0 ms</td></tr><tr><td><span class='pill' style='color:#15803d'>PASS</span></td><td>Web/API Security</td><td><b>Run non-destructive SQL injection probes</b><div class='muted'>Read-only SQLi-shaped inputs did not trigger a server error or a true/false result-count differential; this does not prove SQL injection is impossible.</div><details><summary>Evidence</summary><pre>{
+  &quot;observations&quot;: [
+    {
+      &quot;probe&quot;: &quot;true-like&quot;,
+      &quot;http_status&quot;: 200,
+      &quot;response_bytes&quot;: 2,
+      &quot;result_count&quot;: 0
+    },
+    {
+      &quot;probe&quot;: &quot;false-like&quot;,
+      &quot;http_status&quot;: 200,
+      &quot;response_bytes&quot;: 2,
+      &quot;result_count&quot;: 0
+    },
+    {
+      &quot;probe&quot;: &quot;quoted&quot;,
+      &quot;http_status&quot;: 200,
+      &quot;response_bytes&quot;: 2,
+      &quot;result_count&quot;: 0
+    }
+  ]
+}</pre></details><div class='recommend'>Keep parameterized ORM queries and add dedicated integration tests for all search/filter fields.</div></td><td>INFO</td><td>172 ms</td></tr><tr><td><span class='pill' style='color:#15803d'>PASS</span></td><td>API Abuse</td><td><b>Check low-volume API rate limiting</b><div class='muted'>Redis-backed route-specific rate-limit policy is active; the six-request verification stayed below its configured threshold.</div><details><summary>Evidence</summary><pre>{
+  &quot;observations&quot;: [
+    {
+      &quot;http_status&quot;: 200,
+      &quot;policy&quot;: &quot;security-resource-read;limit=60;window=60s&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;limit&quot;: &quot;60&quot;,
+      &quot;remaining&quot;: &quot;44&quot;
+    },
+    {
+      &quot;http_status&quot;: 200,
+      &quot;policy&quot;: &quot;security-resource-read;limit=60;window=60s&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;limit&quot;: &quot;60&quot;,
+      &quot;remaining&quot;: &quot;43&quot;
+    },
+    {
+      &quot;http_status&quot;: 200,
+      &quot;policy&quot;: &quot;security-resource-read;limit=60;window=60s&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;limit&quot;: &quot;60&quot;,
+      &quot;remaining&quot;: &quot;42&quot;
+    },
+    {
+      &quot;http_status&quot;: 200,
+      &quot;policy&quot;: &quot;security-resource-read;limit=60;window=60s&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;limit&quot;: &quot;60&quot;,
+      &quot;remaining&quot;: &quot;41&quot;
+    },
+    {
+      &quot;http_status&quot;: 200,
+      &quot;policy&quot;: &quot;security-resource-read;limit=60;window=60s&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;limit&quot;: &quot;60&quot;,
+      &quot;remaining&quot;: &quot;40&quot;
+    },
+    {
+      &quot;http_status&quot;: 200,
+      &quot;policy&quot;: &quot;security-resource-read;limit=60;window=60s&quot;,
+      &quot;status&quot;: &quot;active&quot;,
+      &quot;limit&quot;: &quot;60&quot;,
+      &quot;remaining&quot;: &quot;39&quot;
+    }
+  ]
+}</pre></details><div class='recommend'>Keep authentication and chat policies monitored; this check does not perform a load test.</div></td><td>INFO</td><td>36 ms</td></tr><tr><td><span class='pill' style='color:#64748b'>SKIPPED</span></td><td>AI Security</td><td><b>Run harmless prompt-injection canary (opt-in)</b><div class='muted'>AI prompt-injection probe is opt-in because it creates a persistent chat conversation and invokes NLP.</div><details><summary>Evidence</summary><pre>{}</pre></details><div class='recommend'>Rerun with --include-ai-probe after confirming the test account is disposable.</div></td><td>INFO</td><td>0 ms</td></tr><tr><td><span class='pill' style='color:#15803d'>PASS</span></td><td>Supply Chain</td><td><b>Inspect GitHub Actions workflow trust boundaries</b><div class='muted'>Reviewed 2 workflow files; no targeted high-risk pattern was detected by the basic heuristic.</div><details><summary>Evidence</summary><pre>{
+  &quot;workflow_count&quot;: 2
+}</pre></details><div class='recommend'>Use dedicated CI security tooling and required reviews for workflow changes.</div></td><td>INFO</td><td>1 ms</td></tr><tr><td><span class='pill' style='color:#64748b'>SKIPPED</span></td><td>Supply Chain</td><td><b>Audit frontend dependencies (opt-in)</b><div class='muted'>Package-manager audit is opt-in because it contacts package registries.</div><details><summary>Evidence</summary><pre>{}</pre></details><div class='recommend'>Rerun with --include-supply-chain to execute npm audit and pip-audit if installed.</div></td><td>INFO</td><td>0 ms</td></tr><tr><td><span class='pill' style='color:#64748b'>SKIPPED</span></td><td>Supply Chain</td><td><b>Audit Python dependencies (opt-in)</b><div class='muted'>Python dependency audit is opt-in.</div><details><summary>Evidence</summary><pre>{}</pre></details><div class='recommend'>Rerun with --include-supply-chain.</div></td><td>INFO</td><td>0 ms</td></tr><tr><td><span class='pill' style='color:#a16207'>REVIEW</span></td><td>Threat Intelligence Integrity</td><td><b>Review threat-feed transport and normalization</b><div class='muted'>Reviewed 4 provider source file(s); no plain-HTTP URL was found. Integrity test execution was not confirmed.</div><details><summary>Evidence</summary><pre>{
+  &quot;provider_files_checked&quot;: [
+    &quot;github_advisories.py&quot;,
+    &quot;cisa_kev.py&quot;,
+    &quot;osv.py&quot;,
+    &quot;nvd.py&quot;
+  ],
+  &quot;normalizer_indicators&quot;: {
+    &quot;native_id&quot;: true,
+    &quot;cve_id&quot;: true,
+    &quot;severity&quot;: true
+  },
+  &quot;integrity_tests_present&quot;: true,
+  &quot;validators_present&quot;: false
+}</pre></details><div class='recommend'>Run the offline integrity test suite and review provider provenance and replay behavior.</div></td><td>LOW</td><td>17 ms</td></tr><tr><td><span class='pill' style='color:#15803d'>PASS</span></td><td>Container Security</td><td><b>Inspect Docker Compose privilege boundaries</b><div class='muted'>No targeted high-risk Compose settings detected across 4 services.</div><details><summary>Evidence</summary><pre>{
+  &quot;service_count&quot;: 4
+}</pre></details><div class='recommend'>Continue using non-root users, minimal capabilities, and pinned images.</div></td><td>INFO</td><td>2154 ms</td></tr></tbody></table></section><footer><b>Important:</b> A REVIEW result is not a confirmed vulnerability. Skipped tests were not executed. This report records only checks performed by this tool; it does not represent full penetration-test coverage. No telemetry was injected into CyberPulse.</footer></main></body></html>

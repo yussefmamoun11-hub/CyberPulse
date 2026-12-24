@@ -1,4 +1,3 @@
-
 FROM python:3.12-slim
 
 WORKDIR /app
@@ -28,3 +27,13 @@ RUN python -m nlp_engine.intent.train_domain_v4 \
 EXPOSE 8001
 
 CMD ["uvicorn", "nlp_engine.api.main:app", "--host", "0.0.0.0", "--port", "8001"]
+
+
+# Run model inference as an unprivileged runtime user.
+# Model artifacts are built above while the image is being assembled.
+RUN groupadd --system cyberpulse \
+    && useradd --system --gid cyberpulse --home-dir /home/cyberpulse \
+       --create-home --shell /usr/sbin/nologin cyberpulse \
+    && chown -R cyberpulse:cyberpulse /app
+
+USER cyberpulse

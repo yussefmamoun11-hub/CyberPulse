@@ -186,3 +186,14 @@ Architecture decisions:
 | Four applicability states are explicit | Preserves uncertainty and analyst review |
 | Assessment events are separate from findings | A test result is not automatically a vulnerability verdict |
 | Celery/Redis handle asynchronous work | Keeps provider operations away from interactive request latency |
+
+
+## 12. Runtime hardening baseline
+
+The local Compose host-published ports for API, NLP, PostgreSQL, and Redis default to loopback-only. This is a host exposure setting; container-to-container traffic continues through the internal Compose network and service ports. Remote access requires an explicit bind-address override and network controls.
+
+The NLP inference process runs as an unprivileged `cyberpulse` user after model artifacts are built into the image. Compose applies `no-new-privileges` and drops Linux capabilities for the NLP service, matching the API/worker baseline.
+
+When `APP_ENV=production`, Backend startup enforces a minimum signing-key length, rejects known sample/default signing keys and database URLs, requires rate limiting to remain enabled, and disables Swagger, ReDoc, and OpenAPI schema routes. The Backend adds defensive response headers and `Cache-Control: no-store` to its responses.
+
+These controls reduce accidental exposure but do not complete production readiness. TLS, managed secret storage/rotation, browser session redesign, authorization review, backup/restore, observability, and security testing remain separate release gates.

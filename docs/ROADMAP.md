@@ -48,3 +48,16 @@ This roadmap distinguishes current implementation from work needed for a more re
 - Require a signed release checklist covering security, data governance, test evidence, observability, recovery, and operator handoff.
 
 A passing component CI workflow is necessary but not sufficient for production readiness.
+
+
+## P0 — Applied hardening baseline
+
+- [x] Bind Compose-published API, NLP, PostgreSQL, and Redis ports to loopback by default.
+- [x] Run the NLP inference container as an unprivileged user.
+- [x] Drop Linux capabilities and enable `no-new-privileges` on the NLP container.
+- [x] Reject known sample/default production secrets and disabled rate limiting at Backend startup.
+- [x] Disable interactive API documentation and OpenAPI schema routes in production mode.
+- [x] Add defensive API response headers and no-store caching policy.
+- [ ] Move browser bearer tokens out of `sessionStorage` using a tested HttpOnly/Secure/SameSite session or BFF flow.
+- [ ] Define explicit production CORS and TLS ingress policy.
+- [ ] Move all secrets to a managed store and establish rotation.

@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
       POSTGRES_DB: ${POSTGRES_DB:-cyberpulse_db}
     ports:
-      - "${POSTGRES_PORT:-5436}:5432"
+      - "${POSTGRES_BIND_ADDRESS:-127.0.0.1}:${POSTGRES_PORT:-5436}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -22,7 +22,7 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     ports:
-      - "${REDIS_PORT:-6381}:6379"
+      - "${REDIS_BIND_ADDRESS:-127.0.0.1}:${REDIS_PORT:-6381}:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -34,8 +34,12 @@ services:
       context: .
       dockerfile: nlp_engine/Dockerfile
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     ports:
-      - "${NLP_PORT:-8001}:8001"
+      - "${NLP_BIND_ADDRESS:-127.0.0.1}:${NLP_PORT:-8001}:8001"
     healthcheck:
       test:
         - CMD
@@ -56,6 +60,7 @@ services:
     cap_drop:
       - ALL
     environment:
+      APP_ENV: ${APP_ENV:-development}
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cyberpulse}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/${POSTGRES_DB:-cyberpulse_db}
       SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set in .env}
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
@@ -71,7 +76,7 @@ services:
       NLP_SERVICE_INFERENCE_PATH: ${NLP_SERVICE_INFERENCE_PATH:-/api/v1/infer}
       PROACTIVE_MONITORING_INTERVAL_HOURS: ${PROACTIVE_MONITORING_INTERVAL_HOURS:-6}
     ports:
-      - "${API_PORT:-8003}:8000"
+      - "${API_BIND_ADDRESS:-127.0.0.1}:${API_PORT:-8003}:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -95,6 +100,7 @@ services:
       - worker
       - --loglevel=INFO
     environment:
+      APP_ENV: ${APP_ENV:-development}
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cyberpulse}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/${POSTGRES_DB:-cyberpulse_db}
       SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set in .env}
       CELERY_BROKER_URL: redis://redis:6379/0
@@ -130,6 +136,7 @@ services:
       - beat
       - --loglevel=INFO
     environment:
+      APP_ENV: ${APP_ENV:-development}
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cyberpulse}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@db:5432/${POSTGRES_DB:-cyberpulse_db}
       SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set in .env}
       CELERY_BROKER_URL: redis://redis:6379/0

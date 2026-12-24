@@ -1,4 +1,6 @@
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
 
 
 class Settings(BaseSettings):
@@ -38,6 +40,44 @@ class Settings(BaseSettings):
     NVD_TASK_TIME_LIMIT_SECONDS: int = 1860
 
     PROACTIVE_MONITORING_INTERVAL_HOURS: int = 6
+
+    @model_validator(mode="after")
+    def validate_production_security(self):
+        if self.APP_ENV.strip().lower() in {"production", "prod"}:
+            secret = self.SECRET_KEY.strip()
+            if len(secret) < 32 or any(
+                marker in secret.lower()
+                for marker in ("replace_with", "change_me", "changeme", "secret_key")
+            ):
+                raise ValueError(
+                    "Production requires a unique SECRET_KEY of at least 32 characters."
+                )
+
+            try:
+                database_password = make_url(self.DATABASE_URL).password or ""
+            except Exception as exc:
+                raise ValueError(
+                    "Production DATABASE_URL must be a valid SQLAlchemy database URL."
+                ) from exc
+
+            if len(database_password) < 16 or any(
+                marker in database_password.lower()
+                for marker in (
+                    "cyberpulse_password",
+                    "replace_with",
+                    "change_me",
+                    "changeme",
+                )
+            ):
+                raise ValueError(
+                    "Production DATABASE_URL must contain a unique password of at least 16 characters."
+                )
+
+            if not self.RATE_LIMIT_ENABLED:
+                raise ValueError(
+                    "RATE_LIMIT_ENABLED must remain true in production."
+                )
+        return self
 
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),

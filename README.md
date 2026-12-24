@@ -125,6 +125,8 @@ Default host endpoints:
 | PostgreSQL | \`localhost:5436\` |
 | Redis | \`localhost:6381\` |
 
+Host-published ports for the API, NLP service, PostgreSQL, and Redis bind to 127.0.0.1 by default. The corresponding *_BIND_ADDRESS variables in .env allow an explicit override for a protected remote demonstration.
+
 Inside the Compose network, services communicate using service names and container ports, for example \`api -> nlp:8001\`, \`api -> db:5432\`, and \`api -> redis:6379\`. Do not replace these internal addresses with host-published ports.
 
 Stop services without deleting the persistent database volume:

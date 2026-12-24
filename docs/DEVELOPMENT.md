@@ -122,3 +122,14 @@ For changes crossing service boundaries:
 | Frontend API requests fail | Check Vite proxy target and host-vs-container network context |
 | Provider sync fails | Check provider credentials, network access, API quota, and job error details |
 | Migration fails | Inspect current Alembic revision and validate against a disposable database |
+
+
+## Production-oriented defaults
+
+The Compose file binds host-published API, NLP, PostgreSQL, and Redis ports to `127.0.0.1` by default. Container-to-container traffic continues through the internal Compose network and service ports.
+
+For a deliberate remote demonstration, set a specific `*_BIND_ADDRESS` in `.env` and restrict access with host/network firewall rules. Avoid `0.0.0.0` unless broad host-interface exposure is required and understood.
+
+Set `APP_ENV=production` only after configuring a unique `SECRET_KEY`, a non-placeholder `DATABASE_URL`, and keeping `RATE_LIMIT_ENABLED=true`. In this mode the Backend disables Swagger, ReDoc, and OpenAPI schema routes, and rejects known sample/default secrets during startup.
+
+The NLP image builds its model artifacts during image construction, then runs the inference server as the unprivileged `cyberpulse` user with all Linux capabilities dropped. The API and worker use the same non-root/no-new-privileges baseline.

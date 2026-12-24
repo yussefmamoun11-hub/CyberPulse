@@ -23,14 +23,35 @@ from app.api.routes.verifications import router as verifications_router
 from app.api.routes.vulnerabilities import router as vulnerabilities_router
 from app.database.session import get_db
 from app.middleware.rate_limit import RedisRateLimitMiddleware
+from app.core.config import settings
+
+_production = settings.APP_ENV.strip().lower() in {"production", "prod"}
 
 app = FastAPI(
     title="CyberPulse API",
     description="Cybersecurity Intelligence Platform",
     version="1.0.0",
+    docs_url=None if _production else "/docs",
+    redoc_url=None if _production else "/redoc",
+    openapi_url=None if _production else "/openapi.json",
 )
 
 app.add_middleware(RedisRateLimitMiddleware)
+
+
+@app.middleware("http")
+async def add_security_headers(request, call_next):
+    """Apply defensive browser/cache headers to API and health responses."""
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault(
+        "Permissions-Policy",
+        "camera=(), microphone=(), geolocation=()",
+    )
+    response.headers.setdefault("Cache-Control", "no-store")
+    return response
 
 app.include_router(auth_router)
 app.include_router(users_router)

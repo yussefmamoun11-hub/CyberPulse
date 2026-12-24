@@ -51,3 +51,14 @@ Do not publish credentials, exploit details, or sensitive records in a public is
 ## Production readiness
 
 Before production use, complete a documented threat model, role/permission matrix, TLS and origin policy, secure session/token strategy, secret rotation, backup/restore drills, centralized audit logging, dependency and image scanning, dataset/model governance, and end-to-end security testing.
+
+
+## Applied hardening defaults
+
+The current Compose defaults publish API, NLP, PostgreSQL, and Redis ports on loopback (`127.0.0.1`) only. This reduces accidental LAN-wide exposure on a typical Docker host. Override the corresponding `*_BIND_ADDRESS` values only when remote access is intentional and protected by an appropriate firewall/network boundary.
+
+The NLP container runs its inference process as an unprivileged `cyberpulse` user and drops Linux capabilities with `no-new-privileges` enabled. The Backend API and Celery worker use the same container hardening baseline.
+
+When `APP_ENV=production`, Backend startup rejects known sample/default signing keys, sample/default database URLs, and disabled rate limiting. Interactive Swagger, ReDoc, and OpenAPI schema routes are disabled in production mode. API responses include defensive browser and cache headers.
+
+These controls do not replace TLS termination, a managed secret store, a reviewed role/permission matrix, secure browser session design, or production monitoring. The current frontend bearer-token storage model remains unchanged in this hardening pass.

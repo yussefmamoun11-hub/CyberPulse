@@ -1,5 +1,6 @@
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
 
 
 class Settings(BaseSettings):
@@ -52,9 +53,15 @@ class Settings(BaseSettings):
                     "Production requires a unique SECRET_KEY of at least 32 characters."
                 )
 
-            database_url = self.DATABASE_URL.lower()
-            if any(
-                marker in database_url
+            try:
+                database_password = make_url(self.DATABASE_URL).password or ""
+            except Exception as exc:
+                raise ValueError(
+                    "Production DATABASE_URL must be a valid SQLAlchemy database URL."
+                ) from exc
+
+            if len(database_password) < 16 or any(
+                marker in database_password.lower()
                 for marker in (
                     "cyberpulse_password",
                     "replace_with",
@@ -63,7 +70,7 @@ class Settings(BaseSettings):
                 )
             ):
                 raise ValueError(
-                    "Production DATABASE_URL must not contain a sample or default password."
+                    "Production DATABASE_URL must contain a unique password of at least 16 characters."
                 )
 
             if not self.RATE_LIMIT_ENABLED:

@@ -45,6 +45,7 @@ def test_production_rejects_weak_or_sample_signing_keys(secret):
     [
         "postgresql+psycopg://cyberpulse:cyberpulse_password@db:5432/cyberpulse_db",
         "postgresql+psycopg://cyberpulse:REPLACE_WITH_A_UNIQUE_RANDOM_PASSWORD@db:5432/cyberpulse_db",
+        "postgresql+psycopg://cyberpulse:short@db:5432/cyberpulse_db",
     ],
 )
 def test_production_rejects_sample_database_passwords(database_url):
